@@ -506,7 +506,24 @@ function initSafetyAcademy(){
 initSafetyAcademy();
 
 function go(page){const target=document.getElementById(`page-${page}`);if(!target)return;document.body.dataset.currentPage=page;$$(".page").forEach(p=>p.classList.toggle("active",p===target));$$("[data-page]").forEach(button=>{const active=button.dataset.page===page;button.classList.toggle("active",active);if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current")});$("#main-content")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});if(page==="safety-academy"){renderSafetyAcademyProgress();resetSafetyQuiz();resetSafetyChallenge()}if(page==="dreamboard"){loadDreamboard()}if(page==="profile"){loadCreatorPortfolio()}if(page==="discover"){recordAdventureEvent("discover") }if(page==="settings"){loadVerificationPanel();window.TikNationVerificationAcademyRefresh?.();window.TikNationFounderLockRoomRefresh?.()}}
-$$("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+$("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.addEventListener("click",event=>{
+ const view=event.target.closest("[data-venue-view]");
+ if(view){
+  const backstage=view.dataset.venueView==="backstage";
+  document.querySelector("#venue-stage-detail")?.classList.toggle("hidden",backstage);
+  document.querySelector("#venue-backstage-detail")?.classList.toggle("hidden",!backstage);
+  document.querySelectorAll("[data-venue-view]").forEach(button=>{const active=button===view;button.classList.toggle("is-active",active);button.setAttribute("aria-pressed",String(active))});
+  return;
+ }
+ const show=event.target.closest("[data-show-type]");
+ if(show){
+  const labels={concert:"Concert selected — plan a featured artist, guest performers and audience.",talent:"Talent show selected — plan contestants, judges and audience voting.",dance:"Dance party selected — plan a DJ, dance floor and group sessions.",game:"Game show selected — plan hosts, teams, rounds and audience play."};
+  const status=document.querySelector("#show-selection-status");if(status)status.textContent=labels[show.dataset.showType]||"Show format selected.";
+  document.querySelectorAll("[data-show-type]").forEach(button=>button.classList.toggle("selected",button===show));
+ }
+});
+
 document.addEventListener("click",event=>{const trigger=event.target.closest?.("[data-go]");if(!trigger)return;event.preventDefault();go(trigger.dataset.go)});
 document.addEventListener("click",event=>{const portal=event.target.closest?.("[data-enter-world]");if(!portal)return;const target=document.querySelector(`[data-discover-category="${portal.dataset.enterWorld}"]`);if(!target)return;go("discover");target.click();$("#discover-query").value="";discoverQuery="";renderDiscoverFeed();});
 $("#profile-open").addEventListener("click",()=>go("profile"));
