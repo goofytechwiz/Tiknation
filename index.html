@@ -1464,11 +1464,11 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const z=rowZ[row],rise=row*.30,top=.445+rise,depth=3.5,height=top+.025;
   // Each terrace is a solid load-bearing platform; the central aisle remains open.
   for(const side of [-1,1]){
-   const cx=side*8.35;
-   box(14.9,height,depth,riserMat,cx,(-.025+top)/2,z+1.75,false);
-   box(14.9,.07,depth,stepEdge,cx,top-.035,z+1.75,false);
+   const cx=side*9.35;
+   box(13.4,height,depth,riserMat,cx,(-.025+top)/2,z+1.75,false);
+   box(13.4,.07,depth,stepEdge,cx,top-.035,z+1.75,false);
    for(let col=0;col<5;col++){
-    const x=side*(2.65+col*2.55),seatZ=z+1.75,cushion=seatCushions[(row+col+(side>0?1:0))%3];
+    const x=side*(3.7+col*2.4),seatZ=z+1.75,cushion=seatCushions[(row+col+(side>0?1:0))%3];
     // Seat plinth, cushion, back and arm rests all meet the terrace surface.
     box(1.62,.16,1.02,seatWood,x,.52+rise,seatZ,false);
     box(1.52,.18,.84,cushion,x,.69+rise,seatZ-.06,false);
@@ -1481,11 +1481,11 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   }
  }
  // A continuous central promenade, with low rails and warm aisle lights.
- box(2.7,.12,20,mat(0x3d3b56,.65,.12),0,.02,.25,false);
+ box(5.3,.12,20,mat(0x3d3b56,.65,.12),0,.02,.25,false);
  for(const side of [-1,1]){
   for(let row=0;row<5;row++){
-   const post=box(.09,.72,.09,goldMat,side*1.48,.40,rowZ[row]+1.72,false);
-   const glow=new THREE.PointLight(0xffd18a,2.2,4);glow.position.set(side*1.48,.72,rowZ[row]+1.72);scene.add(glow);
+   const post=box(.09,.72,.09,goldMat,side*2.82,.40,rowZ[row]+1.72,false);
+   const glow=new THREE.PointLight(0xffd18a,2.2,4);glow.position.set(side*2.82,.72,rowZ[row]+1.72);scene.add(glow);
   }
  }
  const skinTones=[0xf0c2a2,0xc98765,0x98634f,0x704a3e,0xe2bd9c,0xb87958],hairTones=[0x201a1c,0x493126,0x9a6336,0xd8b879,0x51495b,0x17171b],outfitTones=[0x625b68,0x76505c,0x3e6868,0x88714e,0x46566f,0x774b48,0x59664f];
@@ -1493,7 +1493,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
  // Seated guests are aligned toward the stage; hips meet cushions and shoes meet the terrace.
  for(let row=0;row<5;row++){for(const side of [-1,1]){for(let col=0;col<5;col++){
   if((row*3+col+(side>0?2:0))%9===0)continue;
-  const x=side*(2.65+col*2.55),z=rowZ[row]+1.75,rise=row*.30,group=new THREE.Group();
+  const x=side*(3.7+col*2.4),z=rowZ[row]+1.75,rise=row*.30,group=new THREE.Group();
   const skin=mat(skinTones[(row*11+col+(side>0?2:0))%skinTones.length],.82),hair=mat(hairTones[(row*7+col*3)%hairTones.length],.9),outfit=mat(outfitTones[(row*5+col*2)%outfitTones.length],.88);
   const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.29,.48,6,10),outfit);torso.position.set(0,1.35,.19);torso.rotation.x=-.12;torso.castShadow=true;torso.receiveShadow=true;group.add(torso);
   const neck=new THREE.Mesh(new THREE.CylinderGeometry(.095,.11,.16,12),skin);neck.position.set(0,1.7,.08);neck.castShadow=true;group.add(neck);
@@ -1534,20 +1534,24 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
  function updateStick(e){const r=joystick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),scale=len>34?34/len:1;move.x=dx*scale/34;move.y=dy*scale/34;knob.style.transform="translate("+dx*scale+"px,"+dy*scale+"px)";}
 
  const clock=new THREE.Clock();
+ function blocked(x,z){
+  if(x < -15.8 || x > 15.8 || z < -30.5 || z > 13.5)return true;
+  // Keep the wider central promenade clear; the solid seating terraces begin beyond it.
+  if(z > -8.5 && z < 9.0 && Math.abs(x) > 2.72 && Math.abs(x) < 16.1)return true;
+  // Backstage walls are thin boundaries, not an invisible wall across the whole corridor.
+  if(z < -14.5 && z > -31.5 && (Math.abs(x+15) < .34 || Math.abs(x+5) < .34))return true;
+  // Stage and ramp edges; the center remains a continuous walkable route.
+  if(z < -14.5 && z > -19.7 && Math.abs(x) > 9.55)return true;
+  if(z <= -12.2 && z > -15.0 && Math.abs(x) > 4.05)return true;
+  return false;
+ }
  function animate(){requestAnimationFrame(animate);if(!canvas.clientWidth||!page.classList.contains("active"))return;
-  const dt=Math.min(clock.getDelta(),.045),forward=(keys.has("w")||keys.has("arrowup")?-1:0)+(keys.has("s")||keys.has("arrowdown")?1:0)+move.y,side=(keys.has("d")||keys.has("arrowright")?1:0)+(keys.has("a")||keys.has("arrowleft")?-1:0)+move.x;
+  const dt=Math.min(clock.getDelta(),.035),forward=(keys.has("w")||keys.has("arrowup")?-1:0)+(keys.has("s")||keys.has("arrowdown")?1:0)+move.y,side=(keys.has("d")||keys.has("arrowright")?1:0)+(keys.has("a")||keys.has("arrowleft")?-1:0)+move.x;
   const direction=new THREE.Vector3(side,0,forward);if(direction.lengthSq()>1)direction.normalize();direction.applyAxisAngle(new THREE.Vector3(0,1,0),yaw);
-  const nextX=Math.max(-15.8,Math.min(15.8,camera.position.x+direction.x*dt*4.2));
-  const nextZ=Math.max(-30.5,Math.min(13.5,camera.position.z+direction.z*dt*4.2));
-  const inAudience=nextZ>-10.4&&nextZ<7.5&&Math.abs(nextX)>1.75&&Math.abs(nextX)<15.2;
-  const inStageSideWall=nextZ<-14.6&&nextZ>-31.4&&nextX>-15.0&&nextX<-5.2;
-  const onStageEdge=nextZ<-14.6&&nextZ>-19.7&&Math.abs(nextX)>4.25&&Math.abs(nextX)<9.8;
-  // Resolve each axis independently so the player can slide along walls instead of sticking.
-  if(!inAudience&&!inStageSideWall&&!onStageEdge)camera.position.x=nextX;
-  const checkAudience=nextZ>-10.4&&nextZ<7.5&&Math.abs(camera.position.x)>1.75&&Math.abs(camera.position.x)<15.2;
-  const checkStageWall=nextZ<-14.6&&nextZ>-31.4&&camera.position.x>-15.0&&camera.position.x<-5.2;
-  const checkStageEdge=nextZ<-14.6&&nextZ>-19.7&&Math.abs(camera.position.x)>4.25&&Math.abs(camera.position.x)<9.8;
-  if(!checkAudience&&!checkStageWall&&!checkStageEdge)camera.position.z=nextZ;
+  const step=dt*3.6,nextX=Math.max(-15.8,Math.min(15.8,camera.position.x+direction.x*step)),nextZ=Math.max(-30.5,Math.min(13.5,camera.position.z+direction.z*step));
+  // Test each axis against the same collider map to prevent diagonal snagging and camera jitter.
+  if(!blocked(nextX,camera.position.z))camera.position.x=nextX;
+  if(!blocked(camera.position.x,nextZ))camera.position.z=nextZ;
   camera.position.y=1.7+floorHeight(camera.position.x,camera.position.z);camera.rotation.order="YXZ";camera.rotation.set(pitch,yaw,0);
   renderer.render(scene,camera);
  }
