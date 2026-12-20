@@ -8,7 +8,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./tiknation-icon.svg">
   <link rel="stylesheet" href="./styles.css?v=20261216-bottom-nav-v2">
-  <link rel="stylesheet" href="./magic-world.css?v=20261220-grand-arena-v2">
+  <link rel="stylesheet" href="./magic-world.css?v=20261220-grand-arena-v3">
   <title>TikNation — A World of Your Own</title>
 <style>#page-entertainment .venue-scene,#page-entertainment .entertainment-hero,#page-entertainment .venue-switcher,#page-entertainment .venue-detail,#page-entertainment .world-destination-controls{display:none!important}#page-entertainment .walkable-world{margin-top:1rem}#page-entertainment .walkable-world-frame{border-radius:18px;overflow:hidden;background:#101018}#page-entertainment #tiknation-venue-3d{display:block;width:100%;height:min(70vh,680px);min-height:440px;touch-action:none}#page-entertainment .world-hint{max-width:100%;white-space:normal}</style></head>
 <body>
@@ -1422,7 +1422,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
  scene.background=new THREE.Color(0x11152e);
  scene.fog=new THREE.Fog(0x11152e,22,68);
  const camera=new THREE.PerspectiveCamera(68,1,.1,120);
- camera.position.set(0,1.7,14.2); // Begin a little farther back for a wider first view of the promenade.
+ camera.position.set(0,1.7,12.6); // Begin a little farther back for a wider first view of the promenade.
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
  renderer.shadowMap.enabled=true;
