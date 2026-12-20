@@ -922,3 +922,36 @@ dialog{background:linear-gradient(145deg,#fff,#fff6fb 55%,#f0fbff)!important;bor
 .home-entertainment-invite h2{margin:6px 0;color:#30375f}.home-entertainment-invite h2 span{color:#9878dc}.home-entertainment-invite p{margin:0;color:#747994;line-height:1.5}
 .home-entertainment-invite button{flex-shrink:0;padding:13px 17px;border:0;border-radius:14px;background:linear-gradient(110deg,#ff9fbd,#9a83ed);color:white;font-weight:850}
 @media(max-width:760px){.entertainment-hero{grid-template-columns:1fr}.venue-scene{min-height:240px}.venue-feature-grid,.backstage-rooms,.show-type-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-entertainment-invite{align-items:flex-start;flex-direction:column}.motion-tracking-panel{grid-template-columns:1fr}.venue-switcher{flex-wrap:wrap}}
+
+/* Walkable 3D Entertainment World */
+.walkable-world{margin:26px 0;padding:clamp(16px,3vw,26px);border:1px solid #fff;border-radius:28px;background:linear-gradient(130deg,#fff0f6,#f0ebff 52%,#e6fff7);box-shadow:0 16px 38px #68558d1c}
+.walkable-world-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:16px}
+.walkable-world-heading h2{margin:5px 0;color:#303653;font-size:clamp(1.5rem,4vw,2.25rem)}
+.walkable-world-heading h2 span{background:linear-gradient(100deg,#ee70a9,#8d74df 55%,#29b9a8);background-clip:text;-webkit-background-clip:text;color:transparent}
+.walkable-world-heading p{max-width:620px;margin:6px 0 0;color:#59647d;line-height:1.55}
+.world-live-pill{display:flex;align-items:center;gap:7px;flex:none;padding:8px 11px;border-radius:999px;background:#fff;color:#247f70;font-size:.64rem;font-weight:950;letter-spacing:.07em;box-shadow:0 5px 15px #5d9c8820}
+.world-live-pill i{width:8px;height:8px;border-radius:50%;background:#38c6a3;box-shadow:0 0 0 4px #38c6a326}
+.walkable-world-frame{position:relative;overflow:hidden;min-height:500px;border:1px solid #bcb0eb;border-radius:22px;background:#11152e;box-shadow:0 16px 36px #1b1c3d38;isolation:isolate}
+#tiknation-venue-3d{display:block;width:100%;height:500px;touch-action:none;outline:none}
+.world-canvas-top{position:absolute;top:12px;left:13px;right:13px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+.world-canvas-top span{padding:8px 10px;border:1px solid #ffffff38;border-radius:10px;background:#171a3bc9;color:#fff;font-size:.64rem;font-weight:900;letter-spacing:.09em;backdrop-filter:blur(8px)}
+.world-canvas-top span:last-child{color:#ffe3a4}
+.world-hint{position:absolute;top:54px;left:13px;max-width:calc(100% - 26px);padding:7px 10px;border-radius:9px;background:#171a3bbd;color:#eeeaff;font-size:.68rem;pointer-events:none}
+.world-loading{position:absolute;inset:0;display:grid;place-items:center;background:#171a3b;color:#fff;font-weight:850;letter-spacing:.04em}
+.world-loading.hidden{display:none}
+.world-controls{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:15px;padding:16px;background:linear-gradient(0deg,#10132fe8,transparent);pointer-events:none}
+.world-joystick-wrap,.world-destination-controls{pointer-events:auto}
+.world-joystick-wrap{display:grid;justify-items:center;gap:5px;color:#fff;font-size:.58rem;font-weight:900;letter-spacing:.12em}
+.world-joystick{position:relative;display:grid;place-items:center;width:94px;height:94px;border:1px solid #ffffff8c;border-radius:50%;background:#ffffff20;box-shadow:inset 0 0 24px #ffffff18,0 6px 20px #0005;touch-action:none}
+.world-joystick:before{content:"";position:absolute;width:60px;height:60px;border:1px solid #ffffff32;border-radius:50%}
+#world-joystick-knob{position:relative;width:40px;height:40px;border:1px solid #fff;border-radius:50%;background:linear-gradient(145deg,#ff9fc4,#a18af0 55%,#62d5c2);box-shadow:0 5px 14px #0005;pointer-events:none}
+.world-destination-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;max-width:330px}
+.world-destination-controls button{min-height:39px;padding:9px 11px;border:1px solid #ffffff6b;border-radius:12px;background:#fff;color:#46406f;font-size:.74rem;font-weight:900;box-shadow:0 5px 15px #0003}
+.world-destination-controls button:active{transform:scale(.96)}
+.walkable-world-note{margin:11px 2px 0;color:#53617d;font-size:.82rem;font-weight:750}
+.walkable-world-features{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.walkable-world-features span{padding:8px 10px;border:1px solid #e4d9f7;border-radius:999px;background:#ffffffb8;color:#62558a;font-size:.7rem;font-weight:850}
+.walkable-world-disclaimer{margin:12px 2px 0;color:#716a85;font-size:.7rem;line-height:1.5}
+@media(max-width:600px){.walkable-world{padding:13px;border-radius:21px}.walkable-world-heading{display:block}.world-live-pill{display:inline-flex;margin-top:10px}.walkable-world-frame{min-height:460px;border-radius:17px}#tiknation-venue-3d{height:460px}.world-controls{padding:10px;gap:8px}.world-joystick{width:82px;height:82px}.world-joystick:before{width:52px;height:52px}#world-joystick-knob{width:36px;height:36px}.world-destination-controls{max-width:210px}.world-destination-controls button{font-size:.68rem;padding:8px 9px;min-height:36px}.world-hint{font-size:.6rem}.world-canvas-top span{font-size:.56rem}}
+@media(max-width:360px){.world-controls{align-items:flex-end}.world-destination-controls{max-width:170px}.world-destination-controls button{flex:1 1 100%}.world-joystick{width:74px;height:74px}}
+@media(prefers-reduced-motion:reduce){.world-live-pill i{box-shadow:none}}
