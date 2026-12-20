@@ -506,7 +506,14 @@ function initSafetyAcademy(){
 initSafetyAcademy();
 
 function go(page){const target=document.getElementById(`page-${page}`);if(!target)return;document.body.dataset.currentPage=page;$$(".page").forEach(p=>p.classList.toggle("active",p===target));$$("[data-page]").forEach(button=>{const active=button.dataset.page===page;button.classList.toggle("active",active);if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current")});$("#main-content")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});if(page==="safety-academy"){renderSafetyAcademyProgress();resetSafetyQuiz();resetSafetyChallenge()}if(page==="dreamboard"){loadDreamboard()}if(page==="profile"){loadCreatorPortfolio()}if(page==="discover"){recordAdventureEvent("discover") }if(page==="settings"){loadVerificationPanel();window.TikNationVerificationAcademyRefresh?.();window.TikNationFounderLockRoomRefresh?.()}}
-$$("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+$("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.addEventListener("click",event=>{
+ const enter=event.target.closest?.("#after-dark-enter");
+ if(enter){const gate=document.querySelector("#after-dark-gate"),room=document.querySelector("#after-dark-room");if(gate&&room){gate.classList.add("hidden");room.classList.remove("hidden");}return}
+ const vibe=event.target.closest?.("[data-vip-vibe]");
+ if(vibe){const room=document.querySelector("#after-dark-room");if(room){room.dataset.vibe=vibe.dataset.vipVibe;const labels={velvet:"Velvet atmosphere selected.",neon:"Neon atmosphere selected.",starlight:"Starlight atmosphere selected."};const status=document.querySelector("#after-dark-status");if(status)status.textContent=labels[vibe.dataset.vipVibe]||"Atmosphere selected.";document.querySelectorAll("[data-vip-vibe]").forEach(button=>button.setAttribute("aria-pressed",String(button===vibe)));}return}
+});
+
 document.addEventListener("click",event=>{
  const view=event.target.closest("[data-venue-view]");
  if(view){
