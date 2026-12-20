@@ -8,7 +8,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./tiknation-icon.svg">
   <link rel="stylesheet" href="./styles.css?v=20261216-bottom-nav-v2">
-  <link rel="stylesheet" href="./magic-world.css?v=20261219-entertainment-v1">
+  <link rel="stylesheet" href="./magic-world.css?v=20261220-walkable-3d-v1">
   <title>TikNation — A World of Your Own</title>
 </head>
 <body>
@@ -197,6 +197,22 @@
             <div class="venue-stage"><span class="venue-mic">♫</span><span class="venue-spot"></span><span class="venue-performer">✦</span></div>
             <div class="venue-crowd"><i>● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ●</i></div>
           </div>
+        </section>
+        <section class="walkable-world" aria-labelledby="walkable-world-title">
+          <div class="walkable-world-heading"><div><span class="eyebrow">✦ STEP INSIDE THE REAL 3D VENUE</span><h2 id="walkable-world-title">The Nation <span>Live Arena</span></h2><p>Walk from the audience floor onto the stage, then head backstage to explore the performer spaces.</p></div><span class="world-live-pill"><i></i> WALKABLE WORLD</span></div>
+          <div class="walkable-world-frame">
+            <canvas id="tiknation-venue-3d" aria-label="Interactive 3D concert venue. Use the movement pad or WASD keys to walk, and drag to look around."></canvas>
+            <div class="world-canvas-top"><span>✦ TIKNATION LIVE ARENA</span><span id="world-location-label">AUDIENCE FLOOR</span></div>
+            <div class="world-hint" id="world-hint">Drag to look · Use the pad to walk · Tap a destination to travel</div>
+            <div class="world-loading" id="world-loading" role="status">Building your 3D venue…</div>
+            <div class="world-controls">
+              <div class="world-joystick-wrap"><div class="world-joystick" id="world-joystick" aria-label="Touch movement joystick"><span id="world-joystick-knob"></span></div><small>MOVE</small></div>
+              <div class="world-destination-controls"><button type="button" data-world-destination="stage">🎤 Go to stage</button><button type="button" data-world-destination="backstage">🎭 Backstage</button><button type="button" data-world-destination="audience">👥 Audience</button></div>
+            </div>
+          </div>
+          <p class="walkable-world-note" id="walkable-world-status" role="status" aria-live="polite">3D world loading. Keyboard: W A S D or arrow keys · drag to look around.</p>
+          <div class="walkable-world-features"><span>🚶 Walkable 3D space</span><span>🎤 Stage access</span><span>🎭 Backstage rooms</span><span>📱 Touch controls</span></div>
+          <p class="walkable-world-disclaimer">This is a single-player 3D venue prototype. Live multiplayer, real performer broadcasts and camera-based full-body tracking are separate integrations and are not switched on yet.</p>
         </section>
         <div class="venue-switcher" role="group" aria-label="Explore the venue">
           <button type="button" class="venue-switch is-active" data-venue-view="stage" aria-pressed="true">🎤 Main stage</button>
@@ -1378,6 +1394,104 @@
     if(composer)composer.click();
     if(status)status.textContent="Your spark is in the composer. Shape it into your own creation! ✨";
   });
+})();
+</script>
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+(()=>{
+ const canvas=document.getElementById("tiknation-venue-3d");
+ if(!canvas)return;
+ const status=document.getElementById("walkable-world-status");
+ const loading=document.getElementById("world-loading");
+ const locationLabel=document.getElementById("world-location-label");
+ const hint=document.getElementById("world-hint");
+ const joystick=document.getElementById("world-joystick");
+ const knob=document.getElementById("world-joystick-knob");
+ const page=document.getElementById("page-entertainment");
+ const scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x11152e);
+ scene.fog=new THREE.Fog(0x11152e,22,68);
+ const camera=new THREE.PerspectiveCamera(68,1,.1,120);
+ camera.position.set(0,1.7,8);
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
+ renderer.shadowMap.enabled=true;
+ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.12;
+ scene.add(new THREE.HemisphereLight(0xb9caff,0x272039,2.0));
+ const ambient=new THREE.AmbientLight(0xffffff,.48);scene.add(ambient);
+ const mat=(color,roughness=.7,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+ const floorMat=mat(0x292b4d,.92),wallMat=mat(0x252744),trimMat=mat(0x9b83df,.38,.55),goldMat=mat(0xffce83,.32,.45),seatMat=mat(0x6d507d),darkMat=mat(0x11152c);
+ function box(w,h,d,material,x,y,z,cast=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;scene.add(m);return m;}
+ function cylinder(rt,rb,h,material,x,y,z){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,16),material);m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m;}
+ const floor=box(34,.35,48,floorMat,0,-.2,-8,false);floor.receiveShadow=true;
+ box(34,8,.5,wallMat,0,3.8,-32,false);
+ box(.5,8,48,wallMat,-17,3,-8,false);box(.5,8,48,wallMat,17,3,-8,false);
+ box(34,8,.5,wallMat,0,3.8,16,false);
+ // Main stage deck, fascia and LED wall.
+ box(19,.8,5,mat(0x39315c,.45,.35),0,.25,-17);
+ box(19,.32,.28,goldMat,0,-.3,-14.35);
+ box(17,6,.45,mat(0x161a36,.4,.3),0,3.65,-20.05);
+ const screenCanvas=document.createElement("canvas");screenCanvas.width=1024;screenCanvas.height=512;
+ const ctx=screenCanvas.getContext("2d");const grad=ctx.createLinearGradient(0,0,1024,512);grad.addColorStop(0,"#ef79b4");grad.addColorStop(.5,"#8b7af1");grad.addColorStop(1,"#38c7b7");ctx.fillStyle=grad;ctx.fillRect(0,0,1024,512);
+ ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.font="900 72px Arial";ctx.fillText("TIKNATION",512,205);ctx.font="800 35px Arial";ctx.fillText("THE SHOW STARTS HERE",512,280);
+ const screenTex=new THREE.CanvasTexture(screenCanvas);screenTex.colorSpace=THREE.SRGBColorSpace;
+ box(16.2,5.1,.08,new THREE.MeshBasicMaterial({map:screenTex}),0,3.7,-19.78,false);
+ // Truss and rigging.
+ for(const x of [-10,10]){cylinder(.12,.12,8,trimMat,x,5.4,-17.7);box(.25,.25,6,goldMat,x,9.3,-17.7);}
+ box(20,.28,.28,trimMat,0,9.3,-17.7);
+ for(let i=0;i<7;i++){const x=-8+i*2.65;const lamp=new THREE.PointLight([0xff78bb,0x7d8dff,0x65e5d0,0xffd18a][i%4],85,22,2);lamp.position.set(x,8.7,-17);scene.add(lamp);const bulb=new THREE.Mesh(new THREE.SphereGeometry(.18,12,8),new THREE.MeshBasicMaterial({color:[0xff8cc5,0x8a9aff,0x7af0d8,0xffd18a][i%4]}));bulb.position.copy(lamp.position);scene.add(bulb);}
+ // Soft coloured stage wash.
+ for(const [x,color] of [[-7,0xff6fae],[0,0x8b83ff],[7,0x5de0d0]]){const light=new THREE.SpotLight(color,125,35,Math.PI/5,.45,1.2);light.position.set(x,8,-14);light.target.position.set(x*.65,0,-5);scene.add(light,light.target);light.castShadow=true;}
+ // Audience seating and seat rows.
+ for(let row=0;row<5;row++){const z=-10+row*3.25;for(let col=0;col<13;col++){const x=-13+col*2.15;box(1.2,.48,.75,seatMat,x,.38,z,false);box(1.2,.8,.2,seatMat,x,.85,z-.28,false);}}
+ // Crowd silhouettes: small stylised avatar figures in front rows.
+ const skin=mat(0xf2b99e),cloths=[mat(0x8d75da),mat(0xe57eae),mat(0x48b9b0),mat(0xe4b76d)];
+ for(let i=0;i<28;i++){const x=-13+(i%14)*2,z=1+Math.floor(i/14)*3.2;const group=new THREE.Group();const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.28,.55,4,8),cloths[i%4]);torso.position.y=1;group.add(torso);const head=new THREE.Mesh(new THREE.SphereGeometry(.23,12,10),skin);head.position.y=1.57;group.add(head);group.position.set(x,0,z);scene.add(group);}
+ // Backstage corridor and dressing / green rooms.
+ box(10,5,.35,wallMat,-10,2.4,-23,false);box(.35,5,17,wallMat,-15,2.4,-23,false);box(.35,5,17,wallMat,-5,2.4,-23,false);
+ box(10,.25,17,mat(0x34314f),-10,.05,-23,false);
+ for(let i=0;i<3;i++){const z=-17-i*5;box(.22,3.2,.22,goldMat,-10,1.6,z);box(.22,3.2,.22,goldMat,-6,1.6,z);box(4,.18,.18,trimMat,-8,3.2,z);}
+ box(3,.1,2,mat(0x876b9d),-10,.55,-18);box(1.6,.9,.12,mat(0x5b426d),-10,1.05,-19);
+ box(3,.1,2,mat(0x876b9d),-10,.55,-24);box(1.6,.9,.12,mat(0x5b426d),-10,1.05,-25);
+ // Green-room mirror and warm lights.
+ box(1.9,2.4,.12,mat(0x8ddfdc,.2,.8),-12,1.8,-27);const mirrorLight=new THREE.PointLight(0xffd5a1,16,8);mirrorLight.position.set(-10,2.4,-27);scene.add(mirrorLight);
+ // Wayfinding signs.
+ function sign(text,x,y,z,color){const c=document.createElement("canvas");c.width=512;c.height=128;const g=c.getContext("2d");g.fillStyle="#191b38";g.fillRect(0,0,512,128);g.strokeStyle="#d8c6ff";g.lineWidth=5;g.strokeRect(3,3,506,122);g.fillStyle=color;g.font="bold 48px Arial";g.textAlign="center";g.textBaseline="middle";g.fillText(text,256,64);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Mesh(new THREE.PlaneGeometry(4,1),new THREE.MeshBasicMaterial({map:t}));s.position.set(x,y,z);scene.add(s);}
+ sign("BACKSTAGE",-10,3.8,-31.6,"#ffe29b");sign("MAIN STAGE",0,7.1,-19.4,"#ffffff");
+ // Avatar visible in first person as a soft shadow / hands omitted; navigation is first-person.
+ const move={x:0,y:0};let yaw=0,pitch=0,dragging=false,lastX=0,lastY=0,keys=new Set(),joystickPointer=null;
+ function place(where){if(where==="stage"){camera.position.set(0,1.7,-9.4);yaw=0;pitch=0;locationLabel.textContent="ON THE MAIN STAGE";status.textContent="You're on stage. The audience is in front of you."; }
+ else if(where==="backstage"){camera.position.set(-10,1.7,-21);yaw=Math.PI/2;pitch=0;locationLabel.textContent="BACKSTAGE";status.textContent="You're backstage, beside the dressing and green rooms."; }
+ else{camera.position.set(0,1.7,8);yaw=0;pitch=0;locationLabel.textContent="AUDIENCE FLOOR";status.textContent="You're on the audience floor. Walk toward the stage."; }
+ camera.rotation.order="YXZ";camera.rotation.set(pitch,yaw,0);}
+ function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ const ro=new ResizeObserver(resize);ro.observe(canvas);window.addEventListener("resize",resize);
+ canvas.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
+ canvas.addEventListener("pointermove",e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.004;pitch=Math.max(-1.05,Math.min(1.05,pitch-dy*.003));});
+ const stopDrag=()=>{dragging=false;};canvas.addEventListener("pointerup",stopDrag);canvas.addEventListener("pointercancel",stopDrag);
+ window.addEventListener("keydown",e=>{if(!page.classList.contains("active"))return;const k=e.key.toLowerCase();if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(k)){keys.add(k);e.preventDefault();}});
+ window.addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));
+ window.addEventListener("blur",()=>keys.clear());
+ if(joystick){joystick.addEventListener("pointerdown",e=>{joystickPointer=e.pointerId;joystick.setPointerCapture(e.pointerId);updateStick(e);});joystick.addEventListener("pointermove",e=>{if(e.pointerId===joystickPointer)updateStick(e);});const end=e=>{if(e.pointerId!==joystickPointer)return;joystickPointer=null;move.x=move.y=0;knob.style.transform="translate(0,0)";};joystick.addEventListener("pointerup",end);joystick.addEventListener("pointercancel",end);}
+ function updateStick(e){const r=joystick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),scale=len>34?34/len:1;move.x=dx*scale/34;move.y=dy*scale/34;knob.style.transform="translate("+dx*scale+"px,"+dy*scale+"px)";}
+ document.querySelectorAll("[data-world-destination]").forEach(b=>b.addEventListener("click",()=>place(b.dataset.worldDestination)));
+ document.querySelectorAll("[data-venue-view]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.venueView==="backstage")place("backstage");else place("stage");}));
+ const clock=new THREE.Clock();
+ function animate(){requestAnimationFrame(animate);if(!canvas.clientWidth||!page.classList.contains("active"))return;
+  const dt=Math.min(clock.getDelta(),.045),forward=(keys.has("w")||keys.has("arrowup")?-1:0)+(keys.has("s")||keys.has("arrowdown")?1:0)+move.y,side=(keys.has("d")||keys.has("arrowright")?1:0)+(keys.has("a")||keys.has("arrowleft")?-1:0)+move.x;
+  const direction=new THREE.Vector3(side,0,forward);if(direction.lengthSq()>1)direction.normalize();direction.applyAxisAngle(new THREE.Vector3(0,1,0),yaw);
+  camera.position.x+=direction.x*dt*5.5;camera.position.z+=direction.z*dt*5.5;
+  camera.position.x=Math.max(-15.5,Math.min(15.5,camera.position.x));camera.position.z=Math.max(-29.5,Math.min(14,camera.position.z));
+  camera.rotation.order="YXZ";camera.rotation.set(pitch,yaw,0);
+  renderer.render(scene,camera);
+ }
+ resize();place("audience");loading?.classList.add("hidden");
+ status.textContent="3D venue ready. Drag the scene to look around; use the joystick or WASD to walk.";
+ hint.textContent="DRAG TO LOOK · JOYSTICK / WASD TO WALK";
+ animate();
 })();
 </script>
 </body>
