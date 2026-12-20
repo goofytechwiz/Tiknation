@@ -8,7 +8,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./tiknation-icon.svg">
   <link rel="stylesheet" href="./styles.css?v=20261216-bottom-nav-v2">
-  <link rel="stylesheet" href="./magic-world.css?v=20261219-dreamboard-v1">
+  <link rel="stylesheet" href="./magic-world.css?v=20261219-entertainment-v1">
   <title>TikNation — A World of Your Own</title>
 </head>
 <body>
@@ -66,7 +66,7 @@
   </div>
   <p class="explore-worlds-footnote">✧ These worlds are themed ways to explore real posts—not fake rooms or demo creators.</p>
 </section>
-<div class="section-heading"><div><p class="eyebrow">HAPPENING NOW</p><h2>Live Worlds</h2><p class="section-subtitle">Explore the next chapter of creator broadcasts.</p></div><button class="text-button" data-go="live">Explore all ↗</button></div>
+<section class="home-entertainment-invite"><div><span class="eyebrow">✦ NEW DESTINATION</span><h2>Entertainment <span>World</span></h2><p>Concerts, talent shows, dance parties and game shows—with a stage and backstage world to explore.</p></div><button type="button" data-go="entertainment">Explore the venue ↗</button></section><div class="section-heading"><div><p class="eyebrow">HAPPENING NOW</p><h2>Live Worlds</h2><p class="section-subtitle">Explore the next chapter of creator broadcasts.</p></div><button class="text-button" data-go="live">Explore all ↗</button></div>
         <div class="live-strip" id="home-live"></div>
         <div class="section-heading feed-heading"><div><p class="eyebrow">FRESH FROM THE NATION</p><h2>Made by the community</h2><p class="section-subtitle">A little inspiration from your creative universe.</p></div><button class="text-button" data-go="discover">Discover ↗</button></div>
         <div class="feed-switch" role="group" aria-label="Choose your home feed">
@@ -185,6 +185,39 @@
         <section class="discover-creators-section" aria-labelledby="discover-creators-title"><div class="discover-creators-heading"><div><span class="eyebrow">GOOD PEOPLE, GOOD IDEAS</span><h2 id="discover-creators-title">Creators to meet <span>✦</span></h2><p>Find a new voice, explore their work, and follow along.</p></div><span class="discover-creators-orbit" aria-hidden="true">✧</span></div><div class="discover-creators-grid" id="discover-creators-grid"><div class="discover-creators-empty"><span>✧</span><strong>Gathering creators…</strong></div></div></section>
         <div class="discover-results-head"><div><span class="eyebrow">TREASURES FROM THE NATION</span><p id="discover-results-copy" role="status" aria-live="polite">Gathering inspiration for you…</p></div><span class="discover-sparkle" aria-hidden="true">✦</span></div>
         <div class="feed" id="discover-feed"></div>
+      </section>
+      <section class="page entertainment-page" id="page-entertainment">
+        <div class="page-intro entertainment-intro"><p class="eyebrow">TIKNATION ORIGINAL · ENTERTAINMENT WORLD</p><h1>Make your <span>entrance.</span></h1><p class="subcopy">A connected performance destination for concerts, talent shows, dance parties and game shows.</p></div>
+        <section class="entertainment-hero">
+          <div class="entertainment-hero-copy"><span class="entertainment-kicker">✦ THE LIGHTS ARE YOURS</span><h2>From backstage<br>to the <em>spotlight.</em></h2><p>Get ready with your crew, step through the curtains, and take your place in the show.</p><div class="entertainment-status"><span class="status-dot"></span> VENUE CONCEPT PREVIEW</div></div>
+          <div class="venue-scene" aria-label="Illustrated concert stage and audience">
+            <div class="venue-truss"></div><div class="venue-screen"><span>TIKNATION</span><strong>THE SHOW STARTS HERE</strong></div>
+            <div class="venue-beam beam-left"></div><div class="venue-beam beam-right"></div>
+            <div class="venue-curtain curtain-left"></div><div class="venue-curtain curtain-right"></div>
+            <div class="venue-stage"><span class="venue-mic">♫</span><span class="venue-spot"></span><span class="venue-performer">✦</span></div>
+            <div class="venue-crowd"><i>● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ●</i></div>
+          </div>
+        </section>
+        <div class="venue-switcher" role="group" aria-label="Explore the venue">
+          <button type="button" class="venue-switch is-active" data-venue-view="stage" aria-pressed="true">🎤 Main stage</button>
+          <button type="button" class="venue-switch" data-venue-view="backstage" aria-pressed="false">🎭 Backstage</button>
+        </div>
+        <section class="venue-detail venue-detail-stage" id="venue-stage-detail">
+          <div><span class="eyebrow">01 · THE MAIN EVENT</span><h2>Your moment in the spotlight</h2><p>A concert-ready stage concept with a wide performance deck, LED wall, curtains, lighting positions and audience space.</p></div>
+          <div class="venue-feature-grid"><article><b>🎵</b><strong>Concerts</strong><small>Guest artists and creator performances</small></article><article><b>🌟</b><strong>Talent show</strong><small>Singing, dance, comedy and judging</small></article><article><b>🪩</b><strong>Dance party</strong><small>DJ sets, dance-offs and themed nights</small></article><article><b>🎮</b><strong>Game show</strong><small>Teams, podiums, trivia and audience votes</small></article></div>
+        </section>
+        <section class="venue-detail venue-detail-backstage hidden" id="venue-backstage-detail">
+          <div><span class="eyebrow">02 · BEHIND THE CURTAIN</span><h2>Get ready backstage</h2><p>A private preparation area connected to the stage, designed for performers and their invited guests.</p></div>
+          <div class="backstage-rooms"><article><span>💄</span><strong>Green room</strong><small>Relax and meet your crew</small></article><article><span>🪞</span><strong>Dressing room</strong><small>Wardrobe, mirrors and makeup</small></article><article><span>🎧</span><strong>Rehearsal room</strong><small>Practice before your entrance</small></article><article><span>🚪</span><strong>Stage entrance</strong><small>Walk through the curtains</small></article></div>
+        </section>
+        <section class="motion-tracking-panel">
+          <div class="motion-tracking-icon">🕺</div><div><span class="eyebrow">THE NEXT TECHNOLOGY LAYER</span><h2>Move as your avatar</h2><p>Our planned full-body tracking system will map opted-in camera movement to a 3D avatar—so a performer can walk, turn, dance and gesture on stage. Touch, keyboard and controller movement will remain available too.</p><div class="tracking-tags"><span>FULL-BODY MOTION</span><span>3D AVATARS</span><span>OPT-IN CAMERA</span><span>LIVE MULTIPLAYER</span></div><small>Motion capture and real-time multiplayer are not connected yet. This page is the first venue design prototype.</small></div>
+        </section>
+        <section class="show-types-section"><div class="section-heading"><div><p class="eyebrow">PICK THE SHOW</p><h2>What are we putting on?</h2><p class="section-subtitle">Choose a format to shape the future show setup.</p></div></div>
+          <div class="show-type-grid"><button type="button" data-show-type="concert"><span>🎵</span><strong>Concert</strong><small>Solo, group or guest artist</small></button><button type="button" data-show-type="talent"><span>🌟</span><strong>Talent show</strong><small>Contestants and judges</small></button><button type="button" data-show-type="dance"><span>🪩</span><strong>Dance party</strong><small>DJ and open dance floor</small></button><button type="button" data-show-type="game"><span>🎮</span><strong>Game show</strong><small>Teams and audience play</small></button></div>
+          <p class="show-selection-status" id="show-selection-status" role="status" aria-live="polite">Choose a show format to preview your event plan.</p>
+        </section>
+        <div class="notice entertainment-notice"><span>✦</span><div><strong>Built in honest stages</strong><p>Real performer invitations, viewer stage requests, camera tracking and live shows will become active only after the streaming, 3D and safety systems are integrated.</p></div></div>
       </section>
       <section class="page" id="page-live">
         <div class="page-intro"><p class="eyebrow">THE MOMENT IS YOURS</p><h1>Enter a <span>Live World.</span></h1><p class="subcopy">Discover the Live Worlds experience as it takes shape. Real broadcasts will appear here when streaming is connected.</p></div>
@@ -1103,7 +1136,7 @@
 
 
 
-<script src="./app.js?v=20261219-messaging-dreamboard-v5"></script>
+<script src="./app.js?v=20261219-entertainment-v1"></script>
 <script>
 /* Independent sign-in fallback: used only if app.js failed before binding auth. */
 (function () {
