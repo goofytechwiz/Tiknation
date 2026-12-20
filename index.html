@@ -1571,7 +1571,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
  function animate(){requestAnimationFrame(animate);if(!canvas.clientWidth||!page.classList.contains("active"))return;
   const dt=Math.min(clock.getDelta(),.035),forward=(keys.has("w")||keys.has("arrowup")?-1:0)+(keys.has("s")||keys.has("arrowdown")?1:0)+move.y,side=(keys.has("d")||keys.has("arrowright")?1:0)+(keys.has("a")||keys.has("arrowleft")?-1:0)+move.x;
   const direction=new THREE.Vector3(side,0,forward);if(direction.lengthSq()>1)direction.normalize();direction.applyAxisAngle(new THREE.Vector3(0,1,0),yaw);
-  const step=dt*3.6,nextX=Math.max(-15.8,Math.min(15.8,camera.position.x+direction.x*step)),nextZ=Math.max(-30.5,Math.min(13.5,camera.position.z+direction.z*step));
+  const step=dt*3.6,nextX=Math.max(-15.8,Math.min(15.8,camera.position.x+direction.x*step)),nextZ=Math.max(-30.5,Math.min(32.5,camera.position.z+direction.z*step));
   // Test each axis against the same collider map to prevent diagonal snagging and camera jitter.
   if(!blocked(nextX,camera.position.z))camera.position.x=nextX;
   if(!blocked(camera.position.x,nextZ))camera.position.z=nextZ;
