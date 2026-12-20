@@ -8,7 +8,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./tiknation-icon.svg">
   <link rel="stylesheet" href="./styles.css?v=20261216-bottom-nav-v2">
-  <link rel="stylesheet" href="./magic-world.css?v=20261220-connected-arena-v2">
+  <link rel="stylesheet" href="./magic-world.css?v=20261220-grand-arena-v1">
   <title>TikNation — A World of Your Own</title>
 <style>#page-entertainment .venue-scene,#page-entertainment .entertainment-hero,#page-entertainment .venue-switcher,#page-entertainment .venue-detail,#page-entertainment .world-destination-controls{display:none!important}#page-entertainment .walkable-world{margin-top:1rem}#page-entertainment .walkable-world-frame{border-radius:18px;overflow:hidden;background:#101018}#page-entertainment #tiknation-venue-3d{display:block;width:100%;height:min(70vh,680px);min-height:440px;touch-action:none}#page-entertainment .world-hint{max-width:100%;white-space:normal}</style></head>
 <body>
@@ -1457,27 +1457,57 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
  for(let i=0;i<7;i++){const x=-8+i*2.65;const lamp=new THREE.PointLight([0xff78bb,0x7d8dff,0x65e5d0,0xffd18a][i%4],85,22,2);lamp.position.set(x,8.7,-17);scene.add(lamp);const bulb=new THREE.Mesh(new THREE.SphereGeometry(.18,12,8),new THREE.MeshBasicMaterial({color:[0xff8cc5,0x8a9aff,0x7af0d8,0xffd18a][i%4]}));bulb.position.copy(lamp.position);scene.add(bulb);}
  // Soft coloured stage wash.
  for(const [x,color] of [[-7,0xff6fae],[0,0x8b83ff],[7,0x5de0d0]]){const light=new THREE.SpotLight(color,125,35,Math.PI/5,.45,1.2);light.position.set(x,8,-14);light.target.position.set(x*.65,0,-5);scene.add(light,light.target);light.castShadow=true;}
- // Grounded tiered seating terraces.
- const seatWood=mat(0x211e2a,.72),seatCushions=[mat(0x40313e,.86),mat(0x343344,.88),mat(0x4a303c,.84)],riserMat=mat(0x34313c,.92),stepEdge=mat(0x92745d,.48,.28);
- for(let row=0;row<6;row++){const z=-8.7+row*3.45,y=row*.32;const terraceTop=.445+y,terraceHeight=terraceTop+.025;box(31,terraceHeight,3.45,riserMat,0,(-.025+terraceTop)/2,z+.45,false);box(31,.07,3.45,stepEdge,0,terraceTop-.035,z+.45,false);for(let col=0;col<13;col++){const x=-12.2+col*2.03;box(1.48,.16,.96,seatWood,x,.52+y,z,false);box(1.38,.18,.78,seatCushions[(row+col)%3],x,.68+y,z-.06,false);box(1.42,.92,.18,seatWood,x,1.05+y,z+.48,false);box(1.28,.72,.08,seatCushions[(row+col)%3],x,1.08+y,z+.37,false);for(const sx of [-.61,.61])for(const sz of [-.34,.34])box(.07,.34,.07,stepEdge,x+sx,.27+y,z+sz,false);box(.1,.58,.72,stepEdge,x-.75,.83+y,z+.06,false);box(.1,.58,.72,stepEdge,x+.75,.83+y,z+.06,false);}}
+ // GRAND ARENA — rebuilt as two grounded seating blocks with a clear central promenade.
+ const seatWood=mat(0x211e2a,.72),seatCushions=[mat(0x493344,.86),mat(0x34364d,.88),mat(0x3c4b4c,.84)],riserMat=mat(0x34313c,.92),stepEdge=mat(0x92745d,.48,.28);
+ const rowZ=[-8.5,-5.0,-1.5,2.0,5.5];
+ for(let row=0;row<rowZ.length;row++){
+  const z=rowZ[row],rise=row*.30,top=.445+rise,depth=3.5,height=top+.025;
+  // Each terrace is a solid load-bearing platform; the central aisle remains open.
+  for(const side of [-1,1]){
+   const cx=side*8.35;
+   box(14.9,height,depth,riserMat,cx,(-.025+top)/2,z+1.75,false);
+   box(14.9,.07,depth,stepEdge,cx,top-.035,z+1.75,false);
+   for(let col=0;col<5;col++){
+    const x=side*(2.65+col*2.55),cushion=seatCushions[(row+col+(side>0?1:0))%3];
+    // Seat plinth, cushion, back and arm rests all meet the terrace surface.
+    box(1.62,.16,1.02,seatWood,x,.52+rise,z,false);
+    box(1.52,.18,.84,cushion,x,.69+rise,z-.06,false);
+    box(1.56,.94,.2,seatWood,x,1.06+rise,z+.48,false);
+    box(1.40,.72,.09,cushion,x,1.09+rise,z+.37,false);
+    for(const sx of [-.69,.69])box(.12,.58,.82,stepEdge,x+sx,.84+rise,z+.05,false);
+    // A visible steel foot and side support prevents the seats reading as floating.
+    for(const sx of [-.58,.58])box(.08,.34,.08,stepEdge,x+sx,.27+rise,z+.02,false);
+   }
+  }
+ }
+ // A continuous central promenade, with low rails and warm aisle lights.
+ box(2.7,.12,20,mat(0x3d3b56,.65,.12),0,.02,.25,false);
+ for(const side of [-1,1]){
+  for(let row=0;row<5;row++){
+   const post=box(.09,.72,.09,goldMat,side*1.48,.40,rowZ[row]+1.72,false);
+   const glow=new THREE.PointLight(0xffd18a,2.2,4);glow.position.set(side*1.48,.72,rowZ[row]+1.72);scene.add(glow);
+  }
+ }
  const skinTones=[0xf0c2a2,0xc98765,0x98634f,0x704a3e,0xe2bd9c,0xb87958],hairTones=[0x201a1c,0x493126,0x9a6336,0xd8b879,0x51495b,0x17171b],outfitTones=[0x625b68,0x76505c,0x3e6868,0x88714e,0x46566f,0x774b48,0x59664f];
  function capsuleBetween(group,a,b,r,material){const av=new THREE.Vector3(...a),bv=new THREE.Vector3(...b),delta=new THREE.Vector3().subVectors(bv,av),mesh=new THREE.Mesh(new THREE.CapsuleGeometry(r,Math.max(.05,delta.length()-r*2),5,10),material);mesh.position.copy(av.add(bv).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);return mesh;}
- // Seated audience: hips rest on the cushions, bent legs reach the terrace, and shoes touch the riser.
- for(let row=0;row<5;row++){for(let col=0;col<11;col++){if((row+col)%8===0)continue;const x=-10.2+col*2.03+(row%2)*.18,z=-8.7+row*3.45,y=row*.32,group=new THREE.Group(),skin=mat(skinTones[(row*11+col)%skinTones.length],.82),hair=mat(hairTones[(row*7+col*3)%hairTones.length],.9),outfit=mat(outfitTones[(row*5+col*2)%outfitTones.length],.88);
- const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.29,.48,6,10),outfit);torso.position.set(0,1.35,.19);torso.rotation.x=-.12;torso.castShadow=true;torso.receiveShadow=true;group.add(torso);
- const neck=new THREE.Mesh(new THREE.CylinderGeometry(.095,.11,.16,12),skin);neck.position.set(0,1.7,.08);neck.castShadow=true;group.add(neck);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.245,20,16),skin);head.scale.set(.9,1.08,.92);head.position.set(0,1.96,.055);head.castShadow=true;group.add(head);
- const hairCap=new THREE.Mesh(new THREE.SphereGeometry(.253,18,12,0,Math.PI*2,0,Math.PI*.58),hair);hairCap.scale.set(.92,1.08,.95);hairCap.position.set(0,2.02,.05);hairCap.castShadow=true;group.add(hairCap);
- const hairBack=new THREE.Mesh(new THREE.SphereGeometry(.22,14,12),hair);hairBack.scale.set(.94,1.15,.62);hairBack.position.set(0,1.9,.2);hairBack.castShadow=true;group.add(hairBack);
- const eyeMat=mat(0x282126,.5),eyeGeo=new THREE.SphereGeometry(.021,8,6);for(const ex of [-.078,.078]){const eye=new THREE.Mesh(eyeGeo,eyeMat);eye.position.set(ex,1.99,-.19);group.add(eye);}
- // Thighs angle forward from the seated hips; shins descend to the floor in front of the seat.
- capsuleBetween(group,[-.16,.91,-.02],[-.2,.88,-.5],.14,outfit);capsuleBetween(group,[.16,.91,-.02],[.2,.88,-.5],.14,outfit);
- capsuleBetween(group,[-.2,.88,-.5],[-.2,.56,-.69],.105,skin);capsuleBetween(group,[.2,.88,-.5],[.2,.56,-.69],.105,skin);
- const shoeMat=mat(0x242329,.75);for(const sx of [-.2,.2]){const shoe=new THREE.Mesh(new THREE.BoxGeometry(.22,.12,.38),shoeMat);shoe.position.set(sx,.51,-.78);shoe.castShadow=true;shoe.receiveShadow=true;group.add(shoe);}
- // Relaxed arms rest across the lap instead of hanging like a standing mannequin.
- capsuleBetween(group,[-.27,1.48,.16],[-.31,1.12,-.08],.085,skin);capsuleBetween(group,[.27,1.48,.16],[.31,1.12,-.08],.085,skin);
- capsuleBetween(group,[-.31,1.12,-.08],[-.14,.99,-.34],.075,skin);capsuleBetween(group,[.31,1.12,-.08],[.14,.99,-.34],.075,skin);
- group.position.set(x,y,z);scene.add(group);}}
+ // Seated guests are aligned toward the stage; hips meet cushions and shoes meet the terrace.
+ for(let row=0;row<5;row++){for(const side of [-1,1]){for(let col=0;col<5;col++){
+  if((row*3+col+(side>0?2:0))%9===0)continue;
+  const x=side*(2.65+col*2.55),z=rowZ[row],rise=row*.30,group=new THREE.Group();
+  const skin=mat(skinTones[(row*11+col+(side>0?2:0))%skinTones.length],.82),hair=mat(hairTones[(row*7+col*3)%hairTones.length],.9),outfit=mat(outfitTones[(row*5+col*2)%outfitTones.length],.88);
+  const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.29,.48,6,10),outfit);torso.position.set(0,1.35,.19);torso.rotation.x=-.12;torso.castShadow=true;torso.receiveShadow=true;group.add(torso);
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.095,.11,.16,12),skin);neck.position.set(0,1.7,.08);neck.castShadow=true;group.add(neck);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.245,20,16),skin);head.scale.set(.9,1.08,.92);head.position.set(0,1.96,.055);head.castShadow=true;group.add(head);
+  const hairCap=new THREE.Mesh(new THREE.SphereGeometry(.253,18,12,0,Math.PI*2,0,Math.PI*.58),hair);hairCap.scale.set(.92,1.08,.95);hairCap.position.set(0,2.02,.05);hairCap.castShadow=true;group.add(hairCap);
+  const hairBack=new THREE.Mesh(new THREE.SphereGeometry(.22,14,12),hair);hairBack.scale.set(.94,1.15,.62);hairBack.position.set(0,1.9,.2);hairBack.castShadow=true;group.add(hairBack);
+  const eyeMat=mat(0x282126,.5),eyeGeo=new THREE.SphereGeometry(.021,8,6);for(const ex of [-.078,.078]){const eye=new THREE.Mesh(eyeGeo,eyeMat);eye.position.set(ex,1.99,-.19);group.add(eye);}
+  capsuleBetween(group,[-.16,.91,-.02],[-.2,.88,-.5],.14,outfit);capsuleBetween(group,[.16,.91,-.02],[.2,.88,-.5],.14,outfit);
+  capsuleBetween(group,[-.2,.88,-.5],[-.2,.56,-.69],.105,skin);capsuleBetween(group,[.2,.88,-.5],[.2,.56,-.69],.105,skin);
+  const shoeMat=mat(0x242329,.75);for(const sx of [-.2,.2]){const shoe=new THREE.Mesh(new THREE.BoxGeometry(.22,.12,.38),shoeMat);shoe.position.set(sx,.51,-.78);shoe.castShadow=true;shoe.receiveShadow=true;group.add(shoe);}
+  capsuleBetween(group,[-.27,1.48,.16],[-.31,1.12,-.08],.085,skin);capsuleBetween(group,[.27,1.48,.16],[.31,1.12,-.08],.085,skin);
+  capsuleBetween(group,[-.31,1.12,-.08],[-.14,.99,-.34],.075,skin);capsuleBetween(group,[.31,1.12,-.08],[.14,.99,-.34],.075,skin);
+  group.position.set(x,rise,z);scene.add(group);
+ }}}
  // Backstage corridor and dressing / green rooms.
  box(10,5,.35,wallMat,-10,2.4,-23,false);box(.35,5,17,wallMat,-15,2.4,-23,false);box(.35,5,17,wallMat,-5,2.4,-23,false);
  box(10,.25,17,mat(0x34314f),-10,.05,-23,false);
@@ -1507,8 +1537,17 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
  function animate(){requestAnimationFrame(animate);if(!canvas.clientWidth||!page.classList.contains("active"))return;
   const dt=Math.min(clock.getDelta(),.045),forward=(keys.has("w")||keys.has("arrowup")?-1:0)+(keys.has("s")||keys.has("arrowdown")?1:0)+move.y,side=(keys.has("d")||keys.has("arrowright")?1:0)+(keys.has("a")||keys.has("arrowleft")?-1:0)+move.x;
   const direction=new THREE.Vector3(side,0,forward);if(direction.lengthSq()>1)direction.normalize();direction.applyAxisAngle(new THREE.Vector3(0,1,0),yaw);
-  camera.position.x+=direction.x*dt*4.2;camera.position.z+=direction.z*dt*4.2;
-  camera.position.x=Math.max(-15.8,Math.min(15.8,camera.position.x));camera.position.z=Math.max(-30.5,Math.min(13.5,camera.position.z));
+  const nextX=Math.max(-15.8,Math.min(15.8,camera.position.x+direction.x*dt*4.2));
+  const nextZ=Math.max(-30.5,Math.min(13.5,camera.position.z+direction.z*dt*4.2));
+  const inAudience=nextZ>-10.4&&nextZ<7.5&&Math.abs(nextX)>1.75&&Math.abs(nextX)<15.2;
+  const inStageSideWall=nextZ<-14.6&&nextZ>-31.4&&nextX>-15.0&&nextX<-5.2;
+  const onStageEdge=nextZ<-14.6&&nextZ>-19.7&&Math.abs(nextX)>4.25&&Math.abs(nextX)<9.8;
+  // Resolve each axis independently so the player can slide along walls instead of sticking.
+  if(!inAudience&&!inStageSideWall&&!onStageEdge)camera.position.x=nextX;
+  const checkAudience=nextZ>-10.4&&nextZ<7.5&&Math.abs(camera.position.x)>1.75&&Math.abs(camera.position.x)<15.2;
+  const checkStageWall=nextZ<-14.6&&nextZ>-31.4&&camera.position.x>-15.0&&camera.position.x<-5.2;
+  const checkStageEdge=nextZ<-14.6&&nextZ>-19.7&&Math.abs(camera.position.x)>4.25&&Math.abs(camera.position.x)<9.8;
+  if(!checkAudience&&!checkStageWall&&!checkStageEdge)camera.position.z=nextZ;
   camera.position.y=1.7+floorHeight(camera.position.x,camera.position.z);camera.rotation.order="YXZ";camera.rotation.set(pitch,yaw,0);
   renderer.render(scene,camera);
  }
