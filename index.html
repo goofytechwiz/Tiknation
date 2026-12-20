@@ -1468,15 +1468,15 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
    box(14.9,height,depth,riserMat,cx,(-.025+top)/2,z+1.75,false);
    box(14.9,.07,depth,stepEdge,cx,top-.035,z+1.75,false);
    for(let col=0;col<5;col++){
-    const x=side*(2.65+col*2.55),cushion=seatCushions[(row+col+(side>0?1:0))%3];
+    const x=side*(2.65+col*2.55),seatZ=z+1.75,cushion=seatCushions[(row+col+(side>0?1:0))%3];
     // Seat plinth, cushion, back and arm rests all meet the terrace surface.
-    box(1.62,.16,1.02,seatWood,x,.52+rise,z,false);
-    box(1.52,.18,.84,cushion,x,.69+rise,z-.06,false);
-    box(1.56,.94,.2,seatWood,x,1.06+rise,z+.48,false);
-    box(1.40,.72,.09,cushion,x,1.09+rise,z+.37,false);
-    for(const sx of [-.69,.69])box(.12,.58,.82,stepEdge,x+sx,.84+rise,z+.05,false);
-    // A visible steel foot and side support prevents the seats reading as floating.
-    for(const sx of [-.58,.58])box(.08,.34,.08,stepEdge,x+sx,.27+rise,z+.02,false);
+    box(1.62,.16,1.02,seatWood,x,.52+rise,seatZ,false);
+    box(1.52,.18,.84,cushion,x,.69+rise,seatZ-.06,false);
+    box(1.56,.94,.2,seatWood,x,1.06+rise,seatZ+.48,false);
+    box(1.40,.72,.09,cushion,x,1.09+rise,seatZ+.37,false);
+    for(const sx of [-.69,.69])box(.12,.58,.82,stepEdge,x+sx,.84+rise,seatZ+.05,false);
+    // Short metal feet meet the solid terrace directly beneath each seat base.
+    for(const sx of [-.58,.58])box(.08,.08,.08,stepEdge,x+sx,.485+rise,seatZ+.02,false);
    }
   }
  }
@@ -1493,7 +1493,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
  // Seated guests are aligned toward the stage; hips meet cushions and shoes meet the terrace.
  for(let row=0;row<5;row++){for(const side of [-1,1]){for(let col=0;col<5;col++){
   if((row*3+col+(side>0?2:0))%9===0)continue;
-  const x=side*(2.65+col*2.55),z=rowZ[row],rise=row*.30,group=new THREE.Group();
+  const x=side*(2.65+col*2.55),z=rowZ[row]+1.75,rise=row*.30,group=new THREE.Group();
   const skin=mat(skinTones[(row*11+col+(side>0?2:0))%skinTones.length],.82),hair=mat(hairTones[(row*7+col*3)%hairTones.length],.9),outfit=mat(outfitTones[(row*5+col*2)%outfitTones.length],.88);
   const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.29,.48,6,10),outfit);torso.position.set(0,1.35,.19);torso.rotation.x=-.12;torso.castShadow=true;torso.receiveShadow=true;group.add(torso);
   const neck=new THREE.Mesh(new THREE.CylinderGeometry(.095,.11,.16,12),skin);neck.position.set(0,1.7,.08);neck.castShadow=true;group.add(neck);
