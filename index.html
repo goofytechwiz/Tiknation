@@ -1422,7 +1422,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
  scene.background=new THREE.Color(0x11152e);
  scene.fog=new THREE.Fog(0x11152e,22,68);
  const camera=new THREE.PerspectiveCamera(68,1,.1,120);
- camera.position.set(0,1.7,11);
+ camera.position.set(0,1.7,14.2); // Begin a little farther back for a wider first view of the promenade.
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
  renderer.shadowMap.enabled=true;
@@ -1480,13 +1480,36 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
    }
   }
  }
- // A continuous central promenade, with low rails and warm aisle lights.
- box(5.3,.12,20,mat(0x3d3b56,.65,.12),0,.02,.25,false);
+ // THE GRAND PROMENADE — layered stone, polished inlays and restrained architectural light.
+ const aisleBase=mat(0x33354d,.38,.24),aisleTileA=mat(0x44445f,.34,.2),aisleTileB=mat(0x383b56,.38,.18);
+ const aisleGold=new THREE.MeshStandardMaterial({color:0xffd89a,emissive:0xffa94f,emissiveIntensity:1.15,metalness:.62,roughness:.28});
+ const aislePink=new THREE.MeshStandardMaterial({color:0xff9bcf,emissive:0xf044a3,emissiveIntensity:.72,metalness:.4,roughness:.3});
+ const aisleTeal=new THREE.MeshStandardMaterial({color:0x83f3df,emissive:0x16cbb4,emissiveIntensity:.72,metalness:.4,roughness:.3});
+ box(5.3,.12,20,aisleBase,0,.02,.25,false);
+ // Individual inset stone panels give the central route a real, walkable floor rhythm.
+ for(let tile=0;tile<8;tile++){
+  const z= -8.25+tile*2.45;
+  box(4.82,.045,2.32,tile%2?aisleTileA:aisleTileB,0,.105,z,false);
+  box(4.72,.018,.035,aisleGold,0,.137,z-1.13,false);
+  box(4.72,.018,.035,aisleGold,0,.137,z+1.13,false);
+ }
+ // Continuous illuminated edge reveals, inset rather than raised into the walking space.
  for(const side of [-1,1]){
+  box(.045,.025,19.4,aislePink,side*2.43,.145,.25,false);
+  box(.025,.022,19.4,aisleTeal,side*2.34,.145,.25,false);
   for(let row=0;row<5;row++){
-   const post=box(.09,.72,.09,goldMat,side*2.82,.40,rowZ[row]+1.72,false);
-   const glow=new THREE.PointLight(0xffd18a,2.2,4);glow.position.set(side*2.82,.72,rowZ[row]+1.72);scene.add(glow);
+   const z=rowZ[row]+1.72;
+   box(.12,.035,.72,aisleGold,side*2.48,.15,z,false);
+   box(.09,.72,.09,goldMat,side*2.58,.40,z,false);
+   const glow=new THREE.PointLight(row%2?0xff91c8:0x78e8dc,4.4,5.5,2);glow.position.set(side*2.48,.82,z);scene.add(glow);
+   const lantern=new THREE.Mesh(new THREE.SphereGeometry(.105,12,8),new THREE.MeshBasicMaterial({color:row%2?0xff9acb:0x83f3df}));
+   lantern.position.set(side*2.58,.78,z);scene.add(lantern);
   }
+ }
+ // Soft pools of colour travel across the floor from the stage, without obscuring the route.
+ for(const [x,color] of [[-1.75,0xff75b9],[0,0x8c83ff],[1.75,0x55dfd0]]){
+  const wash=new THREE.SpotLight(color,42,17,Math.PI/7,.72,1.4);
+  wash.position.set(x,6.8,-10.5);wash.target.position.set(x*.55,.1,1.5);scene.add(wash,wash.target);
  }
  const skinTones=[0xf0c2a2,0xc98765,0x98634f,0x704a3e,0xe2bd9c,0xb87958],hairTones=[0x201a1c,0x493126,0x9a6336,0xd8b879,0x51495b,0x17171b],outfitTones=[0x625b68,0x76505c,0x3e6868,0x88714e,0x46566f,0x774b48,0x59664f];
  function capsuleBetween(group,a,b,r,material){const av=new THREE.Vector3(...a),bv=new THREE.Vector3(...b),delta=new THREE.Vector3().subVectors(bv,av),mesh=new THREE.Mesh(new THREE.CapsuleGeometry(r,Math.max(.05,delta.length()-r*2),5,10),material);mesh.position.copy(av.add(bv).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);return mesh;}
