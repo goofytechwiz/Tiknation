@@ -188,31 +188,26 @@
         <div class="feed" id="discover-feed"></div>
       </section>
       <section class="page entertainment-page" id="page-entertainment">
-  <section class="stage-opening" aria-label="TikNation Grand Stage">
+  <section class="stage-opening" aria-label="TikNation walkable 3D Grand Stage">
     <div class="stage-opening-copy">
       <p class="eyebrow">TIKNATION PRESENTS · LIVE WORLDS</p>
-      <h1>A stage made for <span>big moments.</span></h1>
-      <p>A full-scale performance space with the atmosphere of a real live venue. Step into the lights and let the show begin.</p>
+      <h1>Step into the <span>spotlight.</span></h1>
+      <p>A full 3D indoor performance venue. Walk from the auditorium onto the grand stage, look around, and explore the space at your own pace.</p>
     </div>
-    <div class="grand-stage-scene" role="img" aria-label="A realistic grand indoor performance stage with towering dark curtains, architectural lighting trusses, a wide LED backdrop, polished stage floor, and dramatic spotlights. No instruments or equipment are on stage.">
-      <div class="venue-ceiling"></div>
-      <div class="venue-balcony venue-balcony-left"></div><div class="venue-balcony venue-balcony-right"></div>
-      <div class="venue-truss venue-truss-back"></div><div class="venue-truss venue-truss-front"></div>
-      <div class="venue-beam beam-one"></div><div class="venue-beam beam-two"></div><div class="venue-beam beam-three"></div><div class="venue-beam beam-four"></div>
-      <div class="stage-curtain curtain-left"></div><div class="stage-curtain curtain-right"></div>
-      <div class="stage-proscenium"></div>
-      <div class="stage-led-wall"><div class="stage-led-glow"></div><span>TIKNATION</span><small>THE WORLD IS YOURS</small></div>
-      <div class="stage-wing wing-left"></div><div class="stage-wing wing-right"></div>
-      <div class="stage-deck"><div class="stage-deck-front"></div><div class="stage-deck-edge"></div><div class="stage-floor-reflection"></div></div>
-      <div class="stage-footlights"></div>
-      <div class="venue-haze"></div>
-      <div class="venue-audience-glow"></div>
-      <div class="stage-scene-caption"><span>✦</span> THE GRAND STAGE <i></i> READY FOR THE SPOTLIGHT</div>
+    <div class="grand-stage-shell" id="grand-stage-world">
+      <canvas id="grand-stage-canvas" aria-label="Walkable 3D theatre. Use the movement pad to walk and drag the view to look around."></canvas>
+      <div class="grand-stage-topline"><span>✦ TIKNATION · GRAND STAGE</span><span>WALKABLE 3D WORLD</span></div>
+      <div class="grand-stage-controls">
+        <div class="grand-stage-pad-wrap"><div id="grand-stage-pad" class="grand-stage-pad" aria-label="Movement control"><span id="grand-stage-knob"></span></div><small>MOVE</small></div>
+        <div class="grand-stage-action-stack"><button type="button" data-grand-stage-location="entrance">Entrance</button><button type="button" data-grand-stage-location="stage">On stage</button><button type="button" data-grand-stage-location="backstage">Stage wing</button><button type="button" id="grand-stage-reset">Reset view ↺</button><button type="button" id="grand-stage-fullscreen">⛶ Full screen</button></div>
+      </div>
+      <div class="grand-stage-hint">WASD / arrows to walk · drag to look · use the pad on mobile</div>
     </div>
+    <p class="grand-stage-status" id="grand-stage-status" role="status" aria-live="polite">Loading the 3D venue…</p>
   </section>
   <section class="stage-details">
-    <div><span class="eyebrow">THE SPACE</span><h2>Room for a <span>show-stopping moment.</span></h2><p>A broad performance deck, full-height stage framing, cinematic LED backdrop, professional overhead lighting, and deep side curtains create the feeling of a purpose-built live venue.</p></div>
-    <div class="stage-detail-chips"><span>Architectural stage design</span><span>Professional theatre lighting</span><span>Wide LED backdrop</span><span>Polished performance floor</span><span>Open stage · no clutter</span></div>
+    <div><span class="eyebrow">THE GRAND STAGE</span><h2>A real space to <span>walk through.</span></h2><p>Explore a broad polished performance deck, theatre curtains, a giant LED wall, overhead lighting rigs, side-stage wings, and a full auditorium. The stage is intentionally clear—no instruments, props, or equipment.</p></div>
+    <div class="stage-detail-chips"><span>First-person movement</span><span>Look in every direction</span><span>Walk onto the stage</span><span>Full auditorium</span><span>No equipment or clutter</span></div>
   </section>
 </section>
       <section class="page creator-network-page" id="page-creator-network">
@@ -1420,5 +1415,7 @@
 })();
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="./grand-stage-3d.js?v=20261221-walkable-v1"></script>
 </body>
 </html>
