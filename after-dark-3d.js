@@ -31,15 +31,15 @@
   // Main performance stage, raised deck, steps and chrome pole.
   box(15,.85,5.5,mat(0x30213e,.25,.45),0,.42,-13.3);box(15,.16,.18,gold,0,.92,-10.5);
   box(1.1,.25,2.5,mat(0x54325d,.3,.35),0,.95,-9.2);box(1.1,.25,1.7,mat(0x68406d,.3,.35),0,1.1,-8.6);
-  const pole=new T.Mesh(new T.CylinderGeometry(.09,.09,5.5,24),mat(0xe4e9f5,.12,.92,{metalness:1}));pole.position.set(0,3.75,-13.2);pole.castShadow=true;scene.add(pole);
+  const pole=new T.Mesh(new T.CylinderGeometry(.09,.09,5.5,24),mat(0xe4e9f5,.12,.92,{metalness:1}));pole.position.set(0,3.75,-13.2);pole.castShadow=true;scene.add(pole);colliders.push({x:0,z:-13.2,w:.75,d:.75});
   const ring=new T.Mesh(new T.TorusGeometry(2.1,.07,12,64),mat(0xff78d4,.25,.55,{emissive:0xff36b6,emissiveIntensity:1.4}));ring.rotation.x=Math.PI/2;ring.position.set(0,1.02,-13.2);scene.add(ring);
   const sign=textPlane("AFTER DARK",0xffc7ed);sign.scale.set(2.4,1.3,1);sign.position.set(0,5.5,-19.35);scene.add(sign);
   // DJ booth at stage-left with decks and illuminated fascia.
-  box(4.5,1.25,1.6,mat(0x24223a,.22,.6),-10,1.1,-11.5);box(4.2,.12,.15,mat(0x78eaff,.2,.2,{emissive:0x27cfff,emissiveIntensity:2}),-10,1.65,-10.65);
+  box(4.5,1.25,1.6,mat(0x24223a,.22,.6),-10,1.1,-11.5);colliders.push({x:-10,z:-11.5,w:4.5,d:1.6});box(4.2,.12,.15,mat(0x78eaff,.2,.2,{emissive:0x27cfff,emissiveIntensity:2}),-10,1.65,-10.65);
   for(let x=-11.3;x<=-8.7;x+=1.3){const deck=new T.Mesh(new T.CylinderGeometry(.42,.42,.09,32),mat(0x090d19,.25,.7));deck.rotation.x=Math.PI/2;deck.position.set(x,1.78,-11.3);scene.add(deck);}
   const djText=textPlane("DJ BOOTH",0x8feeff);djText.scale.set(1.5,.35,1);djText.position.set(-10,2.35,-10.65);scene.add(djText);
   // VIP lounges: paired banquettes, tables and warm pools of light.
-  for(const side of [-1,1])for(const z of [-5,4]){const x=side*12;box(4.2,.8,2.1,mat(0x482747,.42,.25),x,.45,z);box(3.7,.12,1.5,mat(0x9b527f,.35,.3),x,.92,z);const table=new T.Mesh(new T.CylinderGeometry(.7,.8,.12,32),gold);table.position.set(x-side*2,1,z+1.2);scene.add(table);const glow=new T.PointLight(side<0?0xff65c8:0x65dfff,3.2,10);glow.position.set(x,3,z);scene.add(glow);}
+  for(const side of [-1,1])for(const z of [-5,4]){const x=side*12;box(4.2,.8,2.1,mat(0x482747,.42,.25),x,.45,z);box(3.7,.12,1.5,mat(0x9b527f,.35,.3),x,.92,z);colliders.push({x,z,w:4.2,d:2.1});const table=new T.Mesh(new T.CylinderGeometry(.7,.8,.12,32),gold);table.position.set(x-side*2,1,z+1.2);scene.add(table);const glow=new T.PointLight(side<0?0xff65c8:0x65dfff,3.2,10);glow.position.set(x,3,z);scene.add(glow);}
   // Side corridors connect lounge areas back to the dance floor.
   for(const side of [-1,1]){box(.15,5,18,trim,side*16.2,2.5,1);for(let z=-7;z<=9;z+=4){const lamp=box(.12,.55,.12,mat(0xffffff,.2,.1,{emissive:side<0?0xff48bd:0x54dfff,emissiveIntensity:2}),side*17.25,3,z);lamp.castShadow=false;}}
   // Light wash pools and moving overhead beams.
