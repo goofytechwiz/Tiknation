@@ -44,7 +44,7 @@
     for(const side of [-1,1]){box(.14,.09,13.1,material(side<0?0x72dfff:0xff8dd2,.2,.1,{emissive:side<0?0x36bfff:0xff4fbd,emissiveIntensity:2.6}),side*15.75,1.3,-21.35);sideGlow(side*15.3,-20,side<0?0x43cfff:0xff62c4,5,24);}
     for(let i=-4;i<=4;i++)box(.035,.025,10.5,material(i%2?0x8feaff:0xffc9ed,.2,.1,{emissive:i%2?0x5dcfff:0xff78c8,emissiveIntensity:1.5}),i*1.65,1.27,-21.3);
     // Broad shallow access ramp from floor to deck.
-    const ramp=new THREE.Mesh(new THREE.BoxGeometry(10,.2,5.2),material(0x55536b,.34,.24));ramp.position.set(0,.56,-11.65);ramp.rotation.x=.22;ramp.receiveShadow=true;ramp.castShadow=true;scene.add(ramp);
+    const ramp=new THREE.Mesh(new THREE.BoxGeometry(10,.2,5.6),material(0x55536b,.34,.24));ramp.position.set(0,.56,-11.85);ramp.rotation.x=.22;ramp.receiveShadow=true;ramp.castShadow=true;scene.add(ramp);
     box(10,.08,.13,gold,0,1.02,-14.05);
     for(const side of [-1,1]){const edge=new THREE.PointLight(side<0?0x70dfff:0xff8bcf,3.5,15);edge.position.set(side*5,1.4,-11.5);scene.add(edge);}
     // Proscenium portal frames the stage without closing the side passages.
@@ -75,7 +75,7 @@
     const exitText=makeText("EXIT",0x9dffe0);exitText.position.set(0,8.7,27.25);scene.add(exitText);
     // Keep the hall bounded while leaving the ramp and wing routes open.
     addCollider(-27,-9,1,76);addCollider(27,-9,1,76);addCollider(0,29,54,1);addCollider(0,-47,54,1);
-    addCollider(0,-28.3,25,1.1);addCollider(-17.1,-22,1,10);addCollider(17.1,-22,1,10);
+    addCollider(0,-28.3,25,1.1);
     resize();if(status)status.textContent="Grand Stage ready. Walk the ramp and explore the connected stage wings.";
   }
   function makeText(text,color){const c=document.createElement("canvas");c.width=512;c.height=128;const ctx=c.getContext("2d");ctx.clearRect(0,0,512,128);ctx.font="bold 76px Arial";ctx.textAlign="center";ctx.fillStyle="#"+color.toString(16).padStart(6,"0");ctx.shadowColor="#8fffe0";ctx.shadowBlur=18;ctx.fillText(text,256,88);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.MeshBasicMaterial({map:t,transparent:true,side:THREE.DoubleSide});return new THREE.Mesh(new THREE.PlaneGeometry(4,1),m);}
