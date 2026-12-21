@@ -2760,3 +2760,42 @@ $("#group-message-form")?.addEventListener("submit",async event=>{
 });
 
 if(new URLSearchParams(location.search).get("dreamboard")==="1"){go("dreamboard")}
+
+/* Wonderverse interactive instruments */
+(()=>{
+ const root=document.getElementById("creator-realm");if(!root)return;
+ const status=document.getElementById("realm-status"),title=document.getElementById("realm-item-title"),desc=document.getElementById("realm-item-description"),actions=document.getElementById("realm-actions"),held=document.getElementById("realm-held-prop"),mix=document.getElementById("realm-mix-status");
+ const items={
+  guitar:{name:"Crystal guitar",emoji:"🎸",description:"Pick it up, then strum the strings. Each strum plays a bright plucked chord.",pickup:true},
+  keys:{name:"Starlight keyboard",emoji:"🎹",description:"Play a little melody on the enchanted keys.",pickup:false},
+  drums:{name:"Moon drums",emoji:"🥁",description:"Tap out a beat and feel the glade light up.",pickup:false},
+  mic:{name:"Echo microphone",emoji:"🎤",description:"Pick up the mic and trigger a magical vocal echo effect.",pickup:true},
+  dj:{name:"Prism DJ deck",emoji:"🎛️",description:"Mix a loop, add a beat, and shift the sound.",pickup:false}
+ };
+ let selected=null,carried=null,audio=null,master=null,step=0;
+ function sound(){const C=window.AudioContext||window.webkitAudioContext;if(!C){mix.textContent="Audio isn't supported in this browser.";return false}if(!audio){audio=new C();master=audio.createGain();master.gain.value=.22;master.connect(audio.destination)}if(audio.state==="suspended")audio.resume();return true}
+ function tone(freq,duration=.34,wave="triangle",volume=.24,delay=0){if(!sound())return;const now=audio.currentTime+delay,osc=audio.createOscillator(),gain=audio.createGain();osc.type=wave;osc.frequency.setValueAtTime(freq,now);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(volume,now+.018);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);osc.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+duration+.03)}
+ function chord(){const chords=[[196,247,294,392],[220,262,330,440],[174,220,262,349],[196,247,311,392]];const c=chords[step++%chords.length];c.forEach((n,i)=>tone(n,.72,"triangle",.16,i*.035));flash("guitar");mix.textContent="♪ Strum! Your crystal guitar is singing."}
+ function flash(id){root.classList.remove("realm-hit");void root.offsetWidth;root.classList.add("realm-hit");const prop=root.querySelector('[data-realm-item="'+id+'"]');if(prop){prop.classList.add("is-selected");setTimeout(()=>prop.classList.remove("is-selected"),500)}}
+ function render(){const item=items[selected];if(!item){title.textContent="Choose something to play";desc.textContent="Tap an instrument in the glade to get started.";actions.innerHTML='<p class="realm-empty-hint">Your instruments are waiting in the glade.</p>';return}
+ title.textContent=item.name;desc.textContent=item.description;
+ let html="";
+ if(item.pickup){html=carried===selected?'<button class="realm-action primary" data-realm-action="play">♪ Play / use</button><button class="realm-action" data-realm-action="putdown">Put it down</button>':'<button class="realm-action primary" data-realm-action="pickup">✋ Pick it up</button>'}
+ if(selected==="guitar"&&carried==="guitar")html+='<button class="realm-action" data-realm-action="strum">🎸 Strum strings</button><button class="realm-action" data-realm-action="riff">✨ Play a riff</button>';
+ if(selected==="keys")html+='<button class="realm-action primary" data-realm-action="melody">🎼 Play melody</button>'+[0,1,2,3,4,5,6].map((n)=>'<button class="realm-action" data-note="'+n+'">'+["C","D","E","F","G","A","B"][n]+'</button>').join("");
+ if(selected==="drums")html+='<button class="realm-action primary" data-realm-action="beat">🥁 Play a beat</button><button class="realm-action" data-realm-action="fill">🥁 Drum fill</button>';
+ if(selected==="mic"&&carried==="mic")html+='<button class="realm-action primary" data-realm-action="echo">🎤 Echo effect</button><button class="realm-action" data-realm-action="putdown">Put it down</button>';
+ if(selected==="dj")html+='<button class="realm-action primary" data-realm-action="mix">▶ Start mix</button><button class="realm-action" data-realm-action="drop">✨ Add a drop</button><button class="realm-action" data-realm-action="stop">■ Stop mix</button>';
+ actions.innerHTML=html;
+ }
+ root.querySelectorAll("[data-realm-item]").forEach(button=>button.addEventListener("click",()=>{selected=button.dataset.realmItem;status.textContent=items[selected].name+" selected";root.querySelectorAll("[data-realm-item]").forEach(b=>b.classList.toggle("is-selected",b===button));render()}));
+ actions.addEventListener("click",event=>{const b=event.target.closest("button");if(!b)return;const a=b.dataset.realmAction,n=Number(b.dataset.note);if(a==="pickup"){carried=selected;held.textContent=items[selected].emoji;held.classList.remove("hidden");mix.textContent="You picked up the "+items[selected].name.toLowerCase()+".";render();return}if(a==="putdown"){carried=null;held.classList.add("hidden");mix.textContent="You set it down gently.";render();return}
+ if(a==="strum"||a==="play"&&selected==="guitar"){chord();return}if(a==="riff"){[196,247,294,330,392,494].forEach((v,i)=>tone(v,.25,"triangle",.16,i*.13));flash("guitar");mix.textContent="✨ A little guitar riff!";return}
+ if(a==="melody"){[262,330,392,523,392,330,294,262].forEach((v,i)=>tone(v,.22,"sine",.19,i*.19));flash("keys");mix.textContent="♪ A starlight melody!";return}if(Number.isInteger(n)&&b.hasAttribute("data-note")){tone([262,294,330,349,392,440,494][n],.5,"sine",.22);flash("keys");return}
+ if(a==="beat"||a==="fill"){const seq=a==="beat"?[0,.25,.5,.75]:[0,.12,.24,.36,.52,.68,.84];seq.forEach((d,i)=>{tone(i%2?115:75,.12,"sine",.3,d);tone(800+(i%3)*120,.045,"square",.035,d)});flash("drums");mix.textContent="🥁 Beat playing in the glade!";return}
+ if(a==="echo"){[440,554,659,880].forEach((v,i)=>tone(v,.5,"sine",.14,i*.18));flash("mic");mix.textContent="🎤 Echo magic activated!";return}
+ if(a==="mix"){[110,165,220,330,440,330,220,165].forEach((v,i)=>tone(v,.16,"sawtooth",.09,i*.18));flash("dj");mix.textContent="▶ Your prism mix is playing.";return}if(a==="drop"){[55,110,220,440,880].forEach((v,i)=>tone(v,.4,"sawtooth",.16,i*.08));flash("dj");mix.textContent="💥 Magical drop!";return}if(a==="stop"){if(audio){audio.close();audio=null;master=null}mix.textContent="Mix stopped.";return}
+ });
+ root.querySelectorAll("[data-realm-effect]").forEach(button=>button.addEventListener("click",()=>{const key=button.dataset.realmEffect,on=button.getAttribute("aria-pressed")!=="true";button.setAttribute("aria-pressed",String(on));root.dataset[key]=on?"on":"off";mix.textContent=key.charAt(0).toUpperCase()+key.slice(1)+(on?" enabled.":" softened.");}));
+ status.textContent="Ready to explore";root.dataset.sparkles="on";root.dataset.aurora="on";root.dataset.fog="on";root.dataset.lights="on";
+})();
