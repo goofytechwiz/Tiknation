@@ -133,6 +133,16 @@
     const neck=new T.Mesh(new T.CylinderGeometry(.045,.06,.16,8),glass);neck.position.set(16.28,2.61+level*1.05,-15+bottle*.68);scene.add(neck);
    }
   }
+  // A visible bartender and ready-to-serve zero-proof glassware.
+  const bartender=new T.Group();bartender.position.set(15.25,0,-12.6);scene.add(bartender);
+  const shirt=mat(0xe8dce8,.6,.05),vest=mat(0x24172e,.7,.1),skin=mat(0xc98c72,.8,.02),hair=mat(0x211827,.7,.02);
+  const body=new T.Mesh(new T.CylinderGeometry(.48,.56,1.3,18),shirt);body.position.set(0,2.05,0);bartender.add(body);
+  const waistcoat=new T.Mesh(new T.CylinderGeometry(.49,.57,.82,18),vest);waistcoat.position.set(0,2,-.02);bartender.add(waistcoat);
+  const head=new T.Mesh(new T.SphereGeometry(.35,18,14),skin);head.position.set(0,3,0);bartender.add(head);
+  const cap=new T.Mesh(new T.SphereGeometry(.36,18,12,0,Math.PI*2,0,Math.PI*.48),hair);cap.position.set(0,3.12,0);bartender.add(cap);
+  for(const side of [-1,1]){const arm=new T.Mesh(new T.CylinderGeometry(.13,.17,.9,12),shirt);arm.position.set(side*.55,2.08,0);arm.rotation.z=side*.22;bartender.add(arm);}
+  const bartenderGlow=new T.PointLight(0xffc2dc,1.1,5);bartenderGlow.position.set(14.7,3.3,-11.8);scene.add(bartenderGlow);
+  for(let i=0;i<3;i++){const glass=new T.Mesh(new T.CylinderGeometry(.13,.1,.38,18,1,true),new T.MeshPhysicalMaterial({color:0xe7f4ff,roughness:.08,transparent:true,opacity:.34,transmission:.4}));glass.position.set(10.2+i*1.7,1.82,-12.45);scene.add(glass);const liquid=new T.Mesh(new T.CylinderGeometry(.1,.085,.15,16),mat([0xff6caa,0x55d9d2,0xffc46f][i],.2,.1));liquid.position.set(10.2+i*1.7,1.68,-12.45);scene.add(liquid);}
   // Three stools with foot rails, spaced so the bar remains approachable.
   for(const z of [-10.7,-12.6,-14.5]){
    const stem=new T.Mesh(new T.CylinderGeometry(.075,.11,.72,12),chrome);stem.position.set(8.55,.42,z);scene.add(stem);
@@ -180,7 +190,7 @@
   {id:"dj",x:-10,z:-9.1,r:3.1,label:"DJ booth",ready:"Press E to trigger the DJ light show.",done:"DJ light show activated — the stage beams are moving."},
   {id:"dance",x:0,z:1,r:3.2,label:"Dance floor",ready:"Press E to energize the dance floor.",done:"Dance floor energized — the floor lights are pulsing."},
   {id:"vip",x:-12,z:-2.1,r:2.8,label:"VIP lounge",ready:"Press E to open the VIP lounge ambiance.",done:"VIP lounge ambiance is on — warm private lighting."},
-  {id:"bar",x:9.3,z:-12.6,r:2.8,label:"Velvet Bar",ready:"Press E to interact at the Velvet Bar.",done:"Welcome to the Velvet Bar — the counter lights are on."}
+  {id:"bar",x:9.3,z:-12.6,r:3.2,label:"Velvet Bar",ready:"Press E to browse the virtual drink menu.",done:"Welcome back to the Velvet Bar — press E to order."}
  ];
  const interactionState={dj:false,dance:false,vip:false,bar:false};
  let nearbyZone=null,ambientAudio=null,audioNodes=null,djShow=false,dancePulse=false;
@@ -208,13 +218,46 @@
   if(ambientAudio.state==="suspended"){ambientAudio.resume();audioNodes.master.gain.setTargetAtTime(.035,ambientAudio.currentTime,.2);if(status)status.textContent="Ambient club soundscape on.";}
   else{audioNodes.master.gain.setTargetAtTime(0,ambientAudio.currentTime,.15);ambientAudio.suspend();if(status)status.textContent="Ambient club soundscape off.";}
  }
+ let barMenu=null,barMenuMessage=null,heldDrink=null;
+ const virtualDrinks=[
+  {id:"berry",name:"Velvet Berry Fizz",detail:"Blackberry, lime and sparkling bubbles"},
+  {id:"peach",name:"Starlight Spritz",detail:"Peach, citrus and fresh mint"},
+  {id:"garden",name:"Neon Garden Cooler",detail:"Cucumber, melon and lime"},
+  {id:"ruby",name:"Ruby Sunset",detail:"Blood orange, pomegranate and soda"},
+  {id:"water",name:"Sparkling Water",detail:"Chilled, crisp and refreshing"},
+  {id:"citrus",name:"Citrus Soda",detail:"Lemon, orange and a little sparkle"}
+ ];
+ function createBarMenu(){
+  if(barMenu)return;
+  const css=document.createElement("style");
+  css.textContent='#vip-bar-menu{position:absolute;z-index:20;inset:10px;display:none;align-items:center;justify-content:center;padding:10px;background:#080713bb;backdrop-filter:blur(8px);border-radius:16px}#vip-bar-menu.open{display:flex}#vip-bar-menu .card{width:min(540px,100%);max-height:100%;overflow:auto;padding:18px;border:1px solid #d88cbd;border-radius:18px;background:linear-gradient(145deg,#291832,#101c31);color:#fff0fa;box-shadow:0 18px 60px #0009}#vip-bar-menu h2{margin:5px 0;font-size:27px}#vip-bar-menu p{color:#d8c5e0;font-size:13px}#vip-bar-menu .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#vip-bar-menu button{cursor:pointer}#vip-bar-menu .drink{display:flex;flex-direction:column;gap:6px;text-align:left;padding:13px;border:1px solid #76517d;border-radius:12px;background:#392442;color:white;min-height:88px}#vip-bar-menu .drink small{color:#e0cfe7}#vip-bar-menu .close{float:right;border:1px solid #a67aab;border-radius:50%;background:#21172d;color:white;width:34px;height:34px;font-size:20px}#vip-bar-menu .message{padding:10px;background:#ffffff12;border-radius:9px;min-height:38px;color:#ffd9ef}@media(max-width:520px){#vip-bar-menu .list{grid-template-columns:1fr}#vip-bar-menu .card{padding:13px}}';
+  document.head.appendChild(css);
+  barMenu=document.createElement("div");barMenu.id="vip-bar-menu";barMenu.setAttribute("role","dialog");barMenu.setAttribute("aria-modal","true");
+  barMenu.innerHTML='<div class="card"><button class="close" type="button" aria-label="Close">×</button><div style="color:#ff9bd6;font-size:11px;letter-spacing:.18em">✦ THE VELVET BAR</div><h2>What can I get you?</h2><p>Choose a virtual zero-proof drink. Your bartender will prepare it for your night.</p><div class="list">'+virtualDrinks.map(d=>'<button class="drink" type="button" data-vip-drink="'+d.id+'"><strong>'+d.name+'</strong><small>'+d.detail+'</small><small>Order ↗</small></button>').join("")+'</div><p class="message" id="vip-bar-message" aria-live="polite">Your bartender is ready.</p><p>Virtual drinks only · no purchase or payment.</p></div>';
+  host.appendChild(barMenu);barMenuMessage=barMenu.querySelector("#vip-bar-message");
+  barMenu.addEventListener("click",e=>{if(e.target===barMenu||e.target.closest(".close")){barMenu.classList.remove("open");return;}const b=e.target.closest("[data-vip-drink]");if(b)orderVirtualDrink(b.dataset.vipDrink);});
+ }
+ function showBarMenu(){createBarMenu();barMenu.classList.add("open");if(barMenuMessage)barMenuMessage.textContent="Your bartender is ready. Pick your drink.";}
+ function orderVirtualDrink(id){
+  const drink=virtualDrinks.find(d=>d.id===id);if(!drink)return;
+  if(heldDrink)camera.remove(heldDrink);
+  const colors={berry:0xd93f87,peach:0xffc66e,garden:0x51cfae,ruby:0xd94a52,water:0x9de9ff,citrus:0xffd65c};
+  const group=new T.Group(),glass=new T.Mesh(new T.CylinderGeometry(.105,.075,.27,20,1,true),new T.MeshPhysicalMaterial({color:0xf4f4ff,roughness:.08,transparent:true,opacity:.3,transmission:.5}));
+  group.add(glass);const liquid=new T.Mesh(new T.CylinderGeometry(.076,.067,.13,18),mat(colors[id],.18,.08,{emissive:colors[id],emissiveIntensity:.16}));liquid.position.y=-.025;group.add(liquid);
+  const straw=new T.Mesh(new T.CylinderGeometry(.009,.009,.31,8),mat(0xffe9f7,.25,.05));straw.position.set(.035,.16,0);straw.rotation.z=-.13;group.add(straw);
+  group.position.set(.42,-.34,-.72);group.rotation.set(.12,-.2,-.12);camera.add(group);heldDrink=group;
+  const light=scene.userData.barLight;if(light)light.intensity=4.2;
+  if(barMenuMessage)barMenuMessage.textContent="✦ "+drink.name+" — order received! Your bartender smiles and slides it across the bar. Your virtual drink is in hand.";
+  if(status)status.textContent="Your "+drink.name+" is served. Enjoy the club!";
+  interactionState.bar=true;
+ }
  function interact(){
   if(!nearbyZone){if(status)status.textContent="Walk closer to the DJ booth, dance floor, VIP lounge or Velvet Bar to interact.";return;}
+  if(nearbyZone.id==="bar"){showBarMenu();return;}
   interactionState[nearbyZone.id]=!interactionState[nearbyZone.id];
   if(nearbyZone.id==="dj"){djShow=interactionState.dj;if(ledMaterial)ledMaterial.emissive=new T.Color(interactionState.dj?0x39204c:0x000000);}
   if(nearbyZone.id==="dance"){dancePulse=interactionState.dance;}
   if(nearbyZone.id==="vip"){const lights=scene.userData.vipLights||[];lights.forEach(l=>l.intensity=interactionState.vip?5:.9);}
-  if(nearbyZone.id==="bar"){const light=scene.userData.barLight;if(light)light.intensity=interactionState.bar?5:1.4;}
   if(status)status.textContent=interactionState[nearbyZone.id]?nearbyZone.done:nearbyZone.ready;
   startAmbientSound();
  }
@@ -227,7 +270,7 @@
   if(window.__VIP_AFTER_DARK_START_REQUESTED)requestAnimationFrame(start);
   if(window.ResizeObserver){const roomResize=new ResizeObserver(()=>{if(!document.getElementById("after-dark-room").classList.contains("hidden"))resize();});roomResize.observe(host);}
  function stop(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;}
- window.addEventListener("keydown",e=>{if(!active)return;if(e.code==="KeyE"&&!e.repeat){interact();return;}if(e.code==="KeyM"&&!e.repeat){toggleAmbientSound();return;}keys[e.code]=true;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();});
+ window.addEventListener("keydown",e=>{if(!active)return;if(e.code==="Escape"&&barMenu?.classList.contains("open")){barMenu.classList.remove("open");return;}if(e.code==="KeyE"&&!e.repeat){if(barMenu?.classList.contains("open")){barMenu.classList.remove("open");return;}interact();return;}if(e.code==="KeyM"&&!e.repeat){toggleAmbientSound();return;}keys[e.code]=true;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();});
  window.addEventListener("keyup",e=>keys[e.code]=false);
  canvas.addEventListener("click",()=>{if(!matchMedia("(pointer:coarse)").matches&&canvas.requestPointerLock)canvas.requestPointerLock();});
  document.addEventListener("mousemove",e=>{if(!active||document.pointerLockElement!==canvas)return;yaw-=e.movementX*.0022;pitch=Math.max(-.9,Math.min(.9,pitch-e.movementY*.0018));});
