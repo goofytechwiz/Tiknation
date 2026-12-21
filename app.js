@@ -509,7 +509,7 @@ function go(page){const target=document.getElementById(`page-${page}`);if(!targe
 $$("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
 document.addEventListener("click",event=>{
  const enter=event.target.closest?.("#after-dark-enter");
- if(enter){const gate=document.querySelector("#after-dark-gate"),room=document.querySelector("#after-dark-room");if(gate&&room){gate.classList.add("hidden");room.classList.remove("hidden");}return}
+ if(enter){const gate=document.querySelector("#after-dark-gate"),room=document.querySelector("#after-dark-room"),status=document.querySelector("#after-dark-walk-status");if(gate&&room){gate.classList.add("hidden");room.classList.remove("hidden");window.__VIP_AFTER_DARK_START_REQUESTED=true;requestAnimationFrame(()=>{if(typeof window.startVipAfterDark3D==="function")window.startVipAfterDark3D();else if(status)status.textContent="The 3D club is still loading. If it does not appear, the browser could not load its 3D engine.";});}return}
  const vibe=event.target.closest?.("[data-vip-vibe]");
  if(vibe){const room=document.querySelector("#after-dark-room");if(room){room.dataset.vibe=vibe.dataset.vipVibe;const labels={velvet:"Velvet atmosphere selected.",neon:"Neon atmosphere selected.",starlight:"Starlight atmosphere selected."};const status=document.querySelector("#after-dark-status");if(status)status.textContent=labels[vibe.dataset.vipVibe]||"Atmosphere selected.";document.querySelectorAll("[data-vip-vibe]").forEach(button=>button.setAttribute("aria-pressed",String(button===vibe)));}return}
 });
