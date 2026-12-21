@@ -22,6 +22,13 @@
 .arena-show-actions button{border:1px solid rgba(210,195,255,.38);border-radius:12px;padding:.72rem 1rem;background:linear-gradient(120deg,rgba(113,72,174,.88),rgba(27,103,119,.88));color:#fff;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer;box-shadow:0 5px 18px rgba(0,0,0,.2)}
 .arena-show-actions button[data-show-action="stop"]{background:rgba(255,255,255,.08)}
 .arena-show-actions button:focus-visible{outline:3px solid #ffe2a5;outline-offset:3px}
+
+.creator-prep-panel{margin:.8rem 0;padding:1rem;border:1px solid rgba(205,179,255,.28);border-radius:18px;background:linear-gradient(125deg,rgba(35,25,65,.96),rgba(18,45,57,.94));color:#fff;box-shadow:0 12px 34px rgba(0,0,0,.18)}
+.creator-prep-heading{display:grid;gap:.28rem}.creator-prep-heading span{font-size:.66rem;letter-spacing:.16em;font-weight:900;color:#d7c3ff}.creator-prep-heading strong{font-size:1.05rem}.creator-prep-heading small,.creator-prep-status{color:#d1cde4;font-size:.8rem}
+.creator-look-options{display:flex;gap:.55rem;flex-wrap:wrap;margin:.85rem 0}.creator-look-options button,.creator-ready-button{border:1px solid rgba(221,205,255,.4);border-radius:999px;padding:.68rem 1rem;background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
+.creator-look-options button[aria-pressed="true"]{background:linear-gradient(110deg,#8c59d8,#258e91);border-color:#f2d8ff;box-shadow:0 0 16px rgba(150,111,255,.3)}
+.creator-ready-button{border-radius:12px;background:linear-gradient(110deg,#b76cce,#db9854);border:0;color:#21152c}.creator-prep-status{margin:.65rem 0 0}
+.creator-prep-panel button:focus-visible{outline:3px solid #ffe2a5;outline-offset:3px}
 </style></head>
 <body>
   <div class="magic-atmosphere" aria-hidden="true"><div class="magic-aurora"></div><div class="magic-moon"></div><div class="magic-motes" id="magic-motes"></div></div>
@@ -234,6 +241,16 @@
             <button type="button" data-show-action="entrance">★ Performer entrance</button>
             <button type="button" data-show-action="stop">■ Stop show</button>
           </div>
+          <section class="creator-prep-panel" aria-label="Creator preparation">
+            <div class="creator-prep-heading"><span>✦ BACKSTAGE PREP</span><strong>Choose your stage look</strong><small>Pick a look, then send your performer into the spotlight.</small></div>
+            <div class="creator-look-options" role="group" aria-label="Performer outfit">
+              <button type="button" data-performer-look="aurora" aria-pressed="true">✧ Aurora</button>
+              <button type="button" data-performer-look="neon">⚡ Neon</button>
+              <button type="button" data-performer-look="royal">♛ Royal</button>
+            </div>
+            <button type="button" class="creator-ready-button" data-prep-action="ready">★ Ready for the stage</button>
+            <p class="creator-prep-status" id="creator-prep-status" role="status" aria-live="polite">Your green room is ready. Choose a look to prepare your performer.</p>
+          </section>
           <p class="walkable-world-note" id="walkable-world-status" role="status" aria-live="polite">3D world loading. Keyboard: W A S D or arrow keys · drag to look around.</p>
           <div class="walkable-world-features"><span>🚶 Walkable 3D space</span><span>🎤 Stage access</span><span>🎭 Backstage rooms</span><span>📱 Touch controls</span></div>
           <p class="walkable-world-disclaimer">This is a single-player 3D venue prototype. Live multiplayer, real performer broadcasts and camera-based full-body tracking are separate integrations and are not switched on yet.</p>
@@ -1706,6 +1723,23 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
  let performerEntering=false,performerStart=0,performerLastStatus=0;
  function beginPerformerEntrance(){performerGroup.visible=true;performerGroup.position.set(-7.2,.78,-19.1);performerEntering=true;performerStart=clock.elapsedTime;performerSpot.intensity=70;const status=document.getElementById("walkable-world-status");if(status)status.textContent="Performer entrance! Your featured guest is walking onto the stage.";}
  document.querySelector('[data-show-action="entrance"]')?.addEventListener("click",beginPerformerEntrance);
+ const performerLooks={
+  aurora:{body:0x17263c,trim:0x8ee8e1,glow:0x176e78,label:"Aurora"},
+  neon:{body:0x241331,trim:0xff70c8,glow:0x9c2678,label:"Neon"},
+  royal:{body:0x251a45,trim:0xffd17d,glow:0x94611c,label:"Royal"}
+ };
+ function choosePerformerLook(name){
+  const look=performerLooks[name];if(!look)return;
+  performerBody.color.setHex(look.body);performerTrim.color.setHex(look.trim);performerTrim.emissive.setHex(look.glow);
+  document.querySelectorAll("[data-performer-look]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.performerLook===name)));
+  const prep=document.getElementById("creator-prep-status");if(prep)prep.textContent=look.label+" look selected. Your performer is dressed and ready for the spotlight.";
+ }
+ document.querySelectorAll("[data-performer-look]").forEach(button=>button.addEventListener("click",()=>choosePerformerLook(button.dataset.performerLook)));
+ document.querySelector('[data-prep-action="ready"]')?.addEventListener("click",()=>{
+  choosePerformerLook(document.querySelector("[data-performer-look][aria-pressed='true']")?.dataset.performerLook||"aurora");
+  beginPerformerEntrance();
+  const prep=document.getElementById("creator-prep-status");if(prep)prep.textContent="You're ready! Your performer is making the walk from backstage to center stage.";
+ });
  // Floor monitors and microphone stands give the deck believable scale.
  for(const x of [-7,-3.5,3.5,7]){
   const monitor=box(1.35,.42,.72,speakerMat,x,.98,-15.55);monitor.rotation.x=-.16;
