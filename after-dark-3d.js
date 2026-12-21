@@ -57,6 +57,10 @@
  function update(dt){const speed=keys.Shift?7.2:4.5;let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-move.y,s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+move.x;const n=Math.hypot(f,s);if(n>1){f/=n;s/=n;}const dir=new T.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),side=new T.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const dx=(dir.x*f+side.x*s)*speed*dt,dz=(dir.z*f+side.z*s)*speed*dt;const nx=camera.position.x+dx,nz=camera.position.z+dz;if(!blocked(nx,camera.position.z))camera.position.x=nx;if(!blocked(camera.position.x,nz))camera.position.z=nz;camera.position.y=1.7;camera.rotation.order="YXZ";camera.rotation.set(pitch,yaw,0,"YXZ");}
  function animate(){if(!active)return;raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;update(dt);scene.fog.density=.022+Math.sin(t*.4)*.004;beams.forEach(o=>{o.l.target.position.x=Math.sin(t*.65+o.phase)*8;o.l.target.position.z=-5+Math.cos(t*.5+o.phase)*5;o.l.target.updateMatrixWorld();o.l.intensity=82+Math.sin(t*1.8+o.phase)*28;});wash.forEach(o=>{o.l.position.x=o.x+Math.sin(t*.45+o.phase)*2.8;o.l.intensity=6+Math.sin(t*1.7+o.phase)*2.4;});renderer.render(scene,camera);}
  function start(){if(active)return;active=true;clock.start();resize();animate();}
+  // Expose an explicit start hook so the age-gate action does not depend only on observers.
+  window.startVipAfterDark3D=start;
+  if(window.__VIP_AFTER_DARK_START_REQUESTED)requestAnimationFrame(start);
+  if(window.ResizeObserver){const roomResize=new ResizeObserver(()=>{if(!document.getElementById("after-dark-room").classList.contains("hidden"))resize();});roomResize.observe(host);}
  function stop(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;}
  window.addEventListener("keydown",e=>{if(!active)return;keys[e.code]=true;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();});
  window.addEventListener("keyup",e=>keys[e.code]=false);
@@ -72,5 +76,5 @@
  new MutationObserver(()=>{if(page.classList.contains("active")&&!document.getElementById("after-dark-room").classList.contains("hidden")){start();setTimeout(resize,80);}else stop();}).observe(page,{attributes:true,attributeFilter:["class"]});
  new MutationObserver(()=>{if(!document.getElementById("after-dark-room").classList.contains("hidden")){start();setTimeout(resize,80);}else stop();}).observe(document.getElementById("after-dark-room"),{attributes:true,attributeFilter:["class"]});
  window.addEventListener("resize",resize);
- try{build();if(page.classList.contains("active")&&!document.getElementById("after-dark-room").classList.contains("hidden"))start();}catch(e){console.error("[VIP After Dark 3D]",e);if(status)status.textContent="The 3D club encountered a startup issue. Refresh and try again.";}
+ try{build();if(page.classList.contains("active")&&!document.getElementById("after-dark-room").classList.contains("hidden"))start();}catch(e){console.error("[VIP After Dark 3D]",e);if(status)status.textContent="3D startup error: "+(e&&e.message?e.message:"unknown browser error");}
 })();
