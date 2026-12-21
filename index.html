@@ -1652,8 +1652,10 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
   festival:{stage:[0xff3e82,0x39dfff,0xffb52e,0x9bff65],audience:[0x36c9ff,0xff4f9a,0x8aff68,0xffc04d],power:1.18,ambient:.55},
   midnight:{stage:[0x5545ff,0x267bff,0xb04cff,0x40d7d1],audience:[0x4939c9,0x267bff,0x9a45d6,0x2aa99d],power:.82,ambient:.32}
  };
+ let showPower=1;
  function setShowLook(name){
   const look=showLooks[name];if(!look)return;
+  showPower=look.power;
   movingFixtures.forEach(({lamp,index})=>{lamp.color.setHex(look.stage[index%look.stage.length]);lamp.intensity=95*look.power;});
   audienceSweeps.forEach(({lamp,index})=>{lamp.color.setHex(look.audience[index%look.audience.length]);lamp.intensity=30*look.power;});
   ambient.intensity=look.ambient;
@@ -1786,8 +1788,8 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
   const finaleActive=performance.now()/1000<showFinaleUntil;
   if(elapsed-lastLedFrame>.055){updateLedVisuals(elapsed);lastLedFrame=elapsed;}
   movingFixtures.forEach(({lamp,baseX,index})=>{
-   if(finaleActive)lamp.intensity=145;
-   const sweep=Math.sin(elapsed*(finaleActive?.82:.58)+index*.72);
+   lamp.intensity=finaleActive?145:95*showPower;
+   const sweep=Math.sin(elapsed*(finaleActive ? 0.82 : 0.58)+index*.72);
    lamp.target.position.set(baseX*.38+sweep*5.2,.15+Math.abs(Math.cos(elapsed*.44+index))*.9,-7.8-Math.cos(elapsed*.58+index*.72)*2.4);
   });
   audienceSweeps.forEach(({lamp,x,index})=>{
