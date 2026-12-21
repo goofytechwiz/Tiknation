@@ -6,6 +6,21 @@
  if(!window.THREE){if(status)status.textContent="The 3D engine could not load. Refresh while online.";return;}
  const T=window.THREE;let scene,camera,renderer,clock,active=false,raf=0,yaw=0,pitch=0,drag=false,lx=0,ly=0,discoBall=null,floorRings=[];
  const keys={},move={x:0,y:0},colliders=[],beams=[],wash=[];
+ const vipPalettes={
+  velvet:{background:0x080914,fog:0x171020,spots:[0xff4ebd,0x8c62ff,0x6b70ff,0xffb0d4,0xb18aff],wash:[0xff4ebd,0x9a55d8,0x725bff,0xff86c7,0xb18aff],rings:[0xff59c9,0xd78bff,0xffb1d8]},
+  neon:{background:0x030b18,fog:0x071b2b,spots:[0x00f0ff,0x1c7dff,0xff2bd6,0x65ffb8,0x8d4dff],wash:[0x00eaff,0x267cff,0xff28c8,0x53ffb2,0x9b5cff],rings:[0x00eaff,0xff29d2,0x65ffb8]},
+  starlight:{background:0x080d20,fog:0x101a36,spots:[0x9bbdff,0xc8a8ff,0x77e5ff,0xf0d8ff,0x718dff],wash:[0x829fff,0xc3a1ff,0x78dfff,0xe5c9ff,0x8caeff],rings:[0x9bbdff,0xc8a8ff,0x77e5ff]}
+ };
+ function setVipAfterDarkVibe(name){
+  const p=vipPalettes[name]||vipPalettes.velvet;
+  if(scene){scene.background.setHex(p.background);if(scene.fog)scene.fog.color.setHex(p.fog);}
+  beams.forEach((o,i)=>o.l.color.setHex(p.spots[i%p.spots.length]));
+  wash.forEach((o,i)=>o.l.color.setHex(p.wash[i%p.wash.length]));
+  floorRings.forEach((r,i)=>r.material.color.setHex(p.rings[i%p.rings.length]));
+  const room=document.getElementById("after-dark-room");if(room)room.dataset.vibe=name;
+  return !!scene;
+ }
+ window.setVipAfterDarkVibe=setVipAfterDarkVibe;
  const mat=(color,roughness=.55,metalness=.15,extra={})=>new T.MeshStandardMaterial({color,roughness,metalness,...extra});
  function box(w,h,d,m,x,y,z){const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o;}
  function addWall(x,y,z,w,h,d,m){box(w,h,d,m,x,y,z);colliders.push({x,z,w,d});}
@@ -83,6 +98,7 @@
   // Soft haze sheets at ankle height.
   for(let i=0;i<5;i++){const haze=new T.Mesh(new T.PlaneGeometry(15,3),new T.MeshBasicMaterial({color:i%2?0x7b55bd:0x9d3d88,transparent:true,opacity:.045,depthWrite:false,side:T.DoubleSide}));haze.position.set((i-2)*4,.5,-4+i*5);haze.rotation.x=-.12;scene.add(haze);}
   // Keep navigation open between entrance, dance floor, DJ, VIP and stage.
+  setVipAfterDarkVibe(document.getElementById("after-dark-room")?.dataset.vibe||"velvet");
   resize();
   if(status)status.textContent="Walkable club ready · drag to look, use the pad to move.";
  }
