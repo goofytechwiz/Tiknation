@@ -1642,10 +1642,10 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
   const z=rowZ[row],rise=row*.22,top=.20+rise;
   for(const side of [-1,1]){
    const cx=side*8;
+   // Keep one platform top surface; a coplanar decorative overlay
+   // can z-fight and make the seating appear to flicker while turning.
    const platform=box(9.3,top+.02,2.35,riserMat,cx,(-.02+top)/2,z,false);
    platform.castShadow=false;platform.receiveShadow=false;
-   const nosing=box(9.3,.035,2.35,stepEdge,cx,top-.0175,z,false);
-   nosing.castShadow=false;nosing.receiveShadow=false;
   }
   for(let col=0;col<seatXs.length;col++){
    const x=seatXs[col],side=x<0?-1:1,cushion=seatCushions[(row+col)%seatCushions.length];
