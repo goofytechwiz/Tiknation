@@ -10,7 +10,14 @@
   <link rel="stylesheet" href="./styles.css?v=20261216-bottom-nav-v2">
   <link rel="stylesheet" href="./magic-world.css?v=20261220-grand-arena-v3">
   <title>TikNation — A World of Your Own</title>
-<style>#page-entertainment .venue-scene,#page-entertainment .entertainment-hero,#page-entertainment .venue-switcher,#page-entertainment .venue-detail,#page-entertainment .world-destination-controls{display:none!important}#page-entertainment .walkable-world{margin-top:1rem}#page-entertainment .walkable-world-frame{border-radius:18px;overflow:hidden;background:#101018}#page-entertainment #tiknation-venue-3d{display:block;width:100%;height:min(70vh,680px);min-height:440px;touch-action:none}#page-entertainment .world-hint{max-width:100%;white-space:normal}</style></head>
+<style>#page-entertainment .venue-scene,#page-entertainment .entertainment-hero,#page-entertainment .venue-switcher,#page-entertainment .venue-detail,#page-entertainment .world-destination-controls{display:none!important}#page-entertainment .walkable-world{margin-top:1rem}#page-entertainment .walkable-world-frame{border-radius:18px;overflow:hidden;background:#101018}#page-entertainment #tiknation-venue-3d{display:block;width:100%;height:min(70vh,680px);min-height:440px;touch-action:none}#page-entertainment .world-hint{max-width:100%;white-space:normal}</style><style>
+.arena-show-controls{display:flex;align-items:center;justify-content:center;gap:.55rem;flex-wrap:wrap;padding:.85rem;margin:.7rem 0 0;border:1px solid rgba(190,166,255,.22);border-radius:16px;background:linear-gradient(110deg,rgba(31,26,62,.92),rgba(19,38,57,.92))}
+.arena-show-controls>span{font-size:.68rem;font-weight:800;letter-spacing:.13em;color:#d6c6ff;margin-right:.3rem}
+.arena-show-controls button{border:1px solid rgba(210,195,255,.35);border-radius:999px;padding:.62rem .9rem;background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:.78rem;font-weight:750;cursor:pointer}
+.arena-show-controls button[aria-pressed="true"]{background:linear-gradient(110deg,#8654d9,#237f91);border-color:#d9c5ff;box-shadow:0 0 18px rgba(143,112,255,.28)}
+.arena-show-controls button:focus-visible{outline:3px solid #ffe2a5;outline-offset:3px}
+@media(max-width:520px){.arena-show-controls{justify-content:flex-start}.arena-show-controls>span{width:100%}}
+</style></head>
 <body>
   <div class="magic-atmosphere" aria-hidden="true"><div class="magic-aurora"></div><div class="magic-moon"></div><div class="magic-motes" id="magic-motes"></div></div>
   <div class="app-shell">
@@ -209,6 +216,12 @@
               <div class="world-joystick-wrap"><div class="world-joystick" id="world-joystick" aria-label="Touch movement joystick"><span id="world-joystick-knob"></span></div><small>MOVE</small></div>
               <div class="world-destination-controls"><button type="button" data-world-destination="stage">🎤 Go to stage</button><button type="button" data-world-destination="backstage">🎭 Backstage</button><button type="button" data-world-destination="audience">👥 Audience</button></div>
             </div>
+          </div>
+          <div class="arena-show-controls" role="group" aria-label="Choose arena lighting">
+            <span>✦ SHOW LIGHTING</span>
+            <button type="button" data-show-look="dream" aria-pressed="true">Dream Glow</button>
+            <button type="button" data-show-look="festival" aria-pressed="false">Festival</button>
+            <button type="button" data-show-look="midnight" aria-pressed="false">Midnight</button>
           </div>
           <p class="walkable-world-note" id="walkable-world-status" role="status" aria-live="polite">3D world loading. Keyboard: W A S D or arrow keys · drag to look around.</p>
           <div class="walkable-world-features"><span>🚶 Walkable 3D space</span><span>🎤 Stage access</span><span>🎭 Backstage rooms</span><span>📱 Touch controls</span></div>
@@ -1623,6 +1636,22 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
   lamp.position.set(x,6.2,7.8);lamp.target.position.set(x*.45,.35,-12.8);
   scene.add(lamp,lamp.target);audienceSweeps.push({lamp,x,index:i});
  }
+ // User-selectable live-show lighting moods.
+ const showLooks={
+  dream:{stage:[0xff79c8,0x9b8aff,0x72e8df,0xffd28c],audience:[0xa18bff,0x6ee8dd,0xff9acb,0xffd99a],power:1.0,ambient:.48},
+  festival:{stage:[0xff3e82,0x39dfff,0xffb52e,0x9bff65],audience:[0x36c9ff,0xff4f9a,0x8aff68,0xffc04d],power:1.18,ambient:.55},
+  midnight:{stage:[0x5545ff,0x267bff,0xb04cff,0x40d7d1],audience:[0x4939c9,0x267bff,0x9a45d6,0x2aa99d],power:.82,ambient:.32}
+ };
+ function setShowLook(name){
+  const look=showLooks[name];if(!look)return;
+  movingFixtures.forEach(({lamp,index})=>{lamp.color.setHex(look.stage[index%look.stage.length]);lamp.intensity=95*look.power;});
+  audienceSweeps.forEach(({lamp,index})=>{lamp.color.setHex(look.audience[index%look.audience.length]);lamp.intensity=30*look.power;});
+  ambient.intensity=look.ambient;
+  document.querySelectorAll("[data-show-look]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.showLook===name)));
+  const status=document.getElementById("walkable-world-status");
+  if(status)status.textContent="Arena lighting changed: "+({dream:"Dream Glow",festival:"Festival",midnight:"Midnight"}[name])+".";
+ }
+ document.querySelectorAll("[data-show-look]").forEach(button=>button.addEventListener("click",()=>setShowLook(button.dataset.showLook)));
  // Floor monitors and microphone stands give the deck believable scale.
  for(const x of [-7,-3.5,3.5,7]){
   const monitor=box(1.35,.42,.72,speakerMat,x,.98,-15.55);monitor.rotation.x=-.16;
