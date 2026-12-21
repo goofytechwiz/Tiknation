@@ -1136,3 +1136,27 @@ dialog{background:linear-gradient(145deg,#fff,#fff6fb 55%,#f0fbff)!important;bor
 .grand-stage-hint{position:absolute;z-index:4;left:13px;bottom:135px;max-width:calc(100% - 26px);padding:7px 10px;border:1px solid #ffffff24;border-radius:9px;background:#080b16c9;color:#e9e3f5;font-size:.65rem;pointer-events:none}
 .grand-stage-status{min-height:40px;margin:11px 2px;padding:10px 13px;border:1px solid #ded5ee;border-radius:12px;background:#ffffffd9;color:#554a78;font-size:.8rem;font-weight:800}
 @media(max-width:700px){.grand-stage-shell{height:clamp(540px,82vh,700px);min-height:540px;border-radius:15px}.grand-stage-controls{padding:10px}.grand-stage-pad{width:88px;height:88px}.grand-stage-pad:before{width:58px;height:58px}#grand-stage-knob{width:38px;height:38px}.grand-stage-action-stack{max-width:225px}.grand-stage-action-stack button{min-height:38px;padding:8px 10px;font-size:.65rem}.grand-stage-hint{bottom:112px;font-size:.58rem}.grand-stage-topline span{font-size:.53rem;padding:7px}}
+
+
+/* Compact mobile-first Grand Stage page */
+.entertainment-page{padding-top:8px!important;padding-bottom:10px!important}
+.stage-opening{margin:0 auto 12px!important;padding:12px!important;border-radius:22px!important}
+.stage-opening-copy{margin:0 auto 10px!important}
+.stage-opening-copy .eyebrow{font-size:.58rem;letter-spacing:.13em}
+.stage-opening-copy h1{font-size:clamp(1.35rem,4vw,2rem)!important;margin:2px 0!important;line-height:1.05}
+.grand-stage-shell{height:clamp(390px,62vh,560px)!important;min-height:390px!important;border-radius:16px!important}
+.grand-stage-status{min-height:0!important;margin:7px 1px 0!important;padding:6px 10px!important;font-size:.68rem!important}
+.stage-details{display:none!important}
+.grand-stage-hint{bottom:108px!important}
+@media(max-width:700px){
+ .stage-opening{padding:9px!important;margin-bottom:8px!important}
+ .stage-opening-copy{margin-bottom:7px!important}
+ .grand-stage-shell{height:clamp(390px,62svh,560px)!important;min-height:390px!important}
+ .grand-stage-pad{width:78px;height:78px}
+ .grand-stage-pad:before{width:50px;height:50px}
+ #grand-stage-knob{width:34px;height:34px}
+ .grand-stage-controls{padding:8px}
+ .grand-stage-hint{bottom:98px!important;font-size:.55rem!important}
+ .grand-stage-topline{top:8px;left:8px;right:8px}
+ .grand-stage-topline span{font-size:.48rem;padding:6px 7px}
+}
