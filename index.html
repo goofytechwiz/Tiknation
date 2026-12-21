@@ -8,7 +8,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./tiknation-icon.svg">
   <link rel="stylesheet" href="./styles.css?v=20261216-bottom-nav-v2">
-  <link rel="stylesheet" href="./magic-world.css?v=20261221-creator-network-v1">
+  <link rel="stylesheet" href="./magic-world.css?v=20261221-stage-world-v1">
   <title>TikNation — A World of Your Own</title>
 </head>
 <body>
@@ -187,7 +187,26 @@
         <div class="discover-results-head"><div><span class="eyebrow">TREASURES FROM THE NATION</span><p id="discover-results-copy" role="status" aria-live="polite">Gathering inspiration for you…</p></div><span class="discover-sparkle" aria-hidden="true">✦</span></div>
         <div class="feed" id="discover-feed"></div>
       </section>
-      <section class="page entertainment-page" id="page-entertainment"></section>
+      <section class="page entertainment-page" id="page-entertainment">
+  <section class="nation-stage-hero"><div><p class="eyebrow">TIKNATION · NATION LIVE ARENA</p><h1>Make the stage <span>come alive.</span></h1><p>Step into a walkable performance world. Explore the stage, pick up an instrument, and make some noise.</p><div class="nation-stage-tags"><span>✦ FIRST-PERSON EXPLORATION</span><span>🎸 PLAYABLE INSTRUMENTS</span><span>🌈 LIVE LIGHTING</span></div></div><div class="nation-stage-crystal" aria-hidden="true">✧</div></section>
+  <section class="nation-stage-world" id="nation-stage-world" aria-label="Walkable 3D music venue">
+    <div class="nation-stage-world-head"><div><span class="eyebrow">YOUR VENUE · YOUR MOMENT</span><h2>The <span>Nation Live Arena</span></h2><p>Walk around the venue, step onto the stage, and explore the instruments.</p></div><span class="nation-stage-ready"><i></i> WORLD READY</span></div>
+    <div class="nation-stage-frame">
+      <canvas id="nation-stage-canvas" aria-label="First-person 3D view of the TikNation music stage. Drag to look around."></canvas>
+      <div class="nation-stage-topline"><span>✦ TIKNATION · LIVE ARENA</span><span>FIRST-PERSON VIEW</span></div>
+      <div class="nation-stage-held hidden" id="nation-stage-held" aria-live="polite"></div>
+      <div class="nation-stage-bottom-controls">
+        <div class="nation-stage-joystick-area"><div id="stage-joystick" class="nation-stage-joystick" aria-label="Movement joystick"><span id="stage-joystick-knob"></span></div><small>MOVE</small></div>
+        <div class="nation-stage-actions"><button type="button" id="stage-interact" disabled>Explore</button><button type="button" id="stage-play">♪ Play</button></div>
+      </div>
+      <div class="nation-stage-hint">WASD / arrows to move · drag to look · E to interact · Space to play</div>
+    </div>
+    <div class="nation-stage-status" id="nation-stage-status" role="status" aria-live="polite">Preparing your arena…</div>
+    <div class="nation-stage-quick-controls"><button type="button" data-stage-location="front">Entrance</button><button type="button" data-stage-location="stage">Main stage</button><button type="button" data-stage-location="backstage">Backstage</button><button type="button" id="stage-reset-view">Reset view ↺</button><button type="button" id="stage-stop-audio">Stop audio ■</button></div>
+    <div class="nation-stage-equipment"><article><span>🎸</span><strong>Prism guitar</strong><small>Pick it up and strum a chord.</small></article><article><span>🎹</span><strong>Starlight keys</strong><small>Play a little melody.</small></article><article><span>🥁</span><strong>Moon drums</strong><small>Trigger a rhythm.</small></article><article><span>🎤</span><strong>Echo microphone</strong><small>Try the vocal echo effect.</small></article><article><span>🎛️</span><strong>Prism DJ console</strong><small>Play a synth mix.</small></article></div>
+    <p class="nation-stage-footnote">This is an interactive venue prototype. Instrument sounds are generated in your browser; live broadcasting and multiplayer are not connected yet.</p>
+  </section>
+</section>
       <section class="page creator-network-page" id="page-creator-network">
         <div class="creator-network-cover"><div class="creator-network-cover-glow" aria-hidden="true"></div><div class="creator-network-brandmark">t✦</div><div class="creator-network-cover-copy"><span class="creator-network-kicker">✦ THE PEOPLE BEHIND THE MAGIC</span><h1>TikNation <span>Creator Network</span></h1><p>Grow together. Create boldly. Find your people.</p></div><span class="creator-network-country">UNITED STATES +</span></div>
         <section class="creator-network-profile"><div class="creator-network-identity"><div class="creator-network-avatar">t<span>✦</span></div><div><p class="eyebrow">OFFICIAL TIKNATION NETWORK</p><h2>TikNation Creator Network</h2><p>Founded 2026 <span>·</span> United States+</p></div></div><div class="creator-network-status"><span class="creator-network-status-dot"></span><div><strong>Growing community</strong><small>Building a network where creators belong</small></div></div></section>
@@ -1148,7 +1167,7 @@
 
 
 
-<script src="./app.js?v=20261220-creator-network-live-v1"></script>
+<script src="./app.js?v=20261220-creator-network-live-v1"></script>\n<script src="./stage-world.js?v=20261221-stage-world-v1"></script>
 <script>
 /* Independent sign-in fallback: used only if app.js failed before binding auth. */
 (function () {
