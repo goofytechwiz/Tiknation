@@ -91,7 +91,7 @@
    const stem=new T.Mesh(new T.CylinderGeometry(.09,.14,.62,16),chrome);stem.position.set(tx,.36,tz);scene.add(stem);
    const base=new T.Mesh(new T.CylinderGeometry(.42,.48,.1,24),chrome);base.position.set(tx,.08,tz);scene.add(base);
    const tabletopGlow=new T.PointLight(side<0?0xff65c8:0x65dfff,1.5,5);tabletopGlow.position.set(tx,1.05,tz);scene.add(tabletopGlow);
-   const glow=new T.PointLight(side<0?0xff65c8:0x65dfff,3.2,10);glow.position.set(x,3,z);scene.add(glow);
+   const glow=new T.PointLight(side<0?0xff65c8:0x65dfff,3.2,10);glow.position.set(x,3,z);scene.add(glow);if(side<0&&z===-5){const vipGlow=new T.PointLight(0xff86c9,.9,8);vipGlow.position.set(x,2.4,z+1.3);scene.add(vipGlow);scene.userData.vipLights=[vipGlow];}
   }
   // Decorative illuminated privacy screens divide the booths while leaving the walkways open.
   for(const side of [-1,1])for(const z of [-.5,9.2]){
@@ -118,6 +118,7 @@
   // A proper cocktail bar on the right side, with a lit counter, backbar shelving and stools.
   const barStone=mat(0x211d32,.2,.58),barFront=mat(0x382039,.34,.38,{emissive:0x4c1748,emissiveIntensity:.55});
   box(6.2,1.05,1.15,barFront,12.15,.92,-12.6);colliders.push({x:12.15,z:-12.6,w:6.2,d:1.2});
+  const barLight=new T.PointLight(0xff8acb,1.4,9);barLight.position.set(12.1,2.5,-11.4);scene.add(barLight);scene.userData.barLight=barLight;
   box(6.45,.16,1.35,gold,12.15,1.52,-12.6);
   box(6.1,.1,.08,mat(0xff7bcf,.18,.2,{emissive:0xff43bd,emissiveIntensity:2.1}),12.15,.55,-11.99);
   const barSign=textPlane("THE VELVET BAR",0xffd5ed);barSign.scale.set(1.12,.35,1);barSign.position.set(12.15,2.75,-11.88);scene.add(barSign);
@@ -169,11 +170,55 @@
   // Keep navigation open between entrance, dance floor, DJ, VIP and stage.
   setVipAfterDarkVibe(document.getElementById("after-dark-room")?.dataset.vibe||"velvet");
   resize();
-  if(status)status.textContent="Walkable club ready · drag to look, use the pad to move.";
+  if(status)status.textContent="Walkable club ready · WASD / pad to move · E interact · M ambient sound.";
  }
  function resize(){if(!renderer)return;const w=host.clientWidth||innerWidth,h=host.clientHeight||520;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  function blocked(x,z){if(Math.abs(x)>17||z>18.8||z< -18.8)return true;return colliders.some(c=>Math.abs(x-c.x)<c.w/2+.42&&Math.abs(z-c.z)<c.d/2+.42);}
- function update(dt){const speed=keys.Shift?7.2:4.5;let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-move.y,s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+move.x;const n=Math.hypot(f,s);if(n>1){f/=n;s/=n;}const dir=new T.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),side=new T.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const dx=(dir.x*f+side.x*s)*speed*dt,dz=(dir.z*f+side.z*s)*speed*dt;const nx=camera.position.x+dx,nz=camera.position.z+dz;if(!blocked(nx,camera.position.z))camera.position.x=nx;if(!blocked(camera.position.x,nz))camera.position.z=nz;camera.position.y=1.7;camera.rotation.order="YXZ";camera.rotation.set(pitch,yaw,0,"YXZ");}
+
+ // Walk-up interactions: E activates the DJ, dance floor, lounge and bar.
+ const interactionZones=[
+  {id:"dj",x:-10,z:-9.1,r:3.1,label:"DJ booth",ready:"Press E to trigger the DJ light show.",done:"DJ light show activated — the stage beams are moving."},
+  {id:"dance",x:0,z:1,r:3.2,label:"Dance floor",ready:"Press E to energize the dance floor.",done:"Dance floor energized — the floor lights are pulsing."},
+  {id:"vip",x:-12,z:-2.1,r:2.8,label:"VIP lounge",ready:"Press E to open the VIP lounge ambiance.",done:"VIP lounge ambiance is on — warm private lighting."},
+  {id:"bar",x:9.3,z:-12.6,r:2.8,label:"Velvet Bar",ready:"Press E to interact at the Velvet Bar.",done:"Welcome to the Velvet Bar — the counter lights are on."}
+ ];
+ const interactionState={dj:false,dance:false,vip:false,bar:false};
+ let nearbyZone=null,ambientAudio=null,audioNodes=null;
+ function updateInteractionPrompt(){
+  nearbyZone=interactionZones.find(z=>Math.hypot(camera.position.x-z.x,camera.position.z-z.z)<z.r)||null;
+  if(status){
+   if(nearbyZone)status.textContent=interactionState[nearbyZone.id]?nearbyZone.done:nearbyZone.ready;
+   else status.textContent="Explore the club · WASD / pad to move · E to interact · M to toggle ambient sound.";
+  }
+ }
+ function startAmbientSound(){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  if(!ambientAudio){ambientAudio=new AC();const master=ambientAudio.createGain();master.gain.value=.035;master.connect(ambientAudio.destination);
+   const low=ambientAudio.createOscillator(),mid=ambientAudio.createOscillator(),filter=ambientAudio.createBiquadFilter();
+   low.type="sine";low.frequency.value=54;mid.type="triangle";mid.frequency.value=81;filter.type="lowpass";filter.frequency.value=145;
+   const lowGain=ambientAudio.createGain(),midGain=ambientAudio.createGain();lowGain.gain.value=.42;midGain.gain.value=.12;
+   low.connect(lowGain);mid.connect(midGain);lowGain.connect(filter);midGain.connect(filter);filter.connect(master);low.start();mid.start();audioNodes={master,filter};
+  }
+  if(ambientAudio.state==="suspended")ambientAudio.resume();
+  audioNodes.master.gain.setTargetAtTime(.035,ambientAudio.currentTime,.25);
+  if(status)status.textContent="Ambient club soundscape on · M toggles it. Licensed music and live audio are not connected.";
+ }
+ function toggleAmbientSound(){
+  if(!ambientAudio){startAmbientSound();return;}
+  if(ambientAudio.state==="suspended"){ambientAudio.resume();audioNodes.master.gain.setTargetAtTime(.035,ambientAudio.currentTime,.2);if(status)status.textContent="Ambient club soundscape on.";}
+  else{audioNodes.master.gain.setTargetAtTime(0,ambientAudio.currentTime,.15);ambientAudio.suspend();if(status)status.textContent="Ambient club soundscape off.";}
+ }
+ function interact(){
+  if(!nearbyZone){if(status)status.textContent="Walk closer to the DJ booth, dance floor, VIP lounge or Velvet Bar to interact.";return;}
+  interactionState[nearbyZone.id]=!interactionState[nearbyZone.id];
+  if(nearbyZone.id==="dj"){beams.forEach((o,i)=>{o.l.intensity=interactionState.dj?145:82;});if(ledMaterial)ledMaterial.emissive=new T.Color(interactionState.dj?0x39204c:0x000000);}
+  if(nearbyZone.id==="dance"){floorRings.forEach(r=>{r.material.opacity=interactionState.dance?.98:.62;});}
+  if(nearbyZone.id==="vip"){const lights=scene.userData.vipLights||[];lights.forEach(l=>l.intensity=interactionState.vip?5:.9);}
+  if(nearbyZone.id==="bar"){const light=scene.userData.barLight;if(light)light.intensity=interactionState.bar?5:1.4;}
+  if(status)status.textContent=interactionState[nearbyZone.id]?nearbyZone.done:nearbyZone.ready;
+  startAmbientSound();
+ }
+ function update(dt){const speed=keys.Shift?7.2:4.5;let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-move.y,s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+move.x;const n=Math.hypot(f,s);if(n>1){f/=n;s/=n;}const dir=new T.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),side=new T.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const dx=(dir.x*f+side.x*s)*speed*dt,dz=(dir.z*f+side.z*s)*speed*dt;const nx=camera.position.x+dx,nz=camera.position.z+dz;if(!blocked(nx,camera.position.z))camera.position.x=nx;if(!blocked(camera.position.x,nz))camera.position.z=nz;camera.position.y=1.7;camera.rotation.order="YXZ";camera.rotation.set(pitch,yaw,0,"YXZ");updateInteractionPrompt();}
  function animate(){if(!active)return;raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;update(dt);
   ledClock+=dt;if(ledCtx&&ledTexture&&ledClock>.08){ledClock=0;const g=ledCtx,w=768,h=256;g.clearRect(0,0,w,h);const grad=g.createLinearGradient(0,0,w,h);grad.addColorStop(0,"#100d27");grad.addColorStop(.5,"#401b49");grad.addColorStop(1,"#0b2037");g.fillStyle=grad;g.fillRect(0,0,w,h);g.textAlign="center";g.font="900 43px Arial";g.fillStyle="#ffe1f3";g.shadowColor="#ff59c9";g.shadowBlur=18;g.fillText("VIP AFTER DARK",w/2,72);g.shadowBlur=0;for(let i=0;i<54;i++){const bh=20+Math.abs(Math.sin(t*2.2+i*.53))*105;g.fillStyle=["#ff5dc8","#8f75ff","#58dfff","#ffbf86"][i%4];g.globalAlpha=.52+Math.sin(t*2+i)*.25;g.fillRect(12+i*14,218-bh,8,bh);}g.globalAlpha=1;g.fillStyle="#eac8ed";g.font="600 16px Arial";g.fillText("MUSIC  •  MOVEMENT  •  MOMENTS",w/2,244);ledTexture.needsUpdate=true;}if(discoBall)discoBall.rotation.y=t*.72;floorRings.forEach((r,i)=>{r.rotation.z=t*(i%2?-.12:.12);r.material.opacity=.52+Math.sin(t*2+i)*.2;});scene.fog.density=.022+Math.sin(t*.4)*.004;beams.forEach(o=>{o.l.target.position.x=Math.sin(t*.65+o.phase)*8;o.l.target.position.z=-5+Math.cos(t*.5+o.phase)*5;o.l.target.updateMatrixWorld();o.l.intensity=82+Math.sin(t*1.8+o.phase)*28;});wash.forEach(o=>{o.l.position.x=o.x+Math.sin(t*.45+o.phase)*2.8;o.l.intensity=6+Math.sin(t*1.7+o.phase)*2.4;});renderer.render(scene,camera);}
  function start(){if(active)return;active=true;clock.start();resize();animate();}
@@ -182,7 +227,7 @@
   if(window.__VIP_AFTER_DARK_START_REQUESTED)requestAnimationFrame(start);
   if(window.ResizeObserver){const roomResize=new ResizeObserver(()=>{if(!document.getElementById("after-dark-room").classList.contains("hidden"))resize();});roomResize.observe(host);}
  function stop(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;}
- window.addEventListener("keydown",e=>{if(!active)return;keys[e.code]=true;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();});
+ window.addEventListener("keydown",e=>{if(!active)return;if(e.code==="KeyE"&&!e.repeat){interact();return;}if(e.code==="KeyM"&&!e.repeat){toggleAmbientSound();return;}keys[e.code]=true;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();});
  window.addEventListener("keyup",e=>keys[e.code]=false);
  canvas.addEventListener("click",()=>{if(!matchMedia("(pointer:coarse)").matches&&canvas.requestPointerLock)canvas.requestPointerLock();});
  document.addEventListener("mousemove",e=>{if(!active||document.pointerLockElement!==canvas)return;yaw-=e.movementX*.0022;pitch=Math.max(-.9,Math.min(.9,pitch-e.movementY*.0018));});
