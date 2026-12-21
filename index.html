@@ -190,27 +190,24 @@
   <div class="creator-realm" id="creator-realm">
     <div class="realm-sky" aria-hidden="true"><span class="realm-moon"></span><span class="realm-aurora"></span><span class="realm-stars"></span></div>
     <header class="realm-heading"><p class="eyebrow">✧ TIKNATION PRESENTS</p><h1>The <span>Wonderverse</span></h1><p>A living playground for music, magic and making things together.</p><div class="realm-status"><span class="realm-live-dot"></span><span id="realm-status">Your wonderverse is waking up…</span></div></header>
-    <div class="realm-world" aria-label="Interactive magical music world">
-      <div class="realm-distant-towers" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="realm-fog realm-fog-one" aria-hidden="true"></div><div class="realm-fog realm-fog-two" aria-hidden="true"></div>
-      <div class="realm-lights" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="realm-platform"><div class="realm-platform-rune">✧</div></div>
-      <div class="realm-props">
-        <button class="realm-prop prop-guitar" type="button" data-realm-item="guitar" aria-label="Approach the crystal guitar"><span class="prop-glow"></span><span class="prop-emoji">🎸</span><span class="prop-label">Crystal guitar</span><span class="prop-hint">Pick up</span></button>
-        <button class="realm-prop prop-keys" type="button" data-realm-item="keys" aria-label="Approach the starlight keyboard"><span class="prop-glow"></span><span class="prop-emoji">🎹</span><span class="prop-label">Starlight keys</span><span class="prop-hint">Play</span></button>
-        <button class="realm-prop prop-drums" type="button" data-realm-item="drums" aria-label="Approach the moon drums"><span class="prop-glow"></span><span class="prop-emoji">🥁</span><span class="prop-label">Moon drums</span><span class="prop-hint">Play</span></button>
-        <button class="realm-prop prop-mic" type="button" data-realm-item="mic" aria-label="Approach the echo microphone"><span class="prop-glow"></span><span class="prop-emoji">🎤</span><span class="prop-label">Echo microphone</span><span class="prop-hint">Pick up</span></button>
-        <button class="realm-prop prop-dj" type="button" data-realm-item="dj" aria-label="Approach the prism DJ deck"><span class="prop-glow"></span><span class="prop-emoji">🎛️</span><span class="prop-label">Prism DJ deck</span><span class="prop-hint">Use</span></button>
+    <div class="walkable-world-frame wonderverse-3d-frame" id="wonderverse-frame" aria-label="Walkable three-dimensional concert venue">
+      <canvas id="wonderverse-canvas" aria-label="3D concert stage. Use the on-screen arrows or WASD to walk, and drag to look around."></canvas>
+      <div class="world-canvas-top"><span>✦ WONDERVERSE · LIVE VENUE</span><span id="realm-status">Building your 3D world…</span></div>
+      <div class="wonderverse-hint">WASD / ARROWS TO WALK · DRAG TO LOOK · GET CLOSE TO INTERACT</div>
+      <div class="wonderverse-movement" aria-label="Movement controls">
+        <button type="button" data-move="forward" aria-label="Walk forward">▲</button>
+        <div><button type="button" data-move="left" aria-label="Walk left">◀</button><button type="button" data-move="back" aria-label="Walk backward">▼</button><button type="button" data-move="right" aria-label="Walk right">▶</button></div>
       </div>
-      <div class="realm-player" aria-hidden="true"><span class="player-aura"></span><span class="player-body">🧙</span><span class="player-held hidden" id="realm-held-prop"></span></div>
-      <div class="realm-world-caption"><span>✦ THE MUSIC GLADE</span><span>Explore • Pick up • Play</span></div>
+      <div class="wonderverse-world-console">
+        <div class="realm-interaction-head"><div><p class="eyebrow">YOUR MAGIC, YOUR MUSIC</p><h2 id="realm-item-title">Choose something to play</h2><p id="realm-item-description">Walk up to an instrument, then select it here.</p></div><span class="realm-hand-icon">✋</span></div>
+        <div class="realm-prop-picker" aria-label="Choose an instrument">
+          <button type="button" data-realm-item="guitar">🎸 Guitar</button><button type="button" data-realm-item="keys">🎹 Keys</button><button type="button" data-realm-item="drums">🥁 Drums</button><button type="button" data-realm-item="mic">🎤 Mic</button><button type="button" data-realm-item="dj">🎛️ DJ</button>
+        </div>
+        <div class="realm-actions" id="realm-actions"><p class="realm-empty-hint">Explore the floor and find your instrument.</p></div>
+        <div class="realm-effects-row"><button type="button" class="realm-effect-button" data-realm-effect="sparkles" aria-pressed="true">✨ Sparkles</button><button type="button" class="realm-effect-button" data-realm-effect="aurora" aria-pressed="true">🌈 Aurora</button><button type="button" class="realm-effect-button" data-realm-effect="fog" aria-pressed="true">☁️ Fog</button><button type="button" class="realm-effect-button" data-realm-effect="lights" aria-pressed="true">💡 Lights</button></div>
+        <div class="realm-mix-status" id="realm-mix-status" role="status" aria-live="polite">Use the movement controls to explore. Sound starts when you play.</div>
+      </div>
     </div>
-    <section class="realm-interaction" aria-label="Equipment controls">
-      <div class="realm-interaction-head"><div><p class="eyebrow">YOUR MAGIC, YOUR MUSIC</p><h2 id="realm-item-title">Choose something to play</h2><p id="realm-item-description">Tap an instrument in the glade to get started.</p></div><span class="realm-hand-icon">✋</span></div>
-      <div class="realm-actions" id="realm-actions"><p class="realm-empty-hint">Your instruments are waiting in the glade.</p></div>
-      <div class="realm-effects-row"><button type="button" class="realm-effect-button" data-realm-effect="sparkles" aria-pressed="true">✨ Sparkles</button><button type="button" class="realm-effect-button" data-realm-effect="aurora" aria-pressed="true">🌈 Aurora</button><button type="button" class="realm-effect-button" data-realm-effect="fog" aria-pressed="true">☁️ Magic fog</button><button type="button" class="realm-effect-button" data-realm-effect="lights" aria-pressed="true">💡 Light show</button></div>
-      <div class="realm-mix-status" id="realm-mix-status" role="status" aria-live="polite">Sound starts when you interact with an instrument. Turn your volume up.</div>
-    </section>
     <p class="realm-footnote">This is your first playable wonderverse prototype. Instrument sounds are generated in your browser; no microphone or camera is activated.</p>
   </div>
 </section>
@@ -1140,6 +1137,8 @@
 
 
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js" crossorigin="anonymous"></script>
+<script src="./wonderverse-3d.js?v=20261221-walkable-v1"></script>
 <script src="./app.js?v=20261219-entertainment-v3"></script>
 <script>
 /* Independent sign-in fallback: used only if app.js failed before binding auth. */
