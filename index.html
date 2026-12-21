@@ -188,23 +188,31 @@
         <div class="feed" id="discover-feed"></div>
       </section>
       <section class="page entertainment-page" id="page-entertainment">
-  <section class="nation-stage-hero"><div><p class="eyebrow">TIKNATION · NATION LIVE ARENA</p><h1>Make the stage <span>come alive.</span></h1><p>Step into a walkable performance world. Explore the stage, pick up an instrument, and make some noise.</p><div class="nation-stage-tags"><span>✦ FIRST-PERSON EXPLORATION</span><span>🎸 PLAYABLE INSTRUMENTS</span><span>🌈 LIVE LIGHTING</span></div></div><div class="nation-stage-crystal" aria-hidden="true">✧</div></section>
-  <section class="nation-stage-world" id="nation-stage-world" aria-label="Walkable 3D music venue">
-    <div class="nation-stage-world-head"><div><span class="eyebrow">YOUR VENUE · YOUR MOMENT</span><h2>The <span>Nation Live Arena</span></h2><p>Walk around the venue, step onto the stage, and explore the instruments.</p></div><span class="nation-stage-ready"><i></i> WORLD READY</span></div>
-    <div class="nation-stage-frame">
-      <canvas id="nation-stage-canvas" aria-label="First-person 3D view of the TikNation music stage. Drag to look around."></canvas>
-      <div class="nation-stage-topline"><span>✦ TIKNATION · LIVE ARENA</span><span>FIRST-PERSON VIEW</span></div>
-      <div class="nation-stage-held hidden" id="nation-stage-held" aria-live="polite"></div>
-      <div class="nation-stage-bottom-controls">
-        <div class="nation-stage-joystick-area"><div id="stage-joystick" class="nation-stage-joystick" aria-label="Movement joystick"><span id="stage-joystick-knob"></span></div><small>MOVE</small></div>
-        <div class="nation-stage-actions"><button type="button" id="stage-interact" disabled>Explore</button><button type="button" id="stage-play">♪ Play</button></div>
-      </div>
-      <div class="nation-stage-hint">WASD / arrows to move · drag to look · E to interact · Space to play</div>
+  <section class="stage-opening" aria-label="TikNation Grand Stage">
+    <div class="stage-opening-copy">
+      <p class="eyebrow">TIKNATION PRESENTS · LIVE WORLDS</p>
+      <h1>A stage made for <span>big moments.</span></h1>
+      <p>A full-scale performance space with the atmosphere of a real live venue. Step into the lights and let the show begin.</p>
     </div>
-    <div class="nation-stage-status" id="nation-stage-status" role="status" aria-live="polite">Preparing your arena…</div>
-    <div class="nation-stage-quick-controls"><button type="button" data-stage-location="front">Entrance</button><button type="button" data-stage-location="stage">Main stage</button><button type="button" data-stage-location="backstage">Backstage</button><button type="button" id="stage-reset-view">Reset view ↺</button><button type="button" id="stage-stop-audio">Stop audio ■</button></div>
-    <div class="nation-stage-equipment"><article><span>🎸</span><strong>Prism guitar</strong><small>Pick it up and strum a chord.</small></article><article><span>🎹</span><strong>Starlight keys</strong><small>Play a little melody.</small></article><article><span>🥁</span><strong>Moon drums</strong><small>Trigger a rhythm.</small></article><article><span>🎤</span><strong>Echo microphone</strong><small>Try the vocal echo effect.</small></article><article><span>🎛️</span><strong>Prism DJ console</strong><small>Play a synth mix.</small></article></div>
-    <p class="nation-stage-footnote">This is an interactive venue prototype. Instrument sounds are generated in your browser; live broadcasting and multiplayer are not connected yet.</p>
+    <div class="grand-stage-scene" role="img" aria-label="A realistic grand indoor performance stage with towering dark curtains, architectural lighting trusses, a wide LED backdrop, polished stage floor, and dramatic spotlights. No instruments or equipment are on stage.">
+      <div class="venue-ceiling"></div>
+      <div class="venue-balcony venue-balcony-left"></div><div class="venue-balcony venue-balcony-right"></div>
+      <div class="venue-truss venue-truss-back"></div><div class="venue-truss venue-truss-front"></div>
+      <div class="venue-beam beam-one"></div><div class="venue-beam beam-two"></div><div class="venue-beam beam-three"></div><div class="venue-beam beam-four"></div>
+      <div class="stage-curtain curtain-left"></div><div class="stage-curtain curtain-right"></div>
+      <div class="stage-proscenium"></div>
+      <div class="stage-led-wall"><div class="stage-led-glow"></div><span>TIKNATION</span><small>THE WORLD IS YOURS</small></div>
+      <div class="stage-wing wing-left"></div><div class="stage-wing wing-right"></div>
+      <div class="stage-deck"><div class="stage-deck-front"></div><div class="stage-deck-edge"></div><div class="stage-floor-reflection"></div></div>
+      <div class="stage-footlights"></div>
+      <div class="venue-haze"></div>
+      <div class="venue-audience-glow"></div>
+      <div class="stage-scene-caption"><span>✦</span> THE GRAND STAGE <i></i> READY FOR THE SPOTLIGHT</div>
+    </div>
+  </section>
+  <section class="stage-details">
+    <div><span class="eyebrow">THE SPACE</span><h2>Room for a <span>show-stopping moment.</span></h2><p>A broad performance deck, full-height stage framing, cinematic LED backdrop, professional overhead lighting, and deep side curtains create the feeling of a purpose-built live venue.</p></div>
+    <div class="stage-detail-chips"><span>Architectural stage design</span><span>Professional theatre lighting</span><span>Wide LED backdrop</span><span>Polished performance floor</span><span>Open stage · no clutter</span></div>
   </section>
 </section>
       <section class="page creator-network-page" id="page-creator-network">
