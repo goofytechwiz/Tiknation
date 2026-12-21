@@ -1633,24 +1633,32 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
  }
  // A broad, shallow ramp physically connects the audience aisle to the deck.
 
- // GRAND ARENA — clean rebuild: grounded terraces and simplified, non-overlapping seats.
- const seatWood=mat(0x211e2a,.82),seatCushions=[mat(0x493344,.9),mat(0x34364d,.9),mat(0x3c4b4c,.9)],riserMat=mat(0x34313c,.96),stepEdge=mat(0x92745d,.62,.18);
- const rowZ=[-8.5,-5.0,-1.5,2.0,5.5],seatPositions=[];
+ // GRAND ARENA — fan-shaped bowl layout with a wide central aisle.
+ // Each row is a separate low platform; chairs are isolated meshes with no shared surfaces.
+ const seatWood=mat(0x252331,.9),seatCushions=[mat(0x56384f,.94),mat(0x343d58,.94),mat(0x31504e,.94)],riserMat=mat(0x34313c,.98),stepEdge=mat(0x92745d,.68,.12);
+ const rowZ=[-6.2,-2.7,.8,4.3,7.8],seatPositions=[];
+ const seatXs=[-12,-10,-8,-6,-4,4,6,8,10,12];
  for(let row=0;row<rowZ.length;row++){
-  const z=rowZ[row],rise=row*.30,top=.445+rise,depth=3.5;
+  const z=rowZ[row],rise=row*.22,top=.20+rise;
   for(const side of [-1,1]){
-   const cx=side*9.35;
-   const terrace=box(13.4,top+.025,depth,riserMat,cx,(-.025+top)/2,z+1.75,false);terrace.receiveShadow=false;
-   const lip=box(13.4,.045,depth,stepEdge,cx,top-.0225,z+1.75,false);lip.receiveShadow=false;
-   for(let col=0;col<5;col++){
-    const x=side*(3.7+col*2.4),seatZ=z+1.75,cushion=seatCushions[(row+col+(side>0?1:0))%3];
-    // Three clean solids per chair; no coplanar inserts, tiny feet, or shadow-map overlap.
-    const base=box(1.58,.20,.98,seatWood,x,top+.105,seatZ,false);
-    const pad=box(1.48,.18,.86,cushion,x,top+.295,seatZ-.04,false);
-    const back=box(1.48,.82,.16,seatWood,x,top+.69,seatZ+.40,false);
-    [base,pad,back].forEach(part=>{part.castShadow=false;part.receiveShadow=false;});
-    seatPositions.push({x,z:seatZ,y:rise,row,col,side});
-   }
+   const cx=side*8;
+   const platform=box(9.3,top+.02,2.35,riserMat,cx,(-.02+top)/2,z,false);
+   platform.castShadow=false;platform.receiveShadow=false;
+   const nosing=box(9.3,.035,2.35,stepEdge,cx,top-.0175,z,false);
+   nosing.castShadow=false;nosing.receiveShadow=false;
+  }
+  for(let col=0;col<seatXs.length;col++){
+   const x=seatXs[col],side=x<0?-1:1,cushion=seatCushions[(row+col)%seatCushions.length];
+   const chair=new THREE.Group();
+   const base=new THREE.Mesh(new THREE.BoxGeometry(1.42,.17,.88),seatWood);base.position.set(0,top+.095,0);chair.add(base);
+   const pad=new THREE.Mesh(new THREE.BoxGeometry(1.32,.15,.76),cushion);pad.position.set(0,top+.255,-.045);chair.add(pad);
+   const back=new THREE.Mesh(new THREE.BoxGeometry(1.32,.78,.15),seatWood);back.position.set(0,top+.68,.365);chair.add(back);
+   chair.traverse(part=>{if(part.isMesh){part.castShadow=false;part.receiveShadow=false;}});
+   // Gentle inward rotation makes the fan follow the stage instead of forcing a flat grid.
+   chair.position.set(x,0,z);
+   chair.rotation.y=-Math.atan2(x,Math.abs(z+18));
+   scene.add(chair);
+   seatPositions.push({x,z,y:rise,row,col,side,angle:chair.rotation.y});
   }
  }
  // THE GRAND PROMENADE — layered stone, polished inlays and restrained architectural light.
@@ -1742,7 +1750,7 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
     const d=(item.x-camera.position.x)**2+(item.z-camera.position.z)**2;
     return !best||d<best.d?{item,d}:best;
    },null).item;
-   camera.position.set(nearest.x,1.18+nearest.y,nearest.z+.92);
+   camera.position.set(nearest.x,1.22+nearest.y,nearest.z-.12);yaw=nearest.angle||0;
    yaw=0;pitch=0;move.x=move.y=0;keys.clear();
    if(knob)knob.style.transform="translate(0,0)";
   }
