@@ -1633,32 +1633,32 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
  }
  // A broad, shallow ramp physically connects the audience aisle to the deck.
 
- // GRAND ARENA — fan-shaped bowl layout with a wide central aisle.
- // Each row is a separate low platform; chairs are isolated meshes with no shared surfaces.
- const seatWood=mat(0x252331,.9),seatCushions=[mat(0x56384f,.94),mat(0x343d58,.94),mat(0x31504e,.94)],riserMat=mat(0x34313c,.98),stepEdge=mat(0x92745d,.68,.12);
- const rowZ=[-6.2,-2.7,.8,4.3,7.8],seatPositions=[];
+ // GRAND ARENA — rebuilt as a clean, curved theatre bowl.
+ // Every chair has its own separated plinth; no stacked/coplanar floor overlays.
+ const seatWood=mat(0x292638,.88),seatCushions=[mat(0x68475f,.92),mat(0x3c526b,.92),mat(0x315b59,.92)],riserMat=mat(0x343447,.96),seatPositions=[];
+ const rowZ=[-6.1,-2.8,.5,3.8,7.1];
  const seatXs=[-12,-10,-8,-6,-4,4,6,8,10,12];
  for(let row=0;row<rowZ.length;row++){
-  const z=rowZ[row],rise=row*.22,top=.20+rise;
-  for(const side of [-1,1]){
-   const cx=side*8;
-   // Keep one platform top surface; a coplanar decorative overlay
-   // can z-fight and make the seating appear to flicker while turning.
-   const platform=box(9.3,top+.02,2.35,riserMat,cx,(-.02+top)/2,z,false);
-   platform.castShadow=false;platform.receiveShadow=false;
-  }
+  const rise=row*.28;
   for(let col=0;col<seatXs.length;col++){
-   const x=seatXs[col],side=x<0?-1:1,cushion=seatCushions[(row+col)%seatCushions.length];
+   const x=seatXs[col],curve=Math.pow(Math.abs(x)/12,2)*1.35,z=rowZ[row]+curve;
+   const cushion=seatCushions[(row+col)%seatCushions.length];
+   const plinth=new THREE.Mesh(new THREE.BoxGeometry(1.78,.28,2.08),riserMat);
+   plinth.position.set(x,.14+rise,z);plinth.castShadow=false;plinth.receiveShadow=false;scene.add(plinth);
    const chair=new THREE.Group();
-   const base=new THREE.Mesh(new THREE.BoxGeometry(1.42,.17,.88),seatWood);base.position.set(0,top+.095,0);chair.add(base);
-   const pad=new THREE.Mesh(new THREE.BoxGeometry(1.32,.15,.76),cushion);pad.position.set(0,top+.255,-.045);chair.add(pad);
-   const back=new THREE.Mesh(new THREE.BoxGeometry(1.32,.78,.15),seatWood);back.position.set(0,top+.68,.365);chair.add(back);
+   const pedestal=new THREE.Mesh(new THREE.BoxGeometry(1.34,.16,1.12),seatWood);
+   pedestal.position.set(0,.38,0);chair.add(pedestal);
+   const cushionPad=new THREE.Mesh(new THREE.BoxGeometry(1.28,.18,.98),cushion);
+   cushionPad.position.set(0,.55,-.04);chair.add(cushionPad);
+   const backShell=new THREE.Mesh(new THREE.BoxGeometry(1.3,.82,.18),seatWood);
+   backShell.position.set(0,.91,.48);chair.add(backShell);
+   const backPad=new THREE.Mesh(new THREE.BoxGeometry(1.12,.62,.055),cushion);
+   backPad.position.set(0,.92,.365);chair.add(backPad);
    chair.traverse(part=>{if(part.isMesh){part.castShadow=false;part.receiveShadow=false;}});
-   // Gentle inward rotation makes the fan follow the stage instead of forcing a flat grid.
-   chair.position.set(x,0,z);
-   chair.rotation.y=-Math.atan2(x,Math.abs(z+18));
+   chair.position.set(x,rise,z);
+   chair.rotation.y=-Math.atan2(x,Math.max(10,Math.abs(z+18)))*.58;
    scene.add(chair);
-   seatPositions.push({x,z,y:rise,row,col,side,angle:chair.rotation.y});
+   seatPositions.push({x,z,y:rise,row,col,side:x<0?-1:1,angle:chair.rotation.y});
   }
  }
  // THE GRAND PROMENADE — layered stone, polished inlays and restrained architectural light.
