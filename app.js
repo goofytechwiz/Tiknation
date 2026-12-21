@@ -505,7 +505,7 @@ function initSafetyAcademy(){
 
 initSafetyAcademy();
 
-function go(page){const target=document.getElementById(`page-${page}`);if(!target)return;document.body.dataset.currentPage=page;$$(".page").forEach(p=>p.classList.toggle("active",p===target));$$("[data-page]").forEach(button=>{const active=button.dataset.page===page;button.classList.toggle("active",active);if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current")});$("#main-content")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});if(page==="safety-academy"){renderSafetyAcademyProgress();resetSafetyQuiz();resetSafetyChallenge()}if(page==="dreamboard"){loadDreamboard()}if(page==="profile"){loadCreatorPortfolio()}if(page==="discover"){recordAdventureEvent("discover") }if(page==="settings"){loadVerificationPanel();window.TikNationVerificationAcademyRefresh?.();window.TikNationFounderLockRoomRefresh?.()}}
+function go(page){const target=document.getElementById(`page-${page}`);if(!target)return;document.body.dataset.currentPage=page;$$(".page").forEach(p=>p.classList.toggle("active",p===target));$$("[data-page]").forEach(button=>{const active=button.dataset.page===page;button.classList.toggle("active",active);if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current")});$("#main-content")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});if(page==="safety-academy"){renderSafetyAcademyProgress();resetSafetyQuiz();resetSafetyChallenge()}if(page==="dreamboard"){loadDreamboard()}if(page==="profile"){loadCreatorPortfolio()}if(page==="discover"){recordAdventureEvent("discover") }if(page==="creator-network"){loadCreatorNetwork()}if(page==="settings"){loadVerificationPanel();window.TikNationVerificationAcademyRefresh?.();window.TikNationFounderLockRoomRefresh?.()}}
 $$("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
 document.addEventListener("click",event=>{
  const enter=event.target.closest?.("#after-dark-enter");
@@ -1090,6 +1090,7 @@ function initializeSupabase() {
         creatorPortfolioError = "";
       }
       updateAccountUI();
+      if (document.body.dataset.currentPage === "creator-network") Promise.resolve().then(loadCreatorNetwork);
       if (session?.user) {
         Promise.resolve().then(async () => {
           if (!currentProfile || currentProfile.id !== session.user.id) {
@@ -2758,6 +2759,138 @@ $("#group-message-form")?.addEventListener("submit",async event=>{
  if(result.error){toast("Your group message could not be sent. Check that you're still a member.");return}
  field.value="";await loadGroupMessages();toast("Group message sent.");
 });
+
+
+/* TikNation Creator Network: authenticated applications, founder review, and featured members. */
+function creatorNetworkEscape(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function creatorNetworkDate(value){
+ const date=new Date(value);return Number.isNaN(date.getTime())?"":date.toLocaleDateString([],{month:"short",day:"numeric",year:"numeric"});
+}
+async function loadCreatorNetwork(){
+ const root=$("#page-creator-network");if(!root)return;
+ const client=window.__TIKNATION_SUPABASE_CLIENT||supabaseClient;
+ const state=$("#creator-network-application-state"),form=$("#creator-network-form"),open=$("#creator-network-apply-open"),formStatus=$("#creator-network-form-status");
+ const featured=$("#creator-network-featured-creators");
+ if(!client){if(state)state.textContent="Account services are unavailable. Please refresh and try again.";return}
+ try{
+  const sessionResult=await client.auth.getSession();
+  const user=sessionResult.data?.session?.user||currentUser;
+  if(!user){
+   if(state)state.textContent="Sign in to submit an application and track its review status.";
+   if(open)open.textContent="Sign in to apply ↗";
+   if(form)form.classList.add("hidden");
+  }else{
+   if(open)open.textContent="Apply to join ↗";
+   const result=await client.from("creator_network_applications").select("id,created_at,status,reviewer_note,creator_handle").eq("user_id",user.id).order("created_at",{ascending:false}).limit(1).maybeSingle();
+   if(result.error)throw result.error;
+   const application=result.data;
+   if(application && ["pending","approved"].includes(application.status)){
+    if(form)form.classList.add("hidden");
+    if(open)open.classList.add("hidden");
+    if(state){state.classList.remove("hidden");state.innerHTML=application.status==="approved"
+      ?'<strong>✦ You are part of the Creator Network.</strong><span>Your application was approved. Welcome aboard!</span>'
+      :'<strong>⏳ Application received.</strong><span>Your application for '+creatorNetworkEscape(application.creator_handle)+' is awaiting review. Submitted '+creatorNetworkDate(application.created_at)+'.</span>';}
+   }else{
+    if(state){state.classList.remove("hidden");state.textContent=application?.status==="rejected"?"Your previous application was not approved. You may submit a new application when you're ready.":"Your Creator Network application is ready when you are.";}
+    if(open)open.classList.remove("hidden");
+    if(form)form.classList.add("hidden");
+   }
+  }
+ }catch(error){if(state)state.textContent="We couldn't load your application status. Please try again.";console.warn("Creator Network application status:",error)}
+ try{
+  const result=await client.from("creator_network_members").select("user_id,joined_at,featured_order,profiles(username,display_name,avatar_url)").eq("featured",true).order("featured_order",{ascending:true}).limit(12);
+  if(result.error)throw result.error;
+  const creators=result.data||[];
+  const count=$("#creator-network-featured-count");if(count)count.textContent=String(creators.length);
+  if(featured){
+   featured.innerHTML=creators.length?creators.map(member=>{
+    const profile=member.profiles||{},name=profile.display_name||profile.username||"TikNation creator",handle=profile.username?"@"+profile.username:"Creator";
+    return '<article class="creator-network-featured-card"><div class="creator-network-featured-avatar">'+creatorNetworkEscape((name.trim()[0]||"✦").toUpperCase())+'</div><div><strong>'+creatorNetworkEscape(name)+'</strong><small>'+creatorNetworkEscape(handle)+'</small></div><span class="creator-network-member-star">✦</span></article>';
+   }).join(""):'<div class="creator-network-empty"><span>🌟</span><strong>Featured creators are on the way.</strong><p>Creator spotlights will appear here as members are welcomed and featured.</p></div>';
+  }
+ }catch(error){if(featured)featured.textContent="Featured creators are temporarily unavailable.";console.warn("Creator Network featured creators:",error)}
+ await loadCreatorNetworkAdmin(client);
+}
+async function loadCreatorNetworkAdmin(client){
+ const panel=$("#creator-network-admin");if(!panel)return;
+ const status=$("#creator-network-admin-status"),applications=$("#creator-network-admin-applications"),members=$("#creator-network-admin-members");
+ try{
+  const [appResult,memberResult]=await Promise.all([
+   client.rpc("creator_network_founder_list_applications"),
+   client.rpc("creator_network_founder_list_members")
+  ]);
+  if(appResult.error||memberResult.error)throw appResult.error||memberResult.error;
+  panel.classList.remove("hidden");
+  if(status)status.textContent="Founder access verified · secure review tools available.";
+  const apps=appResult.data||[],roster=memberResult.data||[];
+  if(applications)applications.innerHTML=apps.length?apps.map(item=>{
+   const title=item.profile_display_name||item.profile_username||item.creator_handle;
+   const link=item.portfolio_url?'<a href="'+creatorNetworkEscape(item.portfolio_url)+'" target="_blank" rel="noopener noreferrer">Open creator link ↗</a>':"";
+   const note=item.reviewer_note?'<p class="creator-network-review-note">Review note: '+creatorNetworkEscape(item.reviewer_note)+'</p>':"";
+   const controls=item.status==="pending"?'<label>Private reviewer note<textarea data-network-note="'+creatorNetworkEscape(item.id)+'" rows="2" maxlength="2000" placeholder="Add at least 12 characters…"></textarea></label><div class="creator-network-review-actions"><button type="button" data-network-review="approved" data-application-id="'+creatorNetworkEscape(item.id)+'">Approve</button><button type="button" data-network-review="rejected" data-application-id="'+creatorNetworkEscape(item.id)+'">Decline</button></div>':'<span class="creator-network-review-status">'+creatorNetworkEscape(item.status)+'</span>';
+   return '<article class="creator-network-admin-card"><div class="creator-network-admin-card-top"><strong>'+creatorNetworkEscape(title)+'</strong><span>'+creatorNetworkEscape(item.status)+'</span></div><p>'+creatorNetworkEscape(item.creator_handle)+' · '+creatorNetworkEscape(item.creator_focus)+'</p><p>'+creatorNetworkEscape(item.why_join)+'</p>'+link+note+controls+'</article>';
+  }).join(""):'<p class="creator-network-admin-empty">No applications have been submitted yet.</p>';
+  if(members)members.innerHTML=roster.length?roster.map(member=>{
+   const name=member.display_name||member.username||"Creator";
+   return '<article class="creator-network-member-row"><div><strong>'+creatorNetworkEscape(name)+'</strong><small>@'+creatorNetworkEscape(member.username||"creator")+'</small></div><button type="button" data-network-feature="'+creatorNetworkEscape(member.user_id)+'" data-featured="'+String(!!member.featured)+'">'+(member.featured?"Remove feature":"Feature creator")+'</button></article>';
+  }).join(""):'<p class="creator-network-admin-empty">Approved members will appear here.</p>';
+ }catch(error){
+  panel.classList.add("hidden");
+  if(status)status.textContent="Founder review tools require an authorized founder account and a recent multi-factor authentication check.";
+  console.info("Creator Network founder tools are not available in this session.");
+ }
+}
+function initCreatorNetwork(){
+ const root=$("#page-creator-network");if(!root||root.dataset.networkReady==="true")return;root.dataset.networkReady="true";
+ const open=$("#creator-network-apply-open"),form=$("#creator-network-form"),close=$("#creator-network-form-close"),status=$("#creator-network-form-status");
+ open?.addEventListener("click",async()=>{
+  const client=window.__TIKNATION_SUPABASE_CLIENT||supabaseClient;
+  const session=client?await client.auth.getSession():null;
+  if(!session?.data?.session){openAuthDialog();return}
+  form?.classList.remove("hidden");open.classList.add("hidden");form?.scrollIntoView({behavior:"smooth",block:"center"});
+ });
+ close?.addEventListener("click",()=>{form?.classList.add("hidden");open?.classList.remove("hidden");if(status)status.textContent="";});
+ form?.addEventListener("submit",async event=>{
+  event.preventDefault();if(!form.reportValidity())return;
+  const client=window.__TIKNATION_SUPABASE_CLIENT||supabaseClient,button=form.querySelector('[type="submit"]');
+  if(!client){if(status)status.textContent="Account services are unavailable. Please refresh.";return}
+  button.disabled=true;button.textContent="Submitting securely…";
+  try{
+   const session=await client.auth.getSession(),user=session.data?.session?.user||currentUser;
+   if(!user){openAuthDialog();throw new Error("Please sign in before submitting your application.");}
+   const data=Object.fromEntries(new FormData(form).entries());
+   const payload={user_id:user.id,creator_handle:String(data.creator_handle||"").trim(),creator_focus:data.creator_focus,why_join:String(data.why_join||"").trim(),portfolio_url:String(data.portfolio_url||"").trim()||null};
+   const result=await client.from("creator_network_applications").insert(payload).select("id,status,created_at").single();
+   if(result.error)throw result.error;
+   form.reset();form.classList.add("hidden");open.classList.add("hidden");
+   if(status)status.textContent="Application submitted successfully. You can track its status here.";
+   await loadCreatorNetwork();
+  }catch(error){if(status)status.textContent=error?.code==="23505"?"You already have an active application in review or are already a member.":(error?.message||"We couldn't submit your application. Please try again.");}
+  finally{button.disabled=false;button.textContent="Submit application ✧";}
+ });
+ $("#creator-network-admin")?.addEventListener("click",async event=>{
+  const review=event.target.closest("[data-network-review]");
+  if(review){
+   const id=review.dataset.applicationId,note=$('[data-network-note="'+CSS.escape(id)+'"]')?.value.trim();
+   if(!note||note.length<12){toast("Please add a private review note of at least 12 characters.");return}
+   review.disabled=true;
+   const result=await (window.__TIKNATION_SUPABASE_CLIENT||supabaseClient).rpc("creator_network_founder_review_application",{p_application_id:id,p_status:review.dataset.networkReview,p_reviewer_note:note});
+   if(result.error){toast(result.error.message||"Review could not be saved.");review.disabled=false;return}
+   toast("Application review saved.");await loadCreatorNetwork();return;
+  }
+  const feature=event.target.closest("[data-network-feature]");
+  if(feature){
+   const next=feature.dataset.featured!=="true";feature.disabled=true;
+   const result=await (window.__TIKNATION_SUPABASE_CLIENT||supabaseClient).rpc("creator_network_founder_set_featured",{p_user_id:feature.dataset.networkFeature,p_featured:next,p_featured_order:100});
+   if(result.error){toast(result.error.message||"Featured status could not be updated.");feature.disabled=false;return}
+   toast(next?"Creator featured.":"Creator spotlight removed.");await loadCreatorNetwork();
+  }
+ });
+ loadCreatorNetwork();
+}
+initCreatorNetwork();
 
 if(new URLSearchParams(location.search).get("dreamboard")==="1"){go("dreamboard")}
 
