@@ -186,32 +186,7 @@
         <div class="discover-results-head"><div><span class="eyebrow">TREASURES FROM THE NATION</span><p id="discover-results-copy" role="status" aria-live="polite">Gathering inspiration for you…</p></div><span class="discover-sparkle" aria-hidden="true">✦</span></div>
         <div class="feed" id="discover-feed"></div>
       </section>
-      <section class="page entertainment-page" id="page-entertainment">
-  <div class="creator-realm" id="creator-realm">
-    <div class="realm-sky" aria-hidden="true"><span class="realm-moon"></span><span class="realm-aurora"></span><span class="realm-stars"></span></div>
-    <header class="realm-heading"><p class="eyebrow">✧ TIKNATION PRESENTS</p><h1>The <span>Wonderverse</span></h1><p>A living playground for music, magic and making things together.</p><div class="realm-status"><span class="realm-live-dot"></span><span id="realm-header-status">Your wonderverse is waking up…</span></div></header>
-    <div class="walkable-world-frame wonderverse-3d-frame" id="wonderverse-frame" aria-label="Walkable three-dimensional concert venue">
-      <canvas id="wonderverse-canvas" aria-label="3D concert stage. Use the on-screen arrows or WASD to walk, and drag to look around."></canvas>
-      <div class="world-canvas-top"><span>✦ WONDERVERSE · LIVE VENUE</span><span id="realm-status">Building your 3D world…</span></div>
-      <div class="wonderverse-hint">WASD / ARROWS TO WALK · DRAG TO LOOK · GET CLOSE TO INTERACT</div>
-      <div class="wonderverse-movement" aria-label="Movement controls">
-        <button type="button" data-move="forward" aria-label="Walk forward">▲</button>
-        <div><button type="button" data-move="left" aria-label="Walk left">◀</button><button type="button" data-move="back" aria-label="Walk backward">▼</button><button type="button" data-move="right" aria-label="Walk right">▶</button></div>
-      </div>
-      <div class="wonderverse-world-console">
-        <div class="realm-interaction-head"><div><p class="eyebrow">YOUR MAGIC, YOUR MUSIC</p><h2 id="realm-item-title">Choose something to play</h2><p id="realm-item-description">Walk up to an instrument, then select it here.</p></div><span class="realm-hand-icon">✋</span></div>
-        <div class="realm-prop-picker" aria-label="Choose an instrument">
-          <button type="button" data-realm-item="guitar">🎸 Guitar</button><button type="button" data-realm-item="keys">🎹 Keys</button><button type="button" data-realm-item="drums">🥁 Drums</button><button type="button" data-realm-item="mic">🎤 Mic</button><button type="button" data-realm-item="dj">🎛️ DJ</button>
-        </div>
-        <span id="realm-held-prop" class="hidden" aria-hidden="true"></span>
-        <div class="realm-actions" id="realm-actions"><p class="realm-empty-hint">Explore the floor and find your instrument.</p></div>
-        <div class="realm-effects-row"><button type="button" class="realm-effect-button" data-realm-effect="sparkles" aria-pressed="true">✨ Sparkles</button><button type="button" class="realm-effect-button" data-realm-effect="aurora" aria-pressed="true">🌈 Aurora</button><button type="button" class="realm-effect-button" data-realm-effect="fog" aria-pressed="true">☁️ Fog</button><button type="button" class="realm-effect-button" data-realm-effect="lights" aria-pressed="true">💡 Lights</button></div>
-        <div class="realm-mix-status" id="realm-mix-status" role="status" aria-live="polite">Use the movement controls to explore. Sound starts when you play.</div>
-      </div>
-    </div>
-    <p class="realm-footnote">This is your first playable wonderverse prototype. Instrument sounds are generated in your browser; no microphone or camera is activated.</p>
-  </div>
-</section>
+      <section class="page entertainment-page" id="page-entertainment"></section>
       <section class="page after-dark-page" id="page-after-dark">
   <div class="after-dark-topline"><span>✦ TIKNATION NIGHTLIFE</span><span class="after-dark-age">18+ DESTINATION</span></div>
   <section class="after-dark-hero"><div class="after-dark-hero-copy"><p class="eyebrow">WHEN THE LIGHTS GO LOW</p><h1>VIP <span>After Dark.</span></h1><p>A grown-up nightlife concept for music, dance and performance—separate from the all-ages Nation Live Arena.</p><div class="after-dark-tags"><span>DJ NIGHTS</span><span>POLE DANCE SHOWS</span><span>VIP LOUNGE</span></div></div><div class="after-dark-art" aria-hidden="true"><span class="after-dark-orbit"></span><span class="after-dark-disc">✦</span><span class="after-dark-beam beam-one"></span><span class="after-dark-beam beam-two"></span><span class="after-dark-art-caption">THE NIGHT IS YOURS</span></div></section>
@@ -1138,8 +1113,6 @@
 
 
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js" crossorigin="anonymous"></script>
-<script src="./wonderverse-3d.js?v=20261221-walkable-v1"></script>
 <script src="./app.js?v=20261219-entertainment-v3"></script>
 <script>
 /* Independent sign-in fallback: used only if app.js failed before binding auth. */
