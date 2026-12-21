@@ -239,6 +239,7 @@
             <button type="button" data-show-action="start">▶ Start light show</button>
             <button type="button" data-show-action="finale">✦ Big finale</button>
             <button type="button" data-show-action="entrance">★ Performer entrance</button>
+            <button type="button" data-show-action="dance">♫ Dance break</button>
             <button type="button" data-show-action="stop">■ Stop show</button>
           </div>
           <section class="creator-prep-panel" aria-label="Creator preparation">
@@ -1708,21 +1709,22 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
  const performerTrim=new THREE.MeshStandardMaterial({color:0x8ee8e1,emissive:0x176e78,emissiveIntensity:.38,metalness:.45,roughness:.3});
  const performerSkin=new THREE.MeshStandardMaterial({color:0xc88f78,roughness:.82});
  function performerPart(geometry,material,x,y,z){const part=new THREE.Mesh(geometry,material);part.position.set(x,y,z);performerGroup.add(part);return part;}
- performerPart(new THREE.SphereGeometry(.23,20,16),performerSkin,0,1.63,0);
- performerPart(new THREE.CylinderGeometry(.24,.34,.82,20),performerBody,0,.98,0);
+ const performerHead=performerPart(new THREE.SphereGeometry(.23,20,16),performerSkin,0,1.63,0);
+ const performerTorso=performerPart(new THREE.CylinderGeometry(.24,.34,.82,20),performerBody,0,.98,0);
  performerPart(new THREE.TorusGeometry(.25,.045,8,24),performerTrim,0,1.34,.02).rotation.x=Math.PI/2;
- const performerArms=[];
+ const performerArms=[],performerLegs=[];
  for(const side of [-1,1]){
   const arm=performerPart(new THREE.CylinderGeometry(.095,.12,.72,12),performerBody,side*.34,1.02,0);arm.rotation.z=side*.18;performerArms.push({arm,side});
   performerPart(new THREE.SphereGeometry(.105,12,10),performerSkin,side*.37,.61,0);
-  const leg=performerPart(new THREE.CylinderGeometry(.12,.09,.72,12),performerBody,side*.15,.36,0);leg.userData.side=side;
+  const leg=performerPart(new THREE.CylinderGeometry(.12,.09,.72,12),performerBody,side*.15,.36,0);leg.userData.side=side;performerLegs.push({leg,side});
   performerPart(new THREE.BoxGeometry(.2,.12,.38),performerTrim,side*.15,.06,.08);
  }
  const performerHalo=performerPart(new THREE.TorusGeometry(.52,.025,8,40),performerTrim,0,2.05,0);performerHalo.rotation.x=Math.PI/2;
  const performerSpot=new THREE.SpotLight(0xffd6a0,0,22,Math.PI/8,.5,1.4);performerSpot.position.set(0,8,-8);performerSpot.target=performerGroup;scene.add(performerSpot);
- let performerEntering=false,performerStart=0,performerLastStatus=0;
- function beginPerformerEntrance(){performerGroup.visible=true;performerGroup.position.set(-7.2,.78,-19.1);performerEntering=true;performerStart=clock.elapsedTime;performerSpot.intensity=70;const status=document.getElementById("walkable-world-status");if(status)status.textContent="Performer entrance! Your featured guest is walking onto the stage.";}
+ let performerEntering=false,performerDancing=false,performerStart=0,performerLastStatus=0;
+ function beginPerformerEntrance(){performerGroup.visible=true;performerGroup.position.set(-7.2,.78,-19.1);performerEntering=true;performerDancing=false;performerGroup.rotation.set(0,0,0);performerSpot.intensity=70;performerStart=clock.elapsedTime;const status=document.getElementById("walkable-world-status");if(status)status.textContent="Performer entrance! Your featured guest is walking onto the stage.";}
  document.querySelector('[data-show-action="entrance"]')?.addEventListener("click",beginPerformerEntrance);
+ document.querySelector('[data-show-action="dance"]')?.addEventListener("click",()=>{if(!performerGroup.visible){beginPerformerEntrance();performerDancing=true;}else performerDancing=!performerDancing;const status=document.getElementById("walkable-world-status");if(status)status.textContent=performerDancing?"Dance break! Your performer is moving with the lights.":"Dance paused. Your performer is holding center stage.";});
  const performerLooks={
   aurora:{body:0x17263c,trim:0x8ee8e1,glow:0x176e78,label:"Aurora"},
   neon:{body:0x241331,trim:0xff70c8,glow:0x9c2678,label:"Neon"},
@@ -1897,7 +1899,22 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
    performerGroup.position.y=.78+Math.abs(Math.sin((elapsed-performerStart)*5))*.045;
    performerArms.forEach(({arm,side})=>{arm.rotation.z=side*(.18+Math.sin((elapsed-performerStart)*5)*.24);});
    performerSpot.position.set(performerGroup.position.x,8,-10.2);performerSpot.target.position.copy(performerGroup.position);
-   if(progress>=1&&elapsed-performerLastStatus>4.5){performerEntering=false;performerLastStatus=elapsed;const status=document.getElementById("walkable-world-status");if(status)status.textContent="Your featured performer has reached center stage. Enjoy the show!";}
+   if(progress>=1&&elapsed-performerLastStatus>4.5){performerEntering=false;performerDancing=true;performerLastStatus=elapsed;const status=document.getElementById("walkable-world-status");if(status)status.textContent="Your featured performer has reached center stage and started dancing. Enjoy the show!";}
+  }
+  if(performerDancing&&!performerEntering){
+   const beat=elapsed*2.7,wave=Math.sin(beat),bounce=Math.abs(Math.sin(beat*1.0));
+   performerGroup.position.y=.78+bounce*.12;
+   performerGroup.rotation.y=Math.sin(beat*.48)*.22;
+   performerTorso.rotation.z=Math.sin(beat)*.10;
+   performerHead.rotation.z=Math.sin(beat*.72)*.08;
+   performerArms.forEach(({arm,side})=>{arm.rotation.z=side*(.48+Math.sin(beat+side*.9)*.42);arm.rotation.x=-.22-Math.max(0,Math.sin(beat+side))* .48;});
+   performerLegs.forEach(({leg,side})=>{leg.rotation.z=Math.sin(beat+side*Math.PI)*.19;});
+   performerHalo.rotation.z=elapsed*1.25;
+   performerSpot.intensity=72+Math.sin(beat*1.8)*16;
+   performerSpot.color.setHSL((.52+Math.sin(beat*.35)*.16+1)%1,.72,.72);
+  }else if(!performerEntering){
+   performerGroup.position.y=.78;performerGroup.rotation.set(0,0,0);performerTorso.rotation.set(0,0,0);performerHead.rotation.set(0,0,0);
+   performerArms.forEach(({arm,side})=>{arm.rotation.set(0,0,side*.18);});performerLegs.forEach(({leg})=>{leg.rotation.set(0,0,0);});
   }
   if(elapsed-lastLedFrame>.055){updateLedVisuals(elapsed);lastLedFrame=elapsed;}
   movingFixtures.forEach(({lamp,baseX,index})=>{
