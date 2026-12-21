@@ -207,7 +207,7 @@
             <div class="world-loading" id="world-loading" role="status">Building your 3D venue…</div>
             <div class="world-controls">
               <div class="world-joystick-wrap"><div class="world-joystick" id="world-joystick" aria-label="Touch movement joystick"><span id="world-joystick-knob"></span></div><small>MOVE</small></div>
-              <div class="world-destination-controls"><button type="button" data-world-destination="stage">🎤 Go to stage</button><button type="button" data-world-destination="backstage">🎭 Backstage</button><button type="button" data-world-destination="audience">👥 Audience</button></div><div class="world-posture-controls" role="group" aria-label="Choose whether to sit or stand"><button type="button" id="world-stand-button" aria-pressed="true">🚶 Stand</button><button type="button" id="world-sit-button" aria-pressed="false">💺 Sit in a seat</button></div>
+              <div class="world-destination-controls"><button type="button" data-world-destination="stage">🎤 Go to stage</button><button type="button" data-world-destination="backstage">🎭 Backstage</button><button type="button" data-world-destination="audience">👥 Audience</button></div>
             </div>
           </div>
           <p class="walkable-world-note" id="walkable-world-status" role="status" aria-live="polite">3D world loading. Keyboard: W A S D or arrow keys · drag to look around.</p>
@@ -1633,34 +1633,8 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
  }
  // A broad, shallow ramp physically connects the audience aisle to the deck.
 
- // GRAND ARENA — rebuilt as a clean, curved theatre bowl.
- // Every chair has its own separated plinth; no stacked/coplanar floor overlays.
- const seatWood=mat(0x292638,.88),seatCushions=[mat(0x68475f,.92),mat(0x3c526b,.92),mat(0x315b59,.92)],riserMat=mat(0x343447,.96),seatPositions=[];
+ // OPEN AUDIENCE FLOOR — all seats and raised seating platforms removed.
  const rowZ=[-6.1,-2.8,.5,3.8,7.1];
- const seatXs=[-12,-10,-8,-6,-4,4,6,8,10,12];
- for(let row=0;row<rowZ.length;row++){
-  const rise=row*.28;
-  for(let col=0;col<seatXs.length;col++){
-   const x=seatXs[col],curve=Math.pow(Math.abs(x)/12,2)*1.35,z=rowZ[row]+curve;
-   const cushion=seatCushions[(row+col)%seatCushions.length];
-   const plinth=new THREE.Mesh(new THREE.BoxGeometry(1.78,.28,2.08),riserMat);
-   plinth.position.set(x,.14+rise,z);plinth.castShadow=false;plinth.receiveShadow=false;scene.add(plinth);
-   const chair=new THREE.Group();
-   const pedestal=new THREE.Mesh(new THREE.BoxGeometry(1.34,.16,1.12),seatWood);
-   pedestal.position.set(0,.38,0);chair.add(pedestal);
-   const cushionPad=new THREE.Mesh(new THREE.BoxGeometry(1.28,.18,.98),cushion);
-   cushionPad.position.set(0,.55,-.04);chair.add(cushionPad);
-   const backShell=new THREE.Mesh(new THREE.BoxGeometry(1.3,.82,.18),seatWood);
-   backShell.position.set(0,.91,.48);chair.add(backShell);
-   const backPad=new THREE.Mesh(new THREE.BoxGeometry(1.12,.62,.055),cushion);
-   backPad.position.set(0,.92,.365);chair.add(backPad);
-   chair.traverse(part=>{if(part.isMesh){part.castShadow=false;part.receiveShadow=false;}});
-   chair.position.set(x,rise,z);
-   chair.rotation.y=-Math.atan2(x,Math.max(10,Math.abs(z+18)))*.58;
-   scene.add(chair);
-   seatPositions.push({x,z,y:rise,row,col,side:x<0?-1:1,angle:chair.rotation.y});
-  }
- }
  // THE GRAND PROMENADE — layered stone, polished inlays and restrained architectural light.
  const aisleBase=mat(0x33354d,.38,.24),aisleTileA=mat(0x44445f,.34,.2),aisleTileB=mat(0x383b56,.38,.18);
  const aisleGold=new THREE.MeshStandardMaterial({color:0xffd89a,emissive:0xffa94f,emissiveIntensity:1.15,metalness:.62,roughness:.28});
@@ -1692,28 +1666,7 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
   const wash=new THREE.SpotLight(color,42,17,Math.PI/7,.72,1.4);
   wash.position.set(x,6.8,-10.5);wash.target.position.set(x*.55,.1,1.5);scene.add(wash,wash.target);
  }
- const skinTones=[0xf0c2a2,0xc98765,0x98634f,0x704a3e,0xe2bd9c,0xb87958],hairTones=[0x201a1c,0x493126,0x9a6336,0xd8b879,0x51495b,0x17171b],outfitTones=[0x625b68,0x76505c,0x3e6868,0x88714e,0x46566f,0x774b48,0x59664f];
- function capsuleBetween(group,a,b,r,material){const av=new THREE.Vector3(...a),bv=new THREE.Vector3(...b),delta=new THREE.Vector3().subVectors(bv,av),mesh=new THREE.Mesh(new THREE.CapsuleGeometry(r,Math.max(.05,delta.length()-r*2),5,10),material);mesh.position.copy(av.add(bv).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);return mesh;}
- // Seated guests are aligned toward the stage; hips meet cushions and shoes meet the terrace.
- for(let row=0;row<5;row++){for(const side of [-1,1]){for(let col=0;col<5;col++){
-  if((row*3+col+(side>0?2:0))%9===0)continue;
-  const x=side*(3.7+col*2.4),z=rowZ[row]+1.75,rise=row*.30,group=new THREE.Group();
-  const skin=mat(skinTones[(row*11+col+(side>0?2:0))%skinTones.length],.82),hair=mat(hairTones[(row*7+col*3)%hairTones.length],.9),outfit=mat(outfitTones[(row*5+col*2)%outfitTones.length],.88);
-  const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.29,.48,6,10),outfit);torso.position.set(0,1.35,.19);torso.rotation.x=-.12;torso.castShadow=true;torso.receiveShadow=true;group.add(torso);
-  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.095,.11,.16,12),skin);neck.position.set(0,1.7,.08);neck.castShadow=true;group.add(neck);
-  const head=new THREE.Mesh(new THREE.SphereGeometry(.245,20,16),skin);head.scale.set(.9,1.08,.92);head.position.set(0,1.96,.055);head.castShadow=true;group.add(head);
-  const hairCap=new THREE.Mesh(new THREE.SphereGeometry(.253,18,12,0,Math.PI*2,0,Math.PI*.58),hair);hairCap.scale.set(.92,1.08,.95);hairCap.position.set(0,2.02,.05);hairCap.castShadow=true;group.add(hairCap);
-  const hairBack=new THREE.Mesh(new THREE.SphereGeometry(.22,14,12),hair);hairBack.scale.set(.94,1.15,.62);hairBack.position.set(0,1.9,.2);hairBack.castShadow=true;group.add(hairBack);
-  const eyeMat=mat(0x282126,.5),eyeGeo=new THREE.SphereGeometry(.021,8,6);for(const ex of [-.078,.078]){const eye=new THREE.Mesh(eyeGeo,eyeMat);eye.position.set(ex,1.99,-.19);group.add(eye);}
-  capsuleBetween(group,[-.16,.91,-.02],[-.2,.88,-.5],.14,outfit);capsuleBetween(group,[.16,.91,-.02],[.2,.88,-.5],.14,outfit);
-  capsuleBetween(group,[-.2,.88,-.5],[-.2,.56,-.69],.105,skin);capsuleBetween(group,[.2,.88,-.5],[.2,.56,-.69],.105,skin);
-  const shoeMat=mat(0x242329,.75);for(const sx of [-.2,.2]){const shoe=new THREE.Mesh(new THREE.BoxGeometry(.22,.12,.38),shoeMat);shoe.position.set(sx,.51,-.78);shoe.castShadow=true;shoe.receiveShadow=true;group.add(shoe);}
-  capsuleBetween(group,[-.27,1.48,.16],[-.31,1.12,-.08],.085,skin);capsuleBetween(group,[.27,1.48,.16],[.31,1.12,-.08],.085,skin);
-  capsuleBetween(group,[-.31,1.12,-.08],[-.14,.99,-.34],.075,skin);capsuleBetween(group,[.31,1.12,-.08],[.14,.99,-.34],.075,skin);
-  // Audience figures are static set dressing: keep them out of the dynamic shadow map to prevent shimmer/flicker as the camera turns.
-  group.traverse(child=>{if(child.isMesh){child.castShadow=false;child.receiveShadow=false;}});
-  group.position.set(x,rise,z);scene.add(group);
- }}}
+ // All seated audience figures removed with the seating.
  // Backstage corridor and dressing / green rooms.
  box(10,5,.35,wallMat,-10,2.4,-23,false);box(.35,5,17,wallMat,-15,2.4,-23,false);box(.35,5,17,wallMat,-5,2.4,-23,false);
  box(10,.25,17,mat(0x34314f),-10,.05,-23,false);
@@ -1741,25 +1694,8 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
  function sign(text,x,y,z,color){const c=document.createElement("canvas");c.width=512;c.height=128;const g=c.getContext("2d");g.fillStyle="#191b38";g.fillRect(0,0,512,128);g.strokeStyle="#d8c6ff";g.lineWidth=5;g.strokeRect(3,3,506,122);g.fillStyle=color;g.font="bold 48px Arial";g.textAlign="center";g.textBaseline="middle";g.fillText(text,256,64);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Mesh(new THREE.PlaneGeometry(4,1),new THREE.MeshBasicMaterial({map:t}));s.position.set(x,y,z);scene.add(s);}
  sign("BACKSTAGE",-10,3.8,-31.6,"#ffe29b");sign("MAIN STAGE",0,7.1,-19.4,"#ffffff");
  // Avatar visible in first person as a soft shadow / hands omitted; navigation is first-person.
- const move={x:0,y:0};let yaw=0,pitch=0,dragging=false,lastX=0,lastY=0,keys=new Set(),joystickPointer=null,seated=false;
- const standButton=document.getElementById("world-stand-button"),sitButton=document.getElementById("world-sit-button");
- function setPosture(next){
-  seated=next;
-  if(seated){
-   const nearest=seatPositions.reduce((best,item)=>{
-    const d=(item.x-camera.position.x)**2+(item.z-camera.position.z)**2;
-    return !best||d<best.d?{item,d}:best;
-   },null).item;
-   camera.position.set(nearest.x,1.22+nearest.y,nearest.z-.12);yaw=nearest.angle||0;
-   yaw=0;pitch=0;move.x=move.y=0;keys.clear();
-   if(knob)knob.style.transform="translate(0,0)";
-  }
-  if(standButton){standButton.setAttribute("aria-pressed",String(!seated));}
-  if(sitButton){sitButton.setAttribute("aria-pressed",String(seated));}
-  if(status)status.textContent=seated?"You're seated. Drag to look around; choose Stand when you're ready to walk again.":"You're standing. Use the joystick or WASD to explore the arena.";
- }
- standButton?.addEventListener("click",()=>setPosture(false));
- sitButton?.addEventListener("click",()=>setPosture(true));
+ const move={x:0,y:0};let yaw=0,pitch=0,dragging=false,lastX=0,lastY=0,keys=new Set(),joystickPointer=null;
+ if(status)status.textContent="You're standing. The audience floor is open; use the joystick or WASD to explore.";
  function floorHeight(x,z){if(z < -12.2 && z > -15.0 && x > -9.5 && x < 9.5)return Math.max(0,Math.min(.65,(-12.2-z)/2.8*.65));if(z <= -15.0 && z >= -19.5 && x > -9.5 && x < 9.5)return .65;return 0;}
  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  const ro=new ResizeObserver(resize);ro.observe(canvas);window.addEventListener("resize",resize);
@@ -1799,7 +1735,7 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
   });
   const dt=Math.min(clock.getDelta(),.035),forward=(keys.has("w")||keys.has("arrowup")?-1:0)+(keys.has("s")||keys.has("arrowdown")?1:0)+move.y,side=(keys.has("d")||keys.has("arrowright")?1:0)+(keys.has("a")||keys.has("arrowleft")?-1:0)+move.x;
   const direction=new THREE.Vector3(side,0,forward);if(direction.lengthSq()>1)direction.normalize();direction.applyAxisAngle(new THREE.Vector3(0,1,0),yaw);
-  const step=seated?0:dt*3.6,nextX=Math.max(-15.8,Math.min(15.8,camera.position.x+direction.x*step)),nextZ=Math.max(-30.5,Math.min(32.5,camera.position.z+direction.z*step));
+  const step=dt*3.6,nextX=Math.max(-15.8,Math.min(15.8,camera.position.x+direction.x*step)),nextZ=Math.max(-30.5,Math.min(32.5,camera.position.z+direction.z*step));
   // Test each axis against the same collider map to prevent diagonal snagging and camera jitter.
   if(!blocked(nextX,camera.position.z))camera.position.x=nextX;
   if(!blocked(camera.position.x,nextZ))camera.position.z=nextZ;
