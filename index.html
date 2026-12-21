@@ -1407,7 +1407,7 @@
 })();
 </script>
 <script type="module">
-import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").then(THREE=>{
+import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch(()=>import("https://esm.sh/three@0.170.0")).then(THREE=>{
 (()=>{
  const canvas=document.getElementById("tiknation-venue-3d");
  if(!canvas)return;
@@ -1458,6 +1458,17 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").then(
  }
  // Deep-framed modular LED wall and side return panels.
  box(18.2,6.2,.62,ledFrame,0,4.35,-22.15);
+ // Build the LED wall texture locally so the venue never depends on a missing asset.
+ const screenCanvas=document.createElement("canvas");screenCanvas.width=1024;screenCanvas.height=320;
+ const screenCtx=screenCanvas.getContext("2d");
+ const screenGradient=screenCtx.createLinearGradient(0,0,1024,320);
+ screenGradient.addColorStop(0,"#182a52");screenGradient.addColorStop(.48,"#6b397f");screenGradient.addColorStop(1,"#153f50");
+ screenCtx.fillStyle=screenGradient;screenCtx.fillRect(0,0,1024,320);
+ for(let i=0;i<18;i++){screenCtx.fillStyle=i%2?"rgba(255,120,190,.10)":"rgba(110,235,225,.12)";screenCtx.fillRect(i*64,0,28,320);}
+ screenCtx.textAlign="center";screenCtx.textBaseline="middle";screenCtx.shadowColor="#a7f5ff";screenCtx.shadowBlur=24;
+ screenCtx.fillStyle="#ffffff";screenCtx.font="bold 78px Arial";screenCtx.fillText("TIKNATION",512,142);
+ screenCtx.shadowBlur=10;screenCtx.fillStyle="#ffe1ae";screenCtx.font="bold 26px Arial";screenCtx.fillText("THE GRAND ARENA",512,222);
+ const screenTex=new THREE.CanvasTexture(screenCanvas);screenTex.colorSpace=THREE.SRGBColorSpace;
  box(17.35,5.35,.06,new THREE.MeshBasicMaterial({map:screenTex}),0,4.38,-21.80,false);
  for(const side of [-1,1]){
   box(2.0,4.7,.42,ledFrame,side*10.05,3.7,-21.95);
