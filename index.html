@@ -201,15 +201,24 @@
             <article><span>🎁</span><div><strong>Rewards & recognition</strong><p>Future opportunities to celebrate milestones and creator achievements.</p></div></article>
           </div>
         </section>
-        <section class="creator-network-featured"><div class="creator-network-section-heading"><div><p class="eyebrow">THE PEOPLE MAKE THE NETWORK</p><h2>Featured <span>creators.</span></h2><p>Creator spotlights will appear here as members join and choose to be featured.</p></div><span>✦</span></div><div class="creator-network-empty"><span>🌟</span><strong>The first spotlights are coming.</strong><p>Be part of the founding creator community and help shape what comes next.</p></div></section>
-        <section class="creator-network-apply" id="creator-network-apply"><div class="creator-network-apply-copy"><p class="eyebrow">YOUR NEXT CHAPTER COULD START HERE</p><h2>Interested in joining?</h2><p>Tell us a little about yourself and what you create. An application is an expression of interest, not automatic acceptance into the network.</p><button type="button" class="creator-network-apply-button" id="creator-network-apply-open">Apply to join <span>↗</span></button></div>
-          <form class="creator-network-form hidden" id="creator-network-form"><div class="creator-network-form-heading"><div><p class="eyebrow">CREATOR NETWORK APPLICATION</p><h3>Let's get to know you.</h3></div><button type="button" id="creator-network-form-close" aria-label="Close application">✕</button></div>
-            <label for="creator-network-name">Creator name or username</label><input id="creator-network-name" name="creatorName" maxlength="60" required placeholder="@yourusername">
-            <label for="creator-network-email">Email address</label><input id="creator-network-email" name="email" type="email" maxlength="120" required placeholder="you@example.com">
-            <label for="creator-network-focus">What do you create?</label><select id="creator-network-focus" name="focus" required><option value="">Choose your creator focus</option><option>LIVE streaming</option><option>Gaming</option><option>Music & performance</option><option>Art & design</option><option>Video & storytelling</option><option>Education & technology</option><option>Something else</option></select>
-            <label for="creator-network-message">Why would you like to join?</label><textarea id="creator-network-message" name="message" rows="3" maxlength="600" placeholder="Tell us what you're hoping to build…"></textarea>
-            <p class="creator-network-privacy-note">This is an application draft preview. It is saved only in this browser and is not sent to a review team yet.</p><button class="creator-network-apply-button" type="submit">Save application draft <span>✧</span></button><p class="creator-network-form-status" id="creator-network-form-status" role="status" aria-live="polite"></p>
+        <section class="creator-network-featured"><div class="creator-network-section-heading"><div><p class="eyebrow">THE PEOPLE MAKE THE NETWORK</p><h2>Featured <span>creators.</span></h2><p>Creator spotlights will appear here as members join and choose to be featured.</p></div><span>✦</span></div><div class="creator-network-featured-grid" id="creator-network-featured-creators"><p class="creator-network-loading">Loading featured creators…</p></div></section>
+        <section class="creator-network-apply" id="creator-network-apply">
+          <div class="creator-network-apply-copy"><p class="eyebrow">YOUR NEXT CHAPTER COULD START HERE</p><h2>Interested in joining?</h2><p>Apply to become part of TikNation's creator community. Your application will be reviewed by the network team.</p><button type="button" class="creator-network-apply-button" id="creator-network-apply-open">Apply to join <span>↗</span></button></div>
+          <div class="creator-network-application-state" id="creator-network-application-state" role="status" aria-live="polite">Checking your application status…</div>
+          <form class="creator-network-form hidden" id="creator-network-form">
+            <div class="creator-network-form-heading"><div><p class="eyebrow">CREATOR NETWORK APPLICATION</p><h3>Let's get to know you.</h3></div><button type="button" id="creator-network-form-close" aria-label="Close application">✕</button></div>
+            <label for="creator-network-name">Creator name or username</label><input id="creator-network-name" name="creator_handle" maxlength="60" required placeholder="@yourusername">
+            <label for="creator-network-focus">What do you create?</label><select id="creator-network-focus" name="creator_focus" required><option value="">Choose your creator focus</option><option>LIVE streaming</option><option>Gaming</option><option>Music & performance</option><option>Art & design</option><option>Video & storytelling</option><option>Education & technology</option><option>Something else</option></select>
+            <label for="creator-network-message">Why would you like to join?</label><textarea id="creator-network-message" name="why_join" rows="4" maxlength="1200" required minlength="12" placeholder="Tell us what you create and what you'd like to achieve…"></textarea>
+            <label for="creator-network-link">Portfolio or creator profile link (optional)</label><input id="creator-network-link" name="portfolio_url" type="url" maxlength="500" placeholder="https://…">
+            <p class="creator-network-privacy-note">You'll need to be signed in. Your application is stored securely in TikNation and is visible only to you and authorized network reviewers.</p>
+            <button class="creator-network-apply-button" type="submit">Submit application <span>✧</span></button><p class="creator-network-form-status" id="creator-network-form-status" role="status" aria-live="polite"></p>
           </form>
+        </section>
+        <section class="creator-network-admin hidden" id="creator-network-admin">
+          <div class="creator-network-admin-heading"><div><p class="eyebrow">NETWORK OPERATIONS</p><h2>Creator management</h2><p>Review applications and manage featured members.</p></div><span>🔐</span></div>
+          <p class="creator-network-admin-status" id="creator-network-admin-status" role="status">Checking founder access…</p>
+          <div class="creator-network-admin-columns"><section><h3>Applications</h3><div id="creator-network-admin-applications"></div></section><section><h3>Member roster</h3><div id="creator-network-admin-members"></div></section></div>
         </section>
         <p class="creator-network-disclaimer">TikNation Creator Network is an independent TikNation community initiative. Joining is not guaranteed by applying. Network services and opportunities may vary as the program develops. No affiliation with or endorsement by TikTok is implied.</p>
       </section>
@@ -1139,7 +1148,7 @@
 
 
 
-<script src="./app.js?v=20261219-entertainment-v3"></script>
+<script src="./app.js?v=20261220-creator-network-live-v1"></script>
 <script>
 /* Independent sign-in fallback: used only if app.js failed before binding auth. */
 (function () {
@@ -1384,14 +1393,5 @@
 })();
 </script>
 
-<script>
-(function(){
- const page=document.getElementById("page-creator-network");if(!page)return;
- const open=page.querySelector("#creator-network-apply-open"),form=page.querySelector("#creator-network-form"),close=page.querySelector("#creator-network-form-close"),status=page.querySelector("#creator-network-form-status");
- open?.addEventListener("click",()=>{form.classList.remove("hidden");open.classList.add("hidden");form.scrollIntoView({behavior:"smooth",block:"center"});});
- close?.addEventListener("click",()=>{form.classList.add("hidden");open.classList.remove("hidden");status.textContent="";});
- form?.addEventListener("submit",event=>{event.preventDefault();if(!form.reportValidity())return;const data=Object.fromEntries(new FormData(form).entries());const draft={...data,savedAt:new Date().toISOString(),status:"draft_only"};try{localStorage.setItem("tiknation-creator-network-application-draft",JSON.stringify(draft));status.textContent="Your application draft is saved on this device. It has not been submitted to TikNation.";form.querySelector('[type="submit"]').textContent="Draft saved ✓";}catch(error){status.textContent="This browser could not save the draft. Your information has not been sent."; }});
-})();
-</script>
 </body>
 </html>
