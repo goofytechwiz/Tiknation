@@ -52,7 +52,7 @@ self.addEventListener("fetch", event => {
     path.endsWith("/tiknation/") ||
     path.endsWith("/tiknation");
   const isAppScript = path.endsWith("/app.js") || path.endsWith("/holovision.js") ||
-    path.endsWith("/supabase-config.js");
+    path.endsWith("/supabase-config.js") || path.endsWith("/wonderverse-3d.js");
   const isStylesheet = path.endsWith("/styles.css") || path.endsWith("/magic-world.css");
 
   // Prefer the newest deployed app shell, while keeping the last good copy offline.
