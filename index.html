@@ -17,6 +17,11 @@
 .arena-show-controls button[aria-pressed="true"]{background:linear-gradient(110deg,#8654d9,#237f91);border-color:#d9c5ff;box-shadow:0 0 18px rgba(143,112,255,.28)}
 .arena-show-controls button:focus-visible{outline:3px solid #ffe2a5;outline-offset:3px}
 @media(max-width:520px){.arena-show-controls{justify-content:flex-start}.arena-show-controls>span{width:100%}}
+
+.arena-show-actions{display:flex;gap:.55rem;justify-content:center;flex-wrap:wrap;margin:.55rem 0;padding:.2rem}
+.arena-show-actions button{border:1px solid rgba(210,195,255,.38);border-radius:12px;padding:.72rem 1rem;background:linear-gradient(120deg,rgba(113,72,174,.88),rgba(27,103,119,.88));color:#fff;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer;box-shadow:0 5px 18px rgba(0,0,0,.2)}
+.arena-show-actions button[data-show-action="stop"]{background:rgba(255,255,255,.08)}
+.arena-show-actions button:focus-visible{outline:3px solid #ffe2a5;outline-offset:3px}
 </style></head>
 <body>
   <div class="magic-atmosphere" aria-hidden="true"><div class="magic-aurora"></div><div class="magic-moon"></div><div class="magic-motes" id="magic-motes"></div></div>
@@ -222,6 +227,11 @@
             <button type="button" data-show-look="dream" aria-pressed="true">Dream Glow</button>
             <button type="button" data-show-look="festival" aria-pressed="false">Festival</button>
             <button type="button" data-show-look="midnight" aria-pressed="false">Midnight</button>
+          </div>
+          <div class="arena-show-actions" role="group" aria-label="Live show controls">
+            <button type="button" data-show-action="start">▶ Start light show</button>
+            <button type="button" data-show-action="finale">✦ Big finale</button>
+            <button type="button" data-show-action="stop">■ Stop show</button>
           </div>
           <p class="walkable-world-note" id="walkable-world-status" role="status" aria-live="polite">3D world loading. Keyboard: W A S D or arrow keys · drag to look around.</p>
           <div class="walkable-world-features"><span>🚶 Walkable 3D space</span><span>🎤 Stage access</span><span>🎭 Backstage rooms</span><span>📱 Touch controls</span></div>
@@ -1652,6 +1662,26 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
   if(status)status.textContent="Arena lighting changed: "+({dream:"Dream Glow",festival:"Festival",midnight:"Midnight"}[name])+".";
  }
  document.querySelectorAll("[data-show-look]").forEach(button=>button.addEventListener("click",()=>setShowLook(button.dataset.showLook)));
+ // Director's booth: a gentle, automatically sequenced lighting show (no strobe effects).
+ let liveShowActive=false,showCueIndex=0,lastShowCue=0,showFinaleUntil=0;
+ const showCueSequence=["dream","festival","midnight"];
+ const showActionButtons=document.querySelectorAll("[data-show-action]");
+ function setShowActionState(active){
+  liveShowActive=active;
+  showActionButtons.forEach(button=>{button.setAttribute("aria-pressed",String(active&&button.dataset.showAction==="start"));});
+ }
+ document.querySelector('[data-show-action="start"]')?.addEventListener("click",()=>{
+  setShowActionState(true);showCueIndex=0;lastShowCue=-100;
+  const status=document.getElementById("walkable-world-status");if(status)status.textContent="Live light show started. The stage will move through three lighting scenes.";
+ });
+ document.querySelector('[data-show-action="stop"]')?.addEventListener("click",()=>{
+  setShowActionState(false);showFinaleUntil=0;setShowLook("dream");
+  const status=document.getElementById("walkable-world-status");if(status)status.textContent="Show stopped. The arena is back in Dream Glow."; 
+ });
+ document.querySelector('[data-show-action="finale"]')?.addEventListener("click",()=>{
+  setShowActionState(false);setShowLook("festival");showFinaleUntil=performance.now()/1000+8;
+  const status=document.getElementById("walkable-world-status");if(status)status.textContent="Finale! The stage lights are building to a bright concert finish."; 
+ });
  // Floor monitors and microphone stands give the deck believable scale.
  for(const x of [-7,-3.5,3.5,7]){
   const monitor=box(1.35,.42,.72,speakerMat,x,.98,-15.55);monitor.rotation.x=-.16;
@@ -1752,9 +1782,12 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
  }
  function animate(){requestAnimationFrame(animate);if(!canvas.clientWidth||!page.classList.contains("active"))return;
   const elapsed=clock.elapsedTime;
+  if(liveShowActive&&elapsed-lastShowCue>8){setShowLook(showCueSequence[showCueIndex%showCueSequence.length]);showCueIndex++;lastShowCue=elapsed;}
+  const finaleActive=performance.now()/1000<showFinaleUntil;
   if(elapsed-lastLedFrame>.055){updateLedVisuals(elapsed);lastLedFrame=elapsed;}
   movingFixtures.forEach(({lamp,baseX,index})=>{
-   const sweep=Math.sin(elapsed*.58+index*.72);
+   if(finaleActive)lamp.intensity=145;
+   const sweep=Math.sin(elapsed*(finaleActive?.82:.58)+index*.72);
    lamp.target.position.set(baseX*.38+sweep*5.2,.15+Math.abs(Math.cos(elapsed*.44+index))*.9,-7.8-Math.cos(elapsed*.58+index*.72)*2.4);
   });
   audienceSweeps.forEach(({lamp,x,index})=>{
