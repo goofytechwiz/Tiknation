@@ -1418,8 +1418,44 @@
 })();
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
-<script src="./grand-stage-3d.js?v=20261221-dynamic-lights-v2"></script>
-<script src="./after-dark-3d.js?v=20261221-walkable-club-v2"></script>
+<script>
+/* Load the VIP 3D engine in sequence, with a second CDN if the first is unavailable. */
+(function(){
+  const urls=[
+    "https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js",
+    "https://unpkg.com/three@0.159.0/build/three.min.js"
+  ];
+  const status=document.getElementById("after-dark-walk-status");
+  function loadThree(index){
+    if(index>=urls.length){
+      if(status)status.textContent="The 3D engine could not be reached. Check your connection and try again.";
+      return;
+    }
+    const script=document.createElement("script");
+    script.src=urls[index];
+    script.onload=function(){
+      if(!window.THREE){script.remove();loadThree(index+1);return;}
+      const stage=document.createElement("script");
+      stage.src="./grand-stage-3d.js?v=20261221-dynamic-lights-v2";
+      stage.onload=function(){
+        const club=document.createElement("script");
+        club.src="./after-dark-3d.js?v=20261221-walkable-club-v3";
+        club.onerror=function(){if(status)status.textContent="The VIP 3D room script could not load. Please try again later.";};
+        document.body.appendChild(club);
+      };
+      stage.onerror=function(){
+        const club=document.createElement("script");
+        club.src="./after-dark-3d.js?v=20261221-walkable-club-v3";
+        club.onerror=function(){if(status)status.textContent="The VIP 3D room script could not load. Please try again later.";};
+        document.body.appendChild(club);
+      };
+      document.body.appendChild(stage);
+    };
+    script.onerror=function(){script.remove();loadThree(index+1);};
+    document.head.appendChild(script);
+  }
+  loadThree(0);
+})();
+</script>
 </body>
 </html>
