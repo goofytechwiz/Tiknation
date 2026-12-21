@@ -1502,6 +1502,31 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
    box(.025,.012,5.7,new THREE.MeshBasicMaterial({color:0x7772a8,transparent:true,opacity:.48}),x,.728,-18.15,false);
   }
  }
+ // REAL STAGE ACCESS — paired side staircases with lit nosings and handrails.
+ {
+  const stairBody=mat(0x171b2b,.48,.42);
+  const stairTread=mat(0x3c4055,.38,.38);
+  const stairGlow=new THREE.MeshStandardMaterial({color:0xffc987,emissive:0xffa94f,emissiveIntensity:1.0,metalness:.45,roughness:.3});
+  for(const side of [-1,1]){
+   const sx=side*8.55;
+   // Three broad, solid steps descend from the stage deck to the arena floor.
+   for(let step=0;step<3;step++){
+    const top=.71-step*.235, z=-14.82+step*.61;
+    box(2.65,.24,.66,stairBody,sx,top-.12,z,false);
+    box(2.52,.035,.57,stairTread,sx,top-.017,z-.025,false);
+    box(2.42,.025,.035,stairGlow,sx,top+.004,z-.29,false);
+   }
+   // Low-profile handrails follow the stair slope; posts are anchored to each tread.
+   for(let post=0;post<4;post++){
+    const z=-14.98+post*.57, y=.88-post*.145;
+    box(.095,.78,.095,trussMat,side*10.05,y-.28,z,false);
+   }
+   const rail=box(.10,.10,2.05,trimMat,side*10.05,.78,-14.12,false);
+   rail.rotation.x=.25;
+   // Slim illuminated side fascia makes the access route readable from the audience.
+   box(.08,.07,1.95,stairGlow,side*9.88,.25,-14.10,false);
+  }
+ }
  // Overhead box truss, support towers and cross-members.
  for(const z of [-22.8,-16.2]){
   box(25,.24,.24,trussMat,0,9.35,z);box(25,.12,.12,trimMat,0,9.53,z);
