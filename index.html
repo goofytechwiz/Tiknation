@@ -11,6 +11,23 @@
   <link rel="stylesheet" href="./magic-world.css?v=20261220-grand-arena-v3">
   <title>TikNation — A World of Your Own</title>
 <style>#page-entertainment .venue-scene,#page-entertainment .entertainment-hero,#page-entertainment .venue-switcher,#page-entertainment .venue-detail,#page-entertainment .world-destination-controls{display:none!important}#page-entertainment .walkable-world{margin-top:1rem}#page-entertainment .walkable-world-frame{border-radius:18px;overflow:hidden;background:#101018}#page-entertainment #tiknation-venue-3d{display:block;width:100%;height:min(70vh,680px);min-height:440px;touch-action:none}#page-entertainment .world-hint{max-width:100%;white-space:normal}</style><style>
+.walkable-world-frame{position:relative}
+.arena-stage-console{position:absolute;z-index:9;top:52px;right:12px;width:min(430px,calc(100% - 24px));max-height:calc(100% - 112px);overflow:auto;padding:.65rem;border:1px solid rgba(205,179,255,.48);border-radius:17px;background:linear-gradient(145deg,rgba(17,13,35,.94),rgba(8,34,47,.93));box-shadow:0 12px 38px rgba(0,0,0,.42);backdrop-filter:blur(13px);color:#fff}
+.arena-stage-console-title{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.15rem .25rem .45rem}
+.arena-stage-console-title span{font-size:.72rem;font-weight:950;letter-spacing:.13em;color:#e4d2ff}
+.arena-stage-console-title small{font-size:.56rem;letter-spacing:.08em;color:#b7dbe5}
+.arena-stage-console .arena-show-controls{margin:0;padding:.35rem;border:0;background:transparent;justify-content:flex-start;gap:.35rem}
+.arena-stage-console .arena-show-controls>span{width:100%;margin:0}
+.arena-stage-console .arena-show-controls button,.arena-stage-console .arena-show-actions button,.arena-stage-console .creator-look-options button{padding:.48rem .62rem;font-size:.68rem}
+.arena-stage-console .arena-show-actions{justify-content:flex-start;gap:.35rem;margin:.25rem 0;padding:.2rem}
+.arena-stage-console .creator-prep-panel{margin:.25rem 0;padding:.55rem;background:rgba(255,255,255,.055);box-shadow:none}
+.arena-stage-console .creator-prep-heading strong{font-size:.76rem}
+.arena-stage-console .creator-prep-heading small{font-size:.66rem}
+.arena-stage-console .creator-look-options{gap:.35rem;margin:.45rem 0 .2rem}
+.arena-stage-console .creator-ready-button{background:linear-gradient(110deg,#b76cce,#db9854);color:#21152c}
+.arena-console-status{margin:.3rem .2rem 0;color:#d5d0e7;font-size:.67rem;line-height:1.35}
+.arena-stage-console button{touch-action:manipulation}
+@media(max-width:600px){.arena-stage-console{top:46px;right:7px;width:min(360px,calc(100% - 14px));max-height:calc(100% - 104px);padding:.45rem}.arena-stage-console-title span{font-size:.65rem}.arena-stage-console-title small{font-size:.5rem}.arena-stage-console .arena-show-controls button,.arena-stage-console .arena-show-actions button,.arena-stage-console .creator-look-options button{padding:.42rem .5rem;font-size:.62rem}.arena-console-status{font-size:.61rem}}
 .arena-show-controls{display:flex;align-items:center;justify-content:center;gap:.55rem;flex-wrap:wrap;padding:.85rem;margin:.7rem 0 0;border:1px solid rgba(190,166,255,.22);border-radius:16px;background:linear-gradient(110deg,rgba(31,26,62,.92),rgba(19,38,57,.92))}
 .arena-show-controls>span{font-size:.68rem;font-weight:800;letter-spacing:.13em;color:#d6c6ff;margin-right:.3rem}
 .arena-show-controls button{border:1px solid rgba(210,195,255,.35);border-radius:999px;padding:.62rem .9rem;background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:.78rem;font-weight:750;cursor:pointer}
@@ -224,35 +241,39 @@
             <div class="world-canvas-top"><span>✦ TIKNATION LIVE ARENA</span><span id="world-location-label">AUDIENCE FLOOR</span></div>
             <div class="world-hint" id="world-hint">Drag to look · Use the pad to walk · Tap a destination to travel</div>
             <div class="world-loading" id="world-loading" role="status">Building your 3D venue…</div>
+          <section class="arena-stage-console" aria-label="Stage controls">
+            <div class="arena-stage-console-title"><span>✦ STAGE CONTROL</span><small>LIGHTS · SHOW · PERFORMER</small></div>
+            <div class="arena-show-controls" role="group" aria-label="Choose arena lighting">
+              <span>SHOW LIGHTING</span>
+              <button type="button" data-show-look="dream" aria-pressed="true">Dream Glow</button>
+              <button type="button" data-show-look="festival" aria-pressed="false">Festival</button>
+              <button type="button" data-show-look="midnight" aria-pressed="false">Midnight</button>
+            </div>
+            <div class="arena-show-actions" role="group" aria-label="Live show controls">
+              <button type="button" data-show-action="start">▶ Start show</button>
+              <button type="button" data-show-action="finale">✦ Big finale</button>
+              <button type="button" data-show-action="entrance">★ Entrance</button>
+              <button type="button" data-show-action="dance">♫ Dance break</button>
+              <button type="button" data-show-action="stop">■ Stop</button>
+            </div>
+            <div class="creator-prep-panel" aria-label="Creator preparation">
+              <div class="creator-prep-heading"><strong>BACKSTAGE LOOK</strong><small>Choose your performer's style</small></div>
+              <div class="creator-look-options" role="group" aria-label="Performer outfit">
+                <button type="button" data-performer-look="aurora" aria-pressed="true">✧ Aurora</button>
+                <button type="button" data-performer-look="neon">⚡ Neon</button>
+                <button type="button" data-performer-look="royal">♛ Royal</button>
+                <button type="button" class="creator-ready-button" data-prep-action="ready">★ Ready</button>
+              </div>
+              <p class="creator-prep-status" id="creator-prep-status" role="status" aria-live="polite">Choose a look, then get your performer ready.</p>
+            </div>
+            <p class="arena-console-status" id="walkable-world-status" role="status" aria-live="polite">3D world loading. Keyboard: W A S D or arrows · drag to look.</p>
+          </section>
             <div class="world-controls">
               <div class="world-joystick-wrap"><div class="world-joystick" id="world-joystick" aria-label="Touch movement joystick"><span id="world-joystick-knob"></span></div><small>MOVE</small></div>
               <div class="world-destination-controls"><button type="button" data-world-destination="stage">🎤 Go to stage</button><button type="button" data-world-destination="backstage">🎭 Backstage</button><button type="button" data-world-destination="audience">👥 Audience</button></div>
             </div>
           </div>
-          <div class="arena-show-controls" role="group" aria-label="Choose arena lighting">
-            <span>✦ SHOW LIGHTING</span>
-            <button type="button" data-show-look="dream" aria-pressed="true">Dream Glow</button>
-            <button type="button" data-show-look="festival" aria-pressed="false">Festival</button>
-            <button type="button" data-show-look="midnight" aria-pressed="false">Midnight</button>
-          </div>
-          <div class="arena-show-actions" role="group" aria-label="Live show controls">
-            <button type="button" data-show-action="start">▶ Start light show</button>
-            <button type="button" data-show-action="finale">✦ Big finale</button>
-            <button type="button" data-show-action="entrance">★ Performer entrance</button>
-            <button type="button" data-show-action="dance">♫ Dance break</button>
-            <button type="button" data-show-action="stop">■ Stop show</button>
-          </div>
-          <section class="creator-prep-panel" aria-label="Creator preparation">
-            <div class="creator-prep-heading"><span>✦ BACKSTAGE PREP</span><strong>Choose your stage look</strong><small>Pick a look, then send your performer into the spotlight.</small></div>
-            <div class="creator-look-options" role="group" aria-label="Performer outfit">
-              <button type="button" data-performer-look="aurora" aria-pressed="true">✧ Aurora</button>
-              <button type="button" data-performer-look="neon">⚡ Neon</button>
-              <button type="button" data-performer-look="royal">♛ Royal</button>
-            </div>
-            <button type="button" class="creator-ready-button" data-prep-action="ready">★ Ready for the stage</button>
-            <p class="creator-prep-status" id="creator-prep-status" role="status" aria-live="polite">Your green room is ready. Choose a look to prepare your performer.</p>
-          </section>
-          <p class="walkable-world-note" id="walkable-world-status" role="status" aria-live="polite">3D world loading. Keyboard: W A S D or arrow keys · drag to look around.</p>
+
           <div class="walkable-world-features"><span>🚶 Walkable 3D space</span><span>🎤 Stage access</span><span>🎭 Backstage rooms</span><span>📱 Touch controls</span></div>
           <p class="walkable-world-disclaimer">This is a single-player 3D venue prototype. Live multiplayer, real performer broadcasts and camera-based full-body tracking are separate integrations and are not switched on yet.</p>
         </section>
