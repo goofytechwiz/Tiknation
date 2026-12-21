@@ -1615,6 +1615,14 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
   lamp.position.set(x,8.6,-16.0);lamp.target.position.set(x*.6,.2,-7.5);scene.add(lamp,lamp.target);
   movingFixtures.push({lamp,baseX:x,index:i});
  }
+ // Audience sweep lights add moving colour across the seating and promenade.
+ const audienceSweeps=[];
+ for(let i=0;i<4;i++){
+  const x=-13+i*(26/3),color=[0x8c83ff,0x58dccc,0xff82c5,0xffd18a][i];
+  const lamp=new THREE.SpotLight(color,30,34,Math.PI/7,.62,1.35);
+  lamp.position.set(x,6.2,7.8);lamp.target.position.set(x*.45,.35,-12.8);
+  scene.add(lamp,lamp.target);audienceSweeps.push({lamp,x,index:i});
+ }
  // Floor monitors and microphone stands give the deck believable scale.
  for(const x of [-7,-3.5,3.5,7]){
   const monitor=box(1.35,.42,.72,speakerMat,x,.98,-15.55);monitor.rotation.x=-.16;
@@ -1740,6 +1748,7 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
  function updateStick(e){const r=joystick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),scale=len>34?34/len:1;move.x=dx*scale/34;move.y=dy*scale/34;knob.style.transform="translate("+dx*scale+"px,"+dy*scale+"px)";}
 
  const clock=new THREE.Clock();
+ let lastLedFrame=0;
  function blocked(x,z){
   if(x < -15.8 || x > 15.8 || z < -30.5 || z > 32.5)return true;
   // Keep the wider central promenade clear; the solid seating terraces begin beyond it.
@@ -1753,10 +1762,15 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
  }
  function animate(){requestAnimationFrame(animate);if(!canvas.clientWidth||!page.classList.contains("active"))return;
   const elapsed=clock.elapsedTime;
-  updateLedVisuals(elapsed);
+  if(elapsed-lastLedFrame>.055){updateLedVisuals(elapsed);lastLedFrame=elapsed;}
   movingFixtures.forEach(({lamp,baseX,index})=>{
    const sweep=Math.sin(elapsed*.58+index*.72);
    lamp.target.position.set(baseX*.38+sweep*5.2,.15+Math.abs(Math.cos(elapsed*.44+index))*.9,-7.8-Math.cos(elapsed*.58+index*.72)*2.4);
+  });
+  audienceSweeps.forEach(({lamp,x,index})=>{
+   const sweep=Math.sin(elapsed*.32+index*1.55);
+   lamp.target.position.set(x*.42+sweep*4.8,.25,-13.5+Math.cos(elapsed*.27+index)*2.2);
+   lamp.intensity=24+Math.sin(elapsed*1.1+index)*5;
   });
   const dt=Math.min(clock.getDelta(),.035),forward=(keys.has("w")||keys.has("arrowup")?-1:0)+(keys.has("s")||keys.has("arrowdown")?1:0)+move.y,side=(keys.has("d")||keys.has("arrowright")?1:0)+(keys.has("a")||keys.has("arrowleft")?-1:0)+move.x;
   const direction=new THREE.Vector3(side,0,forward);if(direction.lengthSq()>1)direction.normalize();direction.applyAxisAngle(new THREE.Vector3(0,1,0),yaw);
