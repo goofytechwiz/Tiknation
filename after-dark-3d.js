@@ -4,7 +4,7 @@
  const page=document.getElementById("page-after-dark"),host=document.getElementById("after-dark-world"),canvas=document.getElementById("after-dark-canvas"),status=document.getElementById("after-dark-walk-status");
  if(!page||!host||!canvas)return;
  if(!window.THREE){if(status)status.textContent="The 3D engine could not load. Refresh while online.";return;}
- const T=window.THREE;let scene,camera,renderer,clock,active=false,raf=0,yaw=0,pitch=0,drag=false,lx=0,ly=0;
+ const T=window.THREE;let scene,camera,renderer,clock,active=false,raf=0,yaw=0,pitch=0,drag=false,lx=0,ly=0,discoBall=null,floorRings=[];
  const keys={},move={x:0,y:0},colliders=[],beams=[],wash=[];
  const mat=(color,roughness=.55,metalness=.15,extra={})=>new T.MeshStandardMaterial({color,roughness,metalness,...extra});
  function box(w,h,d,m,x,y,z){const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o;}
@@ -46,6 +46,14 @@
   const colors=[0xff4ebd,0x6d65ff,0x48ddff,0xffd08a,0xb18aff];
   colors.forEach((c,i)=>{const l=new T.PointLight(c,8,24);l.position.set(-13+i*6.5,4,-2);scene.add(l);wash.push({l,x:-13+i*6.5,phase:i*.9});});
   for(let i=0;i<7;i++)spot(-15+i*5,-5,colors[i%colors.length],i*.8);
+  // Mirror-ball centerpiece and luminous dance-floor rings.
+  discoBall=new T.Mesh(new T.SphereGeometry(1.05,28,20),mat(0xd9e4f5,.12,.98,{metalness:1}));discoBall.position.set(0,6.65,-1.5);scene.add(discoBall);
+  const mirrorWire=new T.Mesh(new T.SphereGeometry(1.075,18,14),new T.MeshBasicMaterial({color:0xffffff,wireframe:true,transparent:true,opacity:.42}));discoBall.add(mirrorWire);
+  const discoPin=new T.Mesh(new T.CylinderGeometry(.035,.035,1.15,10),trim);discoPin.position.set(0,7.55,-1.5);scene.add(discoPin);
+  const discoGlow=new T.PointLight(0x9cecff,2.8,18);discoGlow.position.set(0,5.9,-1.5);scene.add(discoGlow);
+  for(let i=0;i<3;i++){const ring=new T.Mesh(new T.TorusGeometry(2.1+i*1.25,.035,8,72),new T.MeshBasicMaterial({color:[0xff59c9,0x65e5ff,0xb58cff][i],transparent:true,opacity:.78}));ring.rotation.x=Math.PI/2;ring.position.set(0,.03+i*.012,1);scene.add(ring);floorRings.push(ring);}
+  // Fine laser lines cross above the crowd without blocking movement.
+  for(let i=0;i<6;i++){const points=[new T.Vector3(-15+i*6,7.15,-7),new T.Vector3((i%2?1:-1)*11,.12,8-(i%3)*5)];const geometry=new T.BufferGeometry().setFromPoints(points);const beam=new T.Line(geometry,new T.LineBasicMaterial({color:[0xff4ebd,0x57ddff,0x9d76ff][i%3],transparent:true,opacity:.48}));scene.add(beam);}
   // Soft haze sheets at ankle height.
   for(let i=0;i<5;i++){const haze=new T.Mesh(new T.PlaneGeometry(15,3),new T.MeshBasicMaterial({color:i%2?0x7b55bd:0x9d3d88,transparent:true,opacity:.045,depthWrite:false,side:T.DoubleSide}));haze.position.set((i-2)*4,.5,-4+i*5);haze.rotation.x=-.12;scene.add(haze);}
   // Keep navigation open between entrance, dance floor, DJ, VIP and stage.
@@ -55,7 +63,7 @@
  function resize(){if(!renderer)return;const w=host.clientWidth||innerWidth,h=host.clientHeight||520;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  function blocked(x,z){if(Math.abs(x)>17||z>18.8||z< -18.8)return true;return colliders.some(c=>Math.abs(x-c.x)<c.w/2+.42&&Math.abs(z-c.z)<c.d/2+.42);}
  function update(dt){const speed=keys.Shift?7.2:4.5;let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-move.y,s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+move.x;const n=Math.hypot(f,s);if(n>1){f/=n;s/=n;}const dir=new T.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),side=new T.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const dx=(dir.x*f+side.x*s)*speed*dt,dz=(dir.z*f+side.z*s)*speed*dt;const nx=camera.position.x+dx,nz=camera.position.z+dz;if(!blocked(nx,camera.position.z))camera.position.x=nx;if(!blocked(camera.position.x,nz))camera.position.z=nz;camera.position.y=1.7;camera.rotation.order="YXZ";camera.rotation.set(pitch,yaw,0,"YXZ");}
- function animate(){if(!active)return;raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;update(dt);scene.fog.density=.022+Math.sin(t*.4)*.004;beams.forEach(o=>{o.l.target.position.x=Math.sin(t*.65+o.phase)*8;o.l.target.position.z=-5+Math.cos(t*.5+o.phase)*5;o.l.target.updateMatrixWorld();o.l.intensity=82+Math.sin(t*1.8+o.phase)*28;});wash.forEach(o=>{o.l.position.x=o.x+Math.sin(t*.45+o.phase)*2.8;o.l.intensity=6+Math.sin(t*1.7+o.phase)*2.4;});renderer.render(scene,camera);}
+ function animate(){if(!active)return;raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;update(dt);if(discoBall)discoBall.rotation.y=t*.72;floorRings.forEach((r,i)=>{r.rotation.z=t*(i%2?-.12:.12);r.material.opacity=.52+Math.sin(t*2+i)*.2;});scene.fog.density=.022+Math.sin(t*.4)*.004;beams.forEach(o=>{o.l.target.position.x=Math.sin(t*.65+o.phase)*8;o.l.target.position.z=-5+Math.cos(t*.5+o.phase)*5;o.l.target.updateMatrixWorld();o.l.intensity=82+Math.sin(t*1.8+o.phase)*28;});wash.forEach(o=>{o.l.position.x=o.x+Math.sin(t*.45+o.phase)*2.8;o.l.intensity=6+Math.sin(t*1.7+o.phase)*2.4;});renderer.render(scene,camera);}
  function start(){if(active)return;active=true;clock.start();resize();animate();}
   // Expose an explicit start hook so the age-gate action does not depend only on observers.
   window.startVipAfterDark3D=start;
