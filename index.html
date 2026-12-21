@@ -12,11 +12,8 @@
   <title>TikNation — A World of Your Own</title>
 <style>#page-entertainment .venue-scene,#page-entertainment .entertainment-hero,#page-entertainment .venue-switcher,#page-entertainment .venue-detail,#page-entertainment .world-destination-controls{display:none!important}#page-entertainment .walkable-world{margin-top:1rem}#page-entertainment .walkable-world-frame{border-radius:18px;overflow:hidden;background:#101018}#page-entertainment #tiknation-venue-3d{display:block;width:100%;height:min(70vh,680px);min-height:440px;touch-action:none}#page-entertainment .world-hint{max-width:100%;white-space:normal}</style><style>
 .walkable-world-frame{position:relative}
-.arena-stage-console{position:absolute;z-index:9;top:52px;right:12px;width:min(430px,calc(100% - 24px));max-height:calc(100% - 112px);overflow:auto;padding:.65rem;border:1px solid rgba(205,179,255,.48);border-radius:17px;background:linear-gradient(145deg,rgba(17,13,35,.94),rgba(8,34,47,.93));box-shadow:0 12px 38px rgba(0,0,0,.42);backdrop-filter:blur(13px);color:#fff}
-.arena-stage-console-title{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.15rem .25rem .45rem}
-.arena-stage-console-title span{font-size:.72rem;font-weight:950;letter-spacing:.13em;color:#e4d2ff}
-.arena-stage-console-title small{font-size:.56rem;letter-spacing:.08em;color:#b7dbe5}
-.arena-stage-console .arena-show-controls{margin:0;padding:.35rem;border:0;background:transparent;justify-content:flex-start;gap:.35rem}
+.arena-console-status{margin:.55rem .2rem;color:#d5d0e7;font-size:.78rem;line-height:1.4}
+.arena-show-controls{margin:0;padding:.35rem;border:0;background:transparent;justify-content:flex-start;gap:.35rem}
 .arena-stage-console .arena-show-controls>span{width:100%;margin:0}
 .arena-stage-console .arena-show-controls button,.arena-stage-console .arena-show-actions button,.arena-stage-console .creator-look-options button{padding:.48rem .62rem;font-size:.68rem}
 .arena-stage-console .arena-show-actions{justify-content:flex-start;gap:.35rem;margin:.25rem 0;padding:.2rem}
@@ -241,33 +238,7 @@
             <div class="world-canvas-top"><span>✦ TIKNATION LIVE ARENA</span><span id="world-location-label">AUDIENCE FLOOR</span></div>
             <div class="world-hint" id="world-hint">Drag to look · Use the pad to walk · Tap a destination to travel</div>
             <div class="world-loading" id="world-loading" role="status">Building your 3D venue…</div>
-          <section class="arena-stage-console" aria-label="Stage controls">
-            <div class="arena-stage-console-title"><span>✦ STAGE CONTROL</span><small>LIGHTS · SHOW · PERFORMER</small></div>
-            <div class="arena-show-controls" role="group" aria-label="Choose arena lighting">
-              <span>SHOW LIGHTING</span>
-              <button type="button" data-show-look="dream" aria-pressed="true">Dream Glow</button>
-              <button type="button" data-show-look="festival" aria-pressed="false">Festival</button>
-              <button type="button" data-show-look="midnight" aria-pressed="false">Midnight</button>
-            </div>
-            <div class="arena-show-actions" role="group" aria-label="Live show controls">
-              <button type="button" data-show-action="start">▶ Start show</button>
-              <button type="button" data-show-action="finale">✦ Big finale</button>
-              <button type="button" data-show-action="entrance">★ Entrance</button>
-              <button type="button" data-show-action="dance">♫ Dance break</button>
-              <button type="button" data-show-action="stop">■ Stop</button>
-            </div>
-            <div class="creator-prep-panel" aria-label="Creator preparation">
-              <div class="creator-prep-heading"><strong>BACKSTAGE LOOK</strong><small>Choose your performer's style</small></div>
-              <div class="creator-look-options" role="group" aria-label="Performer outfit">
-                <button type="button" data-performer-look="aurora" aria-pressed="true">✧ Aurora</button>
-                <button type="button" data-performer-look="neon">⚡ Neon</button>
-                <button type="button" data-performer-look="royal">♛ Royal</button>
-                <button type="button" class="creator-ready-button" data-prep-action="ready">★ Ready</button>
-              </div>
-              <p class="creator-prep-status" id="creator-prep-status" role="status" aria-live="polite">Choose a look, then get your performer ready.</p>
-            </div>
-            <p class="arena-console-status" id="walkable-world-status" role="status" aria-live="polite">3D world loading. Keyboard: W A S D or arrows · drag to look.</p>
-          </section>
+          <p class="arena-console-status" id="walkable-world-status" role="status" aria-live="polite">Explore the venue. Find the Director Booth backstage to operate the show.</p>
             <div class="world-controls">
               <div class="world-joystick-wrap"><div class="world-joystick" id="world-joystick" aria-label="Touch movement joystick"><span id="world-joystick-knob"></span></div><small>MOVE</small></div>
               <div class="world-destination-controls"><button type="button" data-world-destination="stage">🎤 Go to stage</button><button type="button" data-world-destination="backstage">🎭 Backstage</button><button type="button" data-world-destination="audience">👥 Audience</button></div>
@@ -1878,6 +1849,41 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
   box(.72,.07,.7,glass,-6.1,1.55,-20.8);
   const cabinetLight=new THREE.PointLight(0x8de9dd,3.5,4);cabinetLight.position.set(-6.1,1.8,-20.8);scene.add(cabinetLight);
  }
+
+ // Physical Director Booth: the show is operated from an in-world console, not webpage buttons.
+ const boothTargets=[];
+ const boothWood=mat(0x241d35,.32,.48),boothMetal=mat(0x667080,.42,.62);
+ const boothGlow=mat(0x62e6d4,.28,.25);boothGlow.emissive.setHex(0x145d59);
+ box(3.5,.24,1.55,boothWood,-10,1.12,-17.1);
+ box(3.25,.12,1.34,boothMetal,-10,1.3,-17.1);
+ box(3.5,1.55,.16,boothWood,-10,2.0,-17.78);
+ box(3.25,.09,.08,boothMetal,-10,2.42,-17.68);
+ function boothLabel(text,x,y,z){
+  const c=document.createElement("canvas");c.width=512;c.height=128;const g=c.getContext("2d");
+  g.fillStyle="#101321";g.fillRect(0,0,512,128);g.fillStyle="#dffcf7";g.font="bold 48px Arial";g.textAlign="center";g.textBaseline="middle";g.fillText(text,256,64);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.29),new THREE.MeshBasicMaterial({map:t}));
+  m.position.set(x,y,z);scene.add(m);
+ }
+ boothLabel("DIRECTOR BOOTH",-10,2.03,-17.685);
+ function boothControl(label,action,x,z,color){
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(.19,.22,.13,20),boothMetal);
+  base.position.set(x,1.48,z);scene.add(base);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.135,.15,.12,20),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.38,roughness:.28}));
+  cap.position.set(x,1.59,z);cap.userData.boothAction=action;cap.userData.boothLabel=label;scene.add(cap);boothTargets.push(cap);
+  const halo=new THREE.Mesh(new THREE.TorusGeometry(.18,.018,6,24),boothGlow);halo.rotation.x=Math.PI/2;halo.position.set(x,1.665,z);scene.add(halo);
+ }
+ // Console faces the player approaching from the audience/stage corridor.
+ boothControl("DREAM GLOW","look:dream",-11.15,-16.65,0xb68aff);
+ boothControl("FESTIVAL","look:festival",-10.38,-16.65,0xff6cae);
+ boothControl("MIDNIGHT","look:midnight",-9.61,-16.65,0x547aff);
+ boothControl("START SHOW","show:start",-11.15,-17.15,0x56e2c8);
+ boothControl("FINALE","show:finale",-10.38,-17.15,0xffcf6e);
+ boothControl("STOP","show:stop",-9.61,-17.15,0xff6a75);
+ boothControl("ENTRANCE","performer:entrance",-11.15,-17.58,0xc58bff);
+ boothControl("DANCE","performer:dance",-10.38,-17.58,0x64d7ff);
+ boothControl("READY","performer:ready",-9.61,-17.58,0x8ce6a5);
+ boothLabel("LIGHTS     SHOW     PERFORMER",-10,1.69,-17.69);
  // Wayfinding signs.
  function sign(text,x,y,z,color){const c=document.createElement("canvas");c.width=512;c.height=128;const g=c.getContext("2d");g.fillStyle="#191b38";g.fillRect(0,0,512,128);g.strokeStyle="#d8c6ff";g.lineWidth=5;g.strokeRect(3,3,506,122);g.fillStyle=color;g.font="bold 48px Arial";g.textAlign="center";g.textBaseline="middle";g.fillText(text,256,64);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Mesh(new THREE.PlaneGeometry(4,1),new THREE.MeshBasicMaterial({map:t}));s.position.set(x,y,z);scene.add(s);}
  sign("BACKSTAGE",-10,3.8,-31.6,"#ffe29b");sign("MAIN STAGE",0,7.1,-19.4,"#ffffff");
@@ -1889,7 +1895,26 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
  const ro=new ResizeObserver(resize);ro.observe(canvas);window.addEventListener("resize",resize);
  canvas.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
  canvas.addEventListener("pointermove",e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.004;pitch=Math.max(-1.05,Math.min(1.05,pitch-dy*.003));});
- const stopDrag=()=>{dragging=false;};canvas.addEventListener("pointerup",stopDrag);canvas.addEventListener("pointercancel",stopDrag);
+
+ let venuePointerMoved=false,venuePointerStart={x:0,y:0};
+ canvas.addEventListener("pointerdown",e=>{venuePointerMoved=false;venuePointerStart={x:e.clientX,y:e.clientY};});
+ canvas.addEventListener("pointermove",e=>{if(Math.hypot(e.clientX-venuePointerStart.x,e.clientY-venuePointerStart.y)>7)venuePointerMoved=true;});
+ function activateBoothAt(e){
+  if(venuePointerMoved)return;
+  const rect=canvas.getBoundingClientRect(),pointer=new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1,-((e.clientY-rect.top)/rect.height)*2+1);
+  const raycaster=new THREE.Raycaster();raycaster.setFromCamera(pointer,camera);
+  const hit=raycaster.intersectObjects(boothTargets,false)[0];if(!hit)return;
+  const action=hit.object.userData.boothAction;
+  if(action.startsWith("look:")){setShowLook(action.split(":")[1]);}
+  else if(action==="show:start"){setShowActionState(true);showCueIndex=0;lastShowCue=-100;status.textContent="Director Booth: the automatic light show is running.";}
+  else if(action==="show:finale"){setShowActionState(false);setShowLook("festival");showFinaleUntil=performance.now()/1000+8;status.textContent="Director Booth: the grand finale is underway!";}
+  else if(action==="show:stop"){setShowActionState(false);showFinaleUntil=0;setShowLook("dream");status.textContent="Director Booth: show stopped; Dream Glow restored.";}
+  else if(action==="performer:entrance"){beginPerformerEntrance();}
+  else if(action==="performer:dance"){if(!performerGroup.visible){beginPerformerEntrance();performerDancing=true;}else performerDancing=!performerDancing;status.textContent=performerDancing?"Director Booth: dance break activated.":"Director Booth: dance paused.";}
+  else if(action==="performer:ready"){choosePerformerLook("aurora");beginPerformerEntrance();status.textContent="Director Booth: performer is ready and entering the stage.";}
+  hit.object.scale.set(1.18,1.18,1.18);setTimeout(()=>hit.object.scale.set(1,1,1),140);
+ }
+ const stopDrag=()=>{dragging=false;};canvas.addEventListener("pointerup",e=>{activateBoothAt(e);stopDrag();});canvas.addEventListener("pointercancel",stopDrag);
  window.addEventListener("keydown",e=>{if(!page.classList.contains("active"))return;const k=e.key.toLowerCase();if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(k)){keys.add(k);e.preventDefault();}});
  window.addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));
  window.addEventListener("blur",()=>keys.clear());
