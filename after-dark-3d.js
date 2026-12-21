@@ -83,6 +83,57 @@
   }
   // Side corridors connect lounge areas back to the dance floor.
   for(const side of [-1,1]){box(.15,5,18,trim,side*16.2,2.5,1);for(let z=-7;z<=9;z+=4){const lamp=box(.12,.55,.12,mat(0xffffff,.2,.1,{emissive:side<0?0xff48bd:0x54dfff,emissiveIntensity:2}),side*17.25,3,z);lamp.castShadow=false;}}
+
+  // Signature entrance portal: an open, illuminated arrival moment rather than a blocking door.
+  const portalMetal=mat(0xc8a9d8,.24,.78,{emissive:0x6e3b82,emissiveIntensity:.45});
+  for(const x of [2.25,9.75]){
+   box(.42,5.8,.62,portalMetal,x,2.9,16.7);
+   box(.62,.18,.8,gold,x,5.72,16.7);
+   const sconce=new T.PointLight(x<5?0xff72c8:0x6adfff,2.4,8);sconce.position.set(x,4.6,16.25);scene.add(sconce);
+  }
+  box(8,.42,.65,portalMetal,6,5.75,16.7);
+  const welcome=textPlane("WELCOME TO AFTER DARK",0xffc7ed);welcome.scale.set(1.35,.32,1);welcome.position.set(6,4.95,16.34);scene.add(welcome);
+  for(const x of [3.1,8.9]){
+   const post=new T.Mesh(new T.CylinderGeometry(.055,.07,1.05,12),chrome);post.position.set(x,.53,15.1);scene.add(post);
+   const cap=new T.Mesh(new T.SphereGeometry(.14,12,8),gold);cap.position.set(x,1.08,15.1);scene.add(cap);
+  }
+  // A proper cocktail bar on the right side, with a lit counter, backbar shelving and stools.
+  const barStone=mat(0x211d32,.2,.58),barFront=mat(0x382039,.34,.38,{emissive:0x4c1748,emissiveIntensity:.55});
+  box(6.2,1.05,1.15,barFront,12.15,.92,-12.6);colliders.push({x:12.15,z:-12.6,w:6.2,d:1.2});
+  box(6.45,.16,1.35,gold,12.15,1.52,-12.6);
+  box(6.1,.1,.08,mat(0xff7bcf,.18,.2,{emissive:0xff43bd,emissiveIntensity:2.1}),12.15,.55,-11.99);
+  const barSign=textPlane("THE VELVET BAR",0xffd5ed);barSign.scale.set(1.12,.35,1);barSign.position.set(12.15,2.75,-11.88);scene.add(barSign);
+  // Backbar shelves are mounted along the side wall; warm shelf lighting gives the room depth.
+  for(let level=0;level<3;level++){
+   box(.28,.12,5.6,gold,16.55,2.05+level*1.05,-12.6);
+   const shelfLight=new T.PointLight(level===1?0xffc18b:0xff73c7,1.15,6);shelfLight.position.set(16.15,2.2+level*1.05,-12.6);scene.add(shelfLight);
+   for(let bottle=0;bottle<8;bottle++){
+    const hue=[0x42bfa2,0x8c72d8,0xd88b62,0x66a7dc][(bottle+level)%4];
+    const glass=mat(hue,.18,.25,{transparent:true,opacity:.88,emissive:hue,emissiveIntensity:.12});
+    const shape=new T.Mesh(new T.CylinderGeometry(.105,.13,.42,10),glass);shape.position.set(16.28,2.32+level*1.05,-15+bottle*.68);scene.add(shape);
+    const neck=new T.Mesh(new T.CylinderGeometry(.045,.06,.16,8),glass);neck.position.set(16.28,2.61+level*1.05,-15+bottle*.68);scene.add(neck);
+   }
+  }
+  // Three stools with foot rails, spaced so the bar remains approachable.
+  for(const z of [-10.7,-12.6,-14.5]){
+   const stem=new T.Mesh(new T.CylinderGeometry(.075,.11,.72,12),chrome);stem.position.set(8.55,.42,z);scene.add(stem);
+   const base=new T.Mesh(new T.CylinderGeometry(.32,.36,.09,18),chrome);base.position.set(8.55,.08,z);scene.add(base);
+   const seat=new T.Mesh(new T.CylinderGeometry(.36,.38,.16,20),velvet);seat.position.set(8.55,.86,z);scene.add(seat);
+   colliders.push({x:8.55,z,w:.72,d:.72});
+  }
+  // Architectural wall panels and pendant fixtures add a sense of a finished venue.
+  for(const side of [-1,1]){
+   for(const z of [-15,-7,1,9]){
+    const panel=box(.12,3.5,2.8,mat(0x29213b,.45,.4),side*17.35,3.2,z);
+    const inset=box(.035,2.7,2.05,mat(0x24182f,.38,.3,{emissive:side<0?0x321b55:0x401b3e,emissiveIntensity:.35}),side*17.26,3.2,z);
+    for(const y of [2,4.4])box(.08,.07,2.25,gold,side*17.18,y,z);
+   }
+  }
+  for(const x of [-13,-6,1,8,15]){
+   const cable=new T.Mesh(new T.CylinderGeometry(.018,.018,1.1,8),chrome);cable.position.set(x,7.25,8);scene.add(cable);
+   const pendant=new T.Mesh(new T.CylinderGeometry(.18,.42,.32,18),mat(0x34243f,.22,.62,{emissive:0x9b3f91,emissiveIntensity:.7}));pendant.position.set(x,6.65,8);scene.add(pendant);
+   const glow=new T.PointLight(x%2?0xff8acb:0x7c9cff,1.1,7);glow.position.set(x,6.35,8);scene.add(glow);
+  }
   // Light wash pools and moving overhead beams.
   const colors=[0xff4ebd,0x6d65ff,0x48ddff,0xffd08a,0xb18aff];
   colors.forEach((c,i)=>{const l=new T.PointLight(c,8,24);l.position.set(-13+i*6.5,4,-2);scene.add(l);wash.push({l,x:-13+i*6.5,phase:i*.9});});
