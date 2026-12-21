@@ -16,7 +16,7 @@
   function box(w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;}
   function addCollider(x,z,w,d){colliders.push({x,z,w,d});}
   function beam(a,b,color,intensity,angle=Math.PI/7){const l=new THREE.SpotLight(color,intensity,48,angle,.55,1.25);l.position.set(...a);l.target.position.set(...b);l.castShadow=false;scene.add(l,l.target);return l;}
-  function makeRibbedCurtain(x,z,w,h,side){const g=new THREE.Group();const base=box(w,h,.38,material(0x17131f,.94),x,h/2+1,z);g.add(base);for(let i=0;i<18;i++){const fold=box(.10,h+.03,.18,material(i%2?0x302337:0x211a2b,.92),x-w/2+.12+i*(w-.24)/17,h/2+1,z-.22);g.add(fold);}return g;}
+  function makeRibbedCurtain(x,z,w,h,side){box(w,h,.38,material(0x17131f,.94),x,h/2+1,z);for(let i=0;i<18;i++){box(.10,h+.03,.18,material(i%2?0x302337:0x211a2b,.92),x-w/2+.12+i*(w-.24)/17,h/2+1,z-.22);}}
   function build(){
     scene=new THREE.Scene();scene.background=new THREE.Color(0x080b14);scene.fog=new THREE.FogExp2(0x111522,.012);
     camera=new THREE.PerspectiveCamera(72,1,.1,180);camera.position.set(0,1.72,13.5);
@@ -50,7 +50,7 @@
     // Large LED wall with subtle animated color wash.
     const ledMat=new THREE.MeshStandardMaterial({color:0x17243b,emissive:0x293d70,emissiveIntensity:1.35,roughness:.3,metalness:.15});
     box(19,7.6,.5,dark,0,6.2,-27.1);
-    const led=box(18.2,6.9,.12,ledMat,0,6.2,-26.78);
+    const led=box(18.2,6.9,.12,ledMat,0,6.2,-26.78);const ledTitle=makeText("TIKNATION",0xe9dcff);ledTitle.scale.set(3.1,3.1,1);ledTitle.position.set(0,6.4,-26.67);scene.add(ledTitle);const ledSubtitle=makeText("THE WORLD IS YOURS",0x9ceee5);ledSubtitle.scale.set(1.15,.75,1);ledSubtitle.position.set(0,4.55,-26.66);scene.add(ledSubtitle);
     const trim=box(18.8,.12,.2,gold,0,2.55,-26.65);box(18.8,.12,.2,gold,0,9.85,-26.65);box(.12,7.3,.2,gold,-9.4,6.2,-26.65);box(.12,7.3,.2,gold,9.4,6.2,-26.65);
     // Lighting trusses and fixtures.
     for(const z of [-24,-17,-10,0]){
