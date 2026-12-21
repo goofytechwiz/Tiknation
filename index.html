@@ -8,7 +8,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./tiknation-icon.svg">
   <link rel="stylesheet" href="./styles.css?v=20261216-bottom-nav-v2">
-  <link rel="stylesheet" href="./magic-world.css?v=20261221-walkable-v1">
+  <link rel="stylesheet" href="./magic-world.css?v=20261221-creator-network-v1">
   <title>TikNation — A World of Your Own</title>
 </head>
 <body>
@@ -55,6 +55,7 @@
           <button type="button" data-go="community"><span>♡</span> Community</button>
           <button type="button" data-go="dreamboard"><span>✧</span> Dreamboard</button>
           <button type="button" data-go="live"><span>◉</span> Live Worlds</button>
+          <button type="button" data-go="creator-network"><span>✧</span> Creator Network</button>
         </nav>
         <section class="explore-worlds-home" aria-labelledby="explore-worlds-title">
   <div class="explore-worlds-heading"><div><p class="eyebrow">✧ OPEN A NEW DOOR</p><h2 id="explore-worlds-title">Explore <span>Worlds</span></h2><p>Step into a creative corner of TikNation. Every portal leads to real community creations.</p></div><span class="explore-worlds-star" aria-hidden="true">✦</span></div>
@@ -187,6 +188,31 @@
         <div class="feed" id="discover-feed"></div>
       </section>
       <section class="page entertainment-page" id="page-entertainment"></section>
+      <section class="page creator-network-page" id="page-creator-network">
+        <div class="creator-network-cover"><div class="creator-network-cover-glow" aria-hidden="true"></div><div class="creator-network-brandmark">t✦</div><div class="creator-network-cover-copy"><span class="creator-network-kicker">✦ THE PEOPLE BEHIND THE MAGIC</span><h1>TikNation <span>Creator Network</span></h1><p>Grow together. Create boldly. Find your people.</p></div><span class="creator-network-country">UNITED STATES +</span></div>
+        <section class="creator-network-profile"><div class="creator-network-identity"><div class="creator-network-avatar">t<span>✦</span></div><div><p class="eyebrow">OFFICIAL TIKNATION NETWORK</p><h2>TikNation Creator Network</h2><p>Founded 2026 <span>·</span> United States+</p></div></div><div class="creator-network-status"><span class="creator-network-status-dot"></span><div><strong>Growing community</strong><small>Building a network where creators belong</small></div></div></section>
+        <section class="creator-network-stats"><article><span>✦</span><strong>Creator-first</strong><small>Our approach</small></article><article><span>🌎</span><strong>United States+</strong><small>Community reach</small></article><article><span>♡</span><strong>Open</strong><small>Creator interest</small></article></section>
+        <section class="creator-network-about"><div class="creator-network-section-heading"><div><p class="eyebrow">OUR STORY</p><h2>More than a number. <span>Part of a community.</span></h2></div><span>✧</span></div><p>At TikNation, creators deserve encouragement, useful guidance, and a place to grow. Our Creator Network is being built to connect people, share knowledge, celebrate progress, and help creators make the most of their creative journey.</p>
+          <div class="creator-network-benefits">
+            <article><span>💬</span><div><strong>Daily communication</strong><p>Updates, conversations, and a place to ask questions.</p></div></article>
+            <article><span>🎓</span><div><strong>Creator education</strong><p>Basic education, practical tips, and learning resources.</p></div></article>
+            <article><span>📣</span><div><strong>Policy & event updates</strong><p>Important announcements, opportunities, and community events.</p></div></article>
+            <article><span>✨</span><div><strong>LIVE content enhancement</strong><p>Ideas and guidance to help make LIVE experiences more engaging.</p></div></article>
+            <article><span>🎁</span><div><strong>Rewards & recognition</strong><p>Future opportunities to celebrate milestones and creator achievements.</p></div></article>
+          </div>
+        </section>
+        <section class="creator-network-featured"><div class="creator-network-section-heading"><div><p class="eyebrow">THE PEOPLE MAKE THE NETWORK</p><h2>Featured <span>creators.</span></h2><p>Creator spotlights will appear here as members join and choose to be featured.</p></div><span>✦</span></div><div class="creator-network-empty"><span>🌟</span><strong>The first spotlights are coming.</strong><p>Be part of the founding creator community and help shape what comes next.</p></div></section>
+        <section class="creator-network-apply" id="creator-network-apply"><div class="creator-network-apply-copy"><p class="eyebrow">YOUR NEXT CHAPTER COULD START HERE</p><h2>Interested in joining?</h2><p>Tell us a little about yourself and what you create. An application is an expression of interest, not automatic acceptance into the network.</p><button type="button" class="creator-network-apply-button" id="creator-network-apply-open">Apply to join <span>↗</span></button></div>
+          <form class="creator-network-form hidden" id="creator-network-form"><div class="creator-network-form-heading"><div><p class="eyebrow">CREATOR NETWORK APPLICATION</p><h3>Let's get to know you.</h3></div><button type="button" id="creator-network-form-close" aria-label="Close application">✕</button></div>
+            <label for="creator-network-name">Creator name or username</label><input id="creator-network-name" name="creatorName" maxlength="60" required placeholder="@yourusername">
+            <label for="creator-network-email">Email address</label><input id="creator-network-email" name="email" type="email" maxlength="120" required placeholder="you@example.com">
+            <label for="creator-network-focus">What do you create?</label><select id="creator-network-focus" name="focus" required><option value="">Choose your creator focus</option><option>LIVE streaming</option><option>Gaming</option><option>Music & performance</option><option>Art & design</option><option>Video & storytelling</option><option>Education & technology</option><option>Something else</option></select>
+            <label for="creator-network-message">Why would you like to join?</label><textarea id="creator-network-message" name="message" rows="3" maxlength="600" placeholder="Tell us what you're hoping to build…"></textarea>
+            <p class="creator-network-privacy-note">This is an application draft preview. It is saved only in this browser and is not sent to a review team yet.</p><button class="creator-network-apply-button" type="submit">Save application draft <span>✧</span></button><p class="creator-network-form-status" id="creator-network-form-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <p class="creator-network-disclaimer">TikNation Creator Network is an independent TikNation community initiative. Joining is not guaranteed by applying. Network services and opportunities may vary as the program develops. No affiliation with or endorsement by TikTok is implied.</p>
+      </section>
       <section class="page after-dark-page" id="page-after-dark">
   <div class="after-dark-topline"><span>✦ TIKNATION NIGHTLIFE</span><span class="after-dark-age">18+ DESTINATION</span></div>
   <section class="after-dark-hero"><div class="after-dark-hero-copy"><p class="eyebrow">WHEN THE LIGHTS GO LOW</p><h1>VIP <span>After Dark.</span></h1><p>A grown-up nightlife concept for music, dance and performance—separate from the all-ages Nation Live Arena.</p><div class="after-dark-tags"><span>DJ NIGHTS</span><span>POLE DANCE SHOWS</span><span>VIP LOUNGE</span></div></div><div class="after-dark-art" aria-hidden="true"><span class="after-dark-orbit"></span><span class="after-dark-disc">✦</span><span class="after-dark-beam beam-one"></span><span class="after-dark-beam beam-two"></span><span class="after-dark-art-caption">THE NIGHT IS YOURS</span></div></section>
@@ -1358,5 +1384,14 @@
 })();
 </script>
 
+<script>
+(function(){
+ const page=document.getElementById("page-creator-network");if(!page)return;
+ const open=page.querySelector("#creator-network-apply-open"),form=page.querySelector("#creator-network-form"),close=page.querySelector("#creator-network-form-close"),status=page.querySelector("#creator-network-form-status");
+ open?.addEventListener("click",()=>{form.classList.remove("hidden");open.classList.add("hidden");form.scrollIntoView({behavior:"smooth",block:"center"});});
+ close?.addEventListener("click",()=>{form.classList.add("hidden");open.classList.remove("hidden");status.textContent="";});
+ form?.addEventListener("submit",event=>{event.preventDefault();if(!form.reportValidity())return;const data=Object.fromEntries(new FormData(form).entries());const draft={...data,savedAt:new Date().toISOString(),status:"draft_only"};try{localStorage.setItem("tiknation-creator-network-application-draft",JSON.stringify(draft));status.textContent="Your application draft is saved on this device. It has not been submitted to TikNation.";form.querySelector('[type="submit"]').textContent="Draft saved ✓";}catch(error){status.textContent="This browser could not save the draft. Your information has not been sent."; }});
+})();
+</script>
 </body>
 </html>
