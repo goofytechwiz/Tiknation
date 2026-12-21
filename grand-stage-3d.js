@@ -60,9 +60,20 @@
     const colors=[0x9d83ff,0x82dfff,0xffc58b,0xff8dbb,0x9fffe1,0xffffff];
     for(let i=0;i<8;i++){const x=-15+i*(30/7),c=colors[i%colors.length];beam([x,11.8,-16],[x*.42,1,-23],c,95,.19);}
     for(let i=0;i<4;i++){const x=-12+i*8;beam([x,11.7,-7],[x*.35,1,-19],colors[(i+1)%colors.length],65,.24);}
-    // Side stage wings and backstage openings.
-    box(2,8,12,wall,-14.5,4,-22);box(2,8,12,wall,14.5,4,-22);
-    box(5,8,1,dark,-18,4,-27);box(5,8,1,dark,18,4,-27);
+    // Connected backstage wings: open passages lead directly off both sides of the stage.
+    const wingFloor=material(0x202331,.42,.22);
+    box(7.8,.22,22,wingFloor,-21.2,-.04,-27);
+    box(7.8,.22,22,wingFloor,21.2,-.04,-27);
+    // Outer backstage walls and short inner returns leave a wide, doorless entrance beside the stage.
+    box(.45,8,22,wall,-25.1,4,-27);box(.45,8,22,wall,25.1,4,-27);
+    box(7.8,8,.45,wall,-21.2,4,-38.1);box(7.8,8,.45,wall,21.2,4,-38.1);
+    box(.45,8,5.2,wall,-17.4,4,-35.5);box(.45,8,5.2,wall,17.4,4,-35.5);
+    box(.45,8,5.4,wall,-17.4,4,-14.5);box(.45,8,5.4,wall,17.4,4,-14.5);
+    // Low warm work lights make the connected wings readable without adding equipment or clutter.
+    for(const side of [-1,1])for(const z of [-34,-27,-20]){
+      const sconce=new THREE.PointLight(0xffc98d,.55,8);sconce.position.set(side*24,3.4,z);scene.add(sconce);
+      box(.12,.8,.12,material(0xffd9a6,.35,.1,{emissive:0xb77c3c,emissiveIntensity:1.4}),side*24.7,3.4,z);
+    }
     // Architectural practicals along the room.
     for(let z=-37;z<=22;z+=8){for(let side of [-1,1]){const p=new THREE.PointLight(0x8a91c7,.6,11);p.position.set(side*25,7,z);scene.add(p);box(.12,.65,.12,material(0xc5baff,.35,.1,{emissive:0x7662bd,emissiveIntensity:1.5}),side*25,7,z);}}
     const exitMat=material(0x173d35,.4,.1,{emissive:0x1b8a70,emissiveIntensity:.65});
@@ -82,7 +93,7 @@
   function animate(){if(!active)return;raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);update(dt);const t=clock.elapsedTime;scene.fog.density=.011+Math.sin(t*.23)*.001;renderer.render(scene,camera);}
   function start(){if(active)return;active=true;clock.start();resize();animate();}
   function stop(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;}
-  function teleport(where){if(where==="entrance"){camera.position.set(0,1.72,13.5);yaw=0;}else if(where==="stage"){camera.position.set(0,2.92,-18);yaw=0;}else if(where==="backstage"){camera.position.set(-19,1.72,-17);yaw=-Math.PI/2;}pitch=0;camera.rotation.set(pitch,yaw,0,"YXZ");}
+  function teleport(where){if(where==="entrance"){camera.position.set(0,1.72,13.5);yaw=0;}else if(where==="stage"){camera.position.set(0,2.92,-18);yaw=0;}else if(where==="backstage"){camera.position.set(-20,1.72,-28);yaw=0;}pitch=0;camera.rotation.set(pitch,yaw,0,"YXZ");}
   // Keyboard and mouse-look.
   window.addEventListener("keydown",e=>{if(!active)return;keys[e.code]=true;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();});
   window.addEventListener("keyup",e=>{keys[e.code]=false;});
@@ -95,9 +106,6 @@
   const pad=document.getElementById("grand-stage-pad"),knob=document.getElementById("grand-stage-knob");let padId=null;
   if(pad){pad.addEventListener("pointerdown",e=>{e.preventDefault();padId=e.pointerId;pad.setPointerCapture(padId);padMove(e);});pad.addEventListener("pointermove",e=>{if(e.pointerId===padId)padMove(e);});const release=e=>{if(e.pointerId!==padId)return;padId=null;move={x:0,y:0};if(knob)knob.style.transform="translate(0,0)";};pad.addEventListener("pointerup",release);pad.addEventListener("pointercancel",release);}
   function padMove(e){const r=pad.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let x=(e.clientX-cx)/(r.width*.34),y=(e.clientY-cy)/(r.height*.34);const l=Math.hypot(x,y);if(l>1){x/=l;y/=l;}move={x,y};if(knob)knob.style.transform="translate("+x*25+"px,"+y*25+"px)";}
-  document.querySelectorAll("[data-grand-stage-location]").forEach(b=>b.addEventListener("click",()=>teleport(b.dataset.grandStageLocation)));
-  const reset=document.getElementById("grand-stage-reset");if(reset)reset.addEventListener("click",()=>teleport("entrance"));
-  const fullscreen=document.getElementById("grand-stage-fullscreen");if(fullscreen)fullscreen.addEventListener("click",()=>{if(host.requestFullscreen)host.requestFullscreen().catch(()=>{});});
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(page.classList.contains("active"))start();});
   const observer=new MutationObserver(()=>{if(page.classList.contains("active")){start();setTimeout(resize,80);}else stop();});observer.observe(page,{attributes:true,attributeFilter:["class"]});
   window.addEventListener("resize",resize);
