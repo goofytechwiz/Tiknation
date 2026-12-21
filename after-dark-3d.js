@@ -183,7 +183,7 @@
   {id:"bar",x:9.3,z:-12.6,r:2.8,label:"Velvet Bar",ready:"Press E to interact at the Velvet Bar.",done:"Welcome to the Velvet Bar — the counter lights are on."}
  ];
  const interactionState={dj:false,dance:false,vip:false,bar:false};
- let nearbyZone=null,ambientAudio=null,audioNodes=null;
+ let nearbyZone=null,ambientAudio=null,audioNodes=null,djShow=false,dancePulse=false;
  function updateInteractionPrompt(){
   nearbyZone=interactionZones.find(z=>Math.hypot(camera.position.x-z.x,camera.position.z-z.z)<z.r)||null;
   if(status){
@@ -211,8 +211,8 @@
  function interact(){
   if(!nearbyZone){if(status)status.textContent="Walk closer to the DJ booth, dance floor, VIP lounge or Velvet Bar to interact.";return;}
   interactionState[nearbyZone.id]=!interactionState[nearbyZone.id];
-  if(nearbyZone.id==="dj"){beams.forEach((o,i)=>{o.l.intensity=interactionState.dj?145:82;});if(ledMaterial)ledMaterial.emissive=new T.Color(interactionState.dj?0x39204c:0x000000);}
-  if(nearbyZone.id==="dance"){floorRings.forEach(r=>{r.material.opacity=interactionState.dance?.98:.62;});}
+  if(nearbyZone.id==="dj"){djShow=interactionState.dj;if(ledMaterial)ledMaterial.emissive=new T.Color(interactionState.dj?0x39204c:0x000000);}
+  if(nearbyZone.id==="dance"){dancePulse=interactionState.dance;}
   if(nearbyZone.id==="vip"){const lights=scene.userData.vipLights||[];lights.forEach(l=>l.intensity=interactionState.vip?5:.9);}
   if(nearbyZone.id==="bar"){const light=scene.userData.barLight;if(light)light.intensity=interactionState.bar?5:1.4;}
   if(status)status.textContent=interactionState[nearbyZone.id]?nearbyZone.done:nearbyZone.ready;
@@ -220,7 +220,7 @@
  }
  function update(dt){const speed=keys.Shift?7.2:4.5;let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-move.y,s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+move.x;const n=Math.hypot(f,s);if(n>1){f/=n;s/=n;}const dir=new T.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),side=new T.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const dx=(dir.x*f+side.x*s)*speed*dt,dz=(dir.z*f+side.z*s)*speed*dt;const nx=camera.position.x+dx,nz=camera.position.z+dz;if(!blocked(nx,camera.position.z))camera.position.x=nx;if(!blocked(camera.position.x,nz))camera.position.z=nz;camera.position.y=1.7;camera.rotation.order="YXZ";camera.rotation.set(pitch,yaw,0,"YXZ");updateInteractionPrompt();}
  function animate(){if(!active)return;raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;update(dt);
-  ledClock+=dt;if(ledCtx&&ledTexture&&ledClock>.08){ledClock=0;const g=ledCtx,w=768,h=256;g.clearRect(0,0,w,h);const grad=g.createLinearGradient(0,0,w,h);grad.addColorStop(0,"#100d27");grad.addColorStop(.5,"#401b49");grad.addColorStop(1,"#0b2037");g.fillStyle=grad;g.fillRect(0,0,w,h);g.textAlign="center";g.font="900 43px Arial";g.fillStyle="#ffe1f3";g.shadowColor="#ff59c9";g.shadowBlur=18;g.fillText("VIP AFTER DARK",w/2,72);g.shadowBlur=0;for(let i=0;i<54;i++){const bh=20+Math.abs(Math.sin(t*2.2+i*.53))*105;g.fillStyle=["#ff5dc8","#8f75ff","#58dfff","#ffbf86"][i%4];g.globalAlpha=.52+Math.sin(t*2+i)*.25;g.fillRect(12+i*14,218-bh,8,bh);}g.globalAlpha=1;g.fillStyle="#eac8ed";g.font="600 16px Arial";g.fillText("MUSIC  •  MOVEMENT  •  MOMENTS",w/2,244);ledTexture.needsUpdate=true;}if(discoBall)discoBall.rotation.y=t*.72;floorRings.forEach((r,i)=>{r.rotation.z=t*(i%2?-.12:.12);r.material.opacity=.52+Math.sin(t*2+i)*.2;});scene.fog.density=.022+Math.sin(t*.4)*.004;beams.forEach(o=>{o.l.target.position.x=Math.sin(t*.65+o.phase)*8;o.l.target.position.z=-5+Math.cos(t*.5+o.phase)*5;o.l.target.updateMatrixWorld();o.l.intensity=82+Math.sin(t*1.8+o.phase)*28;});wash.forEach(o=>{o.l.position.x=o.x+Math.sin(t*.45+o.phase)*2.8;o.l.intensity=6+Math.sin(t*1.7+o.phase)*2.4;});renderer.render(scene,camera);}
+  ledClock+=dt;if(ledCtx&&ledTexture&&ledClock>.08){ledClock=0;const g=ledCtx,w=768,h=256;g.clearRect(0,0,w,h);const grad=g.createLinearGradient(0,0,w,h);grad.addColorStop(0,"#100d27");grad.addColorStop(.5,"#401b49");grad.addColorStop(1,"#0b2037");g.fillStyle=grad;g.fillRect(0,0,w,h);g.textAlign="center";g.font="900 43px Arial";g.fillStyle="#ffe1f3";g.shadowColor="#ff59c9";g.shadowBlur=18;g.fillText("VIP AFTER DARK",w/2,72);g.shadowBlur=0;for(let i=0;i<54;i++){const bh=20+Math.abs(Math.sin(t*2.2+i*.53))*105;g.fillStyle=["#ff5dc8","#8f75ff","#58dfff","#ffbf86"][i%4];g.globalAlpha=.52+Math.sin(t*2+i)*.25;g.fillRect(12+i*14,218-bh,8,bh);}g.globalAlpha=1;g.fillStyle="#eac8ed";g.font="600 16px Arial";g.fillText("MUSIC  •  MOVEMENT  •  MOMENTS",w/2,244);ledTexture.needsUpdate=true;}if(discoBall)discoBall.rotation.y=t*.72;floorRings.forEach((r,i)=>{r.rotation.z=t*(i%2?-.12:.12);r.material.opacity=.52+Math.sin(t*2+i)*.2+(dancePulse ? .22 : 0);});scene.fog.density=.022+Math.sin(t*.4)*.004;beams.forEach(o=>{o.l.target.position.x=Math.sin(t*.65+o.phase)*8;o.l.target.position.z=-5+Math.cos(t*.5+o.phase)*5;o.l.target.updateMatrixWorld();o.l.intensity=(82+Math.sin(t*1.8+o.phase)*28)*(djShow?1.7:1);});wash.forEach(o=>{o.l.position.x=o.x+Math.sin(t*.45+o.phase)*2.8;o.l.intensity=6+Math.sin(t*1.7+o.phase)*2.4;});renderer.render(scene,camera);}
  function start(){if(active)return;active=true;clock.start();resize();animate();}
   // Expose an explicit start hook so the age-gate action does not depend only on observers.
   window.startVipAfterDark3D=start;
