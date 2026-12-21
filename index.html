@@ -1690,6 +1690,7 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
  const skinTones=[0xf0c2a2,0xc98765,0x98634f,0x704a3e,0xe2bd9c,0xb87958],hairTones=[0x201a1c,0x493126,0x9a6336,0xd8b879,0x51495b,0x17171b],outfitTones=[0x625b68,0x76505c,0x3e6868,0x88714e,0x46566f,0x774b48,0x59664f];
  function capsuleBetween(group,a,b,r,material){const av=new THREE.Vector3(...a),bv=new THREE.Vector3(...b),delta=new THREE.Vector3().subVectors(bv,av),mesh=new THREE.Mesh(new THREE.CapsuleGeometry(r,Math.max(.05,delta.length()-r*2),5,10),material);mesh.position.copy(av.add(bv).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);return mesh;}
  // Seated guests are aligned toward the stage; hips meet cushions and shoes meet the terrace.
+ const audienceActors=[];
  for(let row=0;row<5;row++){for(const side of [-1,1]){for(let col=0;col<5;col++){
   if((row*3+col+(side>0?2:0))%9===0)continue;
   const x=side*(3.7+col*2.4),z=rowZ[row]+1.75,rise=row*.30,group=new THREE.Group();
@@ -1703,9 +1704,11 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
   capsuleBetween(group,[-.16,.91,-.02],[-.2,.88,-.5],.14,outfit);capsuleBetween(group,[.16,.91,-.02],[.2,.88,-.5],.14,outfit);
   capsuleBetween(group,[-.2,.88,-.5],[-.2,.56,-.69],.105,skin);capsuleBetween(group,[.2,.88,-.5],[.2,.56,-.69],.105,skin);
   const shoeMat=mat(0x242329,.75);for(const sx of [-.2,.2]){const shoe=new THREE.Mesh(new THREE.BoxGeometry(.22,.12,.38),shoeMat);shoe.position.set(sx,.51,-.78);shoe.castShadow=true;shoe.receiveShadow=true;group.add(shoe);}
-  capsuleBetween(group,[-.27,1.48,.16],[-.31,1.12,-.08],.085,skin);capsuleBetween(group,[.27,1.48,.16],[.31,1.12,-.08],.085,skin);
+  const leftArm=capsuleBetween(group,[-.27,1.48,.16],[-.31,1.12,-.08],.085,skin);
+  const rightArm=capsuleBetween(group,[.27,1.48,.16],[.31,1.12,-.08],.085,skin);
   capsuleBetween(group,[-.31,1.12,-.08],[-.14,.99,-.34],.075,skin);capsuleBetween(group,[.31,1.12,-.08],[.14,.99,-.34],.075,skin);
   group.position.set(x,rise,z);scene.add(group);
+  audienceActors.push({group,head,headY:head.position.y,leftArm,rightArm,phase:(row*17+col*7+(side>0?5:0))*.73,cheer:(row*5+col+(side>0?3:0))%7===0});
  }}}
  // Backstage corridor and dressing / green rooms.
  box(10,5,.35,wallMat,-10,2.4,-23,false);box(.35,5,17,wallMat,-15,2.4,-23,false);box(.35,5,17,wallMat,-5,2.4,-23,false);
@@ -1771,6 +1774,15 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
    const sweep=Math.sin(elapsed*.32+index*1.55);
    lamp.target.position.set(x*.42+sweep*4.8,.25,-13.5+Math.cos(elapsed*.27+index)*2.2);
    lamp.intensity=24+Math.sin(elapsed*1.1+index)*5;
+  });
+  audienceActors.forEach(actor=>{
+   const wave=Math.sin(elapsed*.85+actor.phase);
+   actor.group.rotation.z=Math.sin(elapsed*.62+actor.phase)*.012;
+   actor.head.position.y=actor.headY+Math.sin(elapsed*1.05+actor.phase)*.018;
+   actor.head.rotation.x=Math.sin(elapsed*.72+actor.phase)*.045;
+   const cheer=actor.cheer?Math.max(0,Math.sin(elapsed*.72+actor.phase-1.2)):0;
+   actor.leftArm.rotation.z=cheer*.58+wave*.018;
+   actor.rightArm.rotation.z=-cheer*.58-wave*.018;
   });
   const dt=Math.min(clock.getDelta(),.035),forward=(keys.has("w")||keys.has("arrowup")?-1:0)+(keys.has("s")||keys.has("arrowdown")?1:0)+move.y,side=(keys.has("d")||keys.has("arrowright")?1:0)+(keys.has("a")||keys.has("arrowleft")?-1:0)+move.x;
   const direction=new THREE.Vector3(side,0,forward);if(direction.lengthSq()>1)direction.normalize();direction.applyAxisAngle(new THREE.Vector3(0,1,0),yaw);
