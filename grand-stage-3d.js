@@ -11,6 +11,8 @@
   let renderer,scene,camera,clock,raf=0,active=false,dragging=false,lastX=0,lastY=0,yaw=0,pitch=0;
   let move={x:0,y:0},keys={},lookPointer=null;
   const colliders=[];
+  const sweepLights=[];
+  let ledSurface=null;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   function material(color,roughness=.75,metalness=.05,extra={}){return new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});}
   function box(w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;}
@@ -53,6 +55,7 @@
     // Deep high-contrast LED wall.
     box(25,9.6,.7,dark,0,6.5,-28.25);
     const ledMat=new THREE.MeshStandardMaterial({color:0x526da9,emissive:0x294eae,emissiveIntensity:1.55,roughness:.2,metalness:.08});
+    ledSurface=ledMat;
     box(23.7,8.2,.16,ledMat,0,6.55,-27.82);
     const ledTitle=makeText("TIKNATION",0xffffff);ledTitle.scale.set(4.4,3.5,1);ledTitle.position.set(0,6.9,-27.68);scene.add(ledTitle);
     const ledSubtitle=makeText("THE WORLD IS YOURS",0xbafff0);ledSubtitle.scale.set(1.6,.9,1);ledSubtitle.position.set(0,4.6,-27.67);scene.add(ledSubtitle);
@@ -61,8 +64,8 @@
     // Three fine overhead trusses, not a heavy ceiling of bars.
     for(const z of [-24,-16,-7]){box(34,.2,.24,chrome,0,12.4,z);for(let x=-15;x<=15;x+=3){box(.12,.12,.55,chrome,x,12.4,z);const fixture=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,.34,12),material(0x141b2b,.28,.7));fixture.rotation.x=Math.PI/2;fixture.position.set(x,12.08,z);scene.add(fixture);}}
     const hues=[0x75cfff,0xa18aff,0xff83c8,0x9bffe0,0xffd18a,0xffffff];
-    for(let i=0;i<9;i++){const x=-15+i*3.75,c=hues[i%hues.length];beam([x,11.9,-16],[x*.35,1.2,-21],c,105,.22);}
-    for(let i=0;i<6;i++){const x=-13+i*5.2,c=hues[(i+2)%hues.length];beam([x,11.7,-7],[x*.42,1.2,-18],c,72,.27);}
+    for(let i=0;i<9;i++){const x=-15+i*3.75,c=hues[i%hues.length],light=beam([x,11.9,-16],[x*.35,1.2,-21],c,105,.22);if(i%2===0)sweepLights.push({light,x:x*.35,z:-21,phase:i*.72,range:2.1});}
+    for(let i=0;i<6;i++){const x=-13+i*5.2,c=hues[(i+2)%hues.length],light=beam([x,11.7,-7],[x*.42,1.2,-18],c,72,.27);if(i%2===1)sweepLights.push({light,x:x*.42,z:-18,phase:i*.91,range:1.7});}
     // Backstage corridors physically connect to both sides of the deck.
     const wingMat=material(0x24283c,.42,.24);
     for(const side of [-1,1]){
@@ -82,7 +85,10 @@
   function resize(){if(!renderer||!host)return;const w=host.clientWidth||innerWidth,h=host.clientHeight||520;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
   function collides(x,z){if(Math.abs(x)>25.3||z>27||z< -45.5)return true;for(const c of colliders){if(Math.abs(x-c.x)<c.w/2+.45&&Math.abs(z-c.z)<c.d/2+.45)return true;}return false;}
   function update(dt){const speed=keys.Shift?8:4.8;let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-move.y;let s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+move.x;const len=Math.hypot(f,s);if(len>1){f/=len;s/=len;}const dir=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const side=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const dx=(dir.x*f+side.x*s)*speed*dt,dz=(dir.z*f+side.z*s)*speed*dt;const nx=camera.position.x+dx,nz=camera.position.z+dz;if(!collides(nx,camera.position.z))camera.position.x=nx;if(!collides(camera.position.x,nz))camera.position.z=nz;const onDeck=Math.abs(camera.position.x)<15.6&&camera.position.z<=-14.5&&camera.position.z>=-28.1;const onRamp=Math.abs(camera.position.x)<5.1&&camera.position.z< -9.0&&camera.position.z> -14.8;const rampHeight=onRamp?clamp((-camera.position.z-9.0)/5.8,0,1.2):0;camera.position.y=1.72+(onDeck?1.2:rampHeight);camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;}
-  function animate(){if(!active)return;raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);update(dt);const t=clock.elapsedTime;scene.fog.density=.0026+Math.sin(t*.23)*.00025;renderer.render(scene,camera);}
+  function animate(){if(!active)return;raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);update(dt);const t=clock.elapsedTime;scene.fog.density=.0026+Math.sin(t*.23)*.00025;
+    for(const item of sweepLights){item.light.target.position.x=item.x+Math.sin(t*.42+item.phase)*item.range;item.light.target.position.z=item.z+Math.cos(t*.31+item.phase)*.8;item.light.target.updateMatrixWorld();}
+    if(ledSurface)ledSurface.emissiveIntensity=1.48+Math.sin(t*1.15)*.12;
+    renderer.render(scene,camera);}
   function start(){if(active)return;active=true;clock.start();resize();animate();}
   function stop(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;}
   function teleport(where){if(where==="entrance"){camera.position.set(0,1.72,14.5);yaw=0;}else if(where==="stage"){camera.position.set(0,2.92,-18);yaw=0;}else if(where==="backstage"){camera.position.set(-20,1.72,-28);yaw=0;}pitch=0;camera.rotation.set(pitch,yaw,0,"YXZ");}
