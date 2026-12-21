@@ -252,7 +252,7 @@
     </div>
     <p id="after-dark-walk-status" class="after-dark-walk-status" role="status" aria-live="polite">Preparing the 3D nightclub…</p>
   </section>
-  <section class="after-dark-controls"><div><p class="eyebrow">SET THE MOOD</p><h2>Choose tonight's atmosphere</h2><p>Preview the club's lighting theme. Music playback and live performances are not connected yet.</p></div><div class="after-dark-vibes" role="group" aria-label="Lighting atmosphere"><button type="button" data-vip-vibe="velvet" aria-pressed="true">Velvet</button><button type="button" data-vip-vibe="neon" aria-pressed="false">Neon</button><button type="button" data-vip-vibe="starlight" aria-pressed="false">Starlight</button></div><p id="after-dark-status" class="after-dark-status" role="status" aria-live="polite">Velvet atmosphere selected.</p></section>
+  <section class="after-dark-controls"><div><p class="eyebrow">SET THE MOOD</p><h2>Choose tonight's atmosphere</h2><p>Lighting changes in the 3D club as you explore. Music playback, live performances and streaming are still in development.</p></div><div class="after-dark-vibes" role="group" aria-label="Lighting atmosphere"><button type="button" data-vip-vibe="velvet" aria-pressed="true">Velvet</button><button type="button" data-vip-vibe="neon" aria-pressed="false">Neon</button><button type="button" data-vip-vibe="starlight" aria-pressed="false">Starlight</button></div><p id="after-dark-status" class="after-dark-status" role="status" aria-live="polite">Velvet atmosphere selected.</p></section>
   <section class="after-dark-safety"><span>🛡️</span><div><strong>Respect is the dress code.</strong><p>Performers choose what they do and who joins them. No pressure, unwanted contact, harassment or recording without consent. Hosts need clear tools to mute, remove and report disruptive accounts.</p></div></section></div>
   <p class="after-dark-footnote">Concept preview only: no real age verification, streaming, bookings, payments, music playback, performer uploads or live moderation tools are connected yet.</p>
 </section>
@@ -1173,7 +1173,7 @@
 
 
 
-<script src="./app.js?v=20261221-vip-mood-v1"></script>
+<script src="./app.js?v=20261221-vip-mood-v2"></script>
 <script>
 /* Independent sign-in fallback: used only if app.js failed before binding auth. */
 (function () {
@@ -1439,7 +1439,7 @@
       stage.src="./grand-stage-3d.js?v=20261221-dynamic-lights-v2";
       stage.onload=function(){
         const club=document.createElement("script");
-        club.src="./after-dark-3d.js?v=20261221-vip-mood-v6";
+        club.src="./after-dark-3d.js?v=20261221-venue-expansion-v7";
         club.onerror=function(){if(status)status.textContent="The VIP 3D room script could not load. Please try again later.";};
         document.body.appendChild(club);
       };
