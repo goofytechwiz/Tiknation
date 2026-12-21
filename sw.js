@@ -6,7 +6,6 @@ const CORE = [
   "./styles.css?v=20261216-bottom-nav-v2",
   "./magic-world.css?v=20261221-grand-stage-v1",
   "./app.js?v=20261220-creator-network-live-v1",
-  "./stage-world.js?v=20261221-stage-world-v1",
   "./supabase-config.js",
   "./vendor/supabase.js?v=20261213-global-name-fix",
   "./manifest.json",
