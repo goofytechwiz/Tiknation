@@ -1407,7 +1407,7 @@
 })();
 </script>
 <script type="module">
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").then(THREE=>{
 (()=>{
  const canvas=document.getElementById("tiknation-venue-3d");
  if(!canvas)return;
@@ -1632,6 +1632,18 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
  hint.textContent="DRAG TO LOOK · JOYSTICK / WASD TO WALK · FOLLOW THE STAGE-LEFT PASSAGE";
  animate();
 })();
+}).catch(error=>{
+ console.error("[TikNation 3D venue] Initialization failed:",error);
+ const loading=document.getElementById("world-loading");
+ const status=document.getElementById("walkable-world-status");
+ if(loading){loading.textContent="The 3D venue could not start. Check your connection and tap Retry.";loading.classList.remove("hidden");}
+ if(status)status.textContent="3D startup failed: "+(error?.message||"The 3D engine could not load.");
+ const canvas=document.getElementById("tiknation-venue-3d");
+ if(canvas&&!document.getElementById("world-retry")){
+  const retry=document.createElement("button");retry.id="world-retry";retry.type="button";retry.textContent="Retry 3D venue";retry.style.cssText="position:absolute;z-index:8;left:50%;top:55%;transform:translate(-50%,-50%);padding:12px 18px;border-radius:24px;border:1px solid #d9c8ff;background:#282044;color:white;font-weight:700;";
+  retry.addEventListener("click",()=>location.reload());canvas.parentElement.appendChild(retry);
+ }
+});
 </script>
 </body>
 </html>
