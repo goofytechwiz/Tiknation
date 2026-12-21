@@ -1705,6 +1705,8 @@ import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js").catch
   const shoeMat=mat(0x242329,.75);for(const sx of [-.2,.2]){const shoe=new THREE.Mesh(new THREE.BoxGeometry(.22,.12,.38),shoeMat);shoe.position.set(sx,.51,-.78);shoe.castShadow=true;shoe.receiveShadow=true;group.add(shoe);}
   capsuleBetween(group,[-.27,1.48,.16],[-.31,1.12,-.08],.085,skin);capsuleBetween(group,[.27,1.48,.16],[.31,1.12,-.08],.085,skin);
   capsuleBetween(group,[-.31,1.12,-.08],[-.14,.99,-.34],.075,skin);capsuleBetween(group,[.31,1.12,-.08],[.14,.99,-.34],.075,skin);
+  // Audience figures are static set dressing: keep them out of the dynamic shadow map to prevent shimmer/flicker as the camera turns.
+  group.traverse(child=>{if(child.isMesh){child.castShadow=false;child.receiveShadow=false;}});
   group.position.set(x,rise,z);scene.add(group);
  }}}
  // Backstage corridor and dressing / green rooms.
