@@ -7,7 +7,7 @@ const cam={x:0,y:1.65,z:9,yaw:0},keys={f:0,s:0},props=[{id:"guitar",name:"Prism 
 let selected=null,carried=null,audio=null,master=null,joyId=null,look=false,lastX=0,lastY=0,raf=0,last=0;
 const say=s=>status.textContent=s,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),W=()=>canvas.clientWidth,H=()=>canvas.clientHeight;
 function resize(){let r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.6);canvas.width=Math.max(1,r.width*d);canvas.height=Math.max(1,r.height*d);c.setTransform(d,0,0,d,0,0)}
-function P(x,y,z){let dx=x-cam.x,dz=z-cam.z,co=Math.cos(cam.yaw),si=Math.sin(cam.yaw),sx=dx*co-dz*si,dep=dx*si+dz*co;if(dep<.12)return null;let f=Math.min(W(),H())*.92,k=f/dep;return{x:W()/2+sx*k,y:H()*.43-(y-cam.y)*k,k,dep}}
+function P(x,y,z){let dx=x-cam.x,dz=z-cam.z,co=Math.cos(cam.yaw),si=Math.sin(cam.yaw),sx=dx*co-dz*si,dep=-dx*si-dz*co;if(dep<.12)return null;let f=Math.min(W(),H())*.92,k=f/dep;return{x:W()/2+sx*k,y:H()*.43-(y-cam.y)*k,k,dep}}
 function polygon(a,fill,stroke){let p=a.map(v=>P(...v));if(p.some(v=>!v))return;c.beginPath();c.moveTo(p[0].x,p[0].y);p.slice(1).forEach(v=>c.lineTo(v.x,v.y));c.closePath();c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=1.5;c.stroke()}}
 function line(a,b,col,w){let p=P(...a),q=P(...b);if(!p||!q)return;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(q.x,q.y);c.strokeStyle=col;c.lineWidth=w||1;c.stroke()}
 function box(x,y,z,w,h,d,top,front,side){polygon([[x-w/2,y+h,z-d/2],[x+w/2,y+h,z-d/2],[x+w/2,y+h,z+d/2],[x-w/2,y+h,z+d/2]],top);polygon([[x-w/2,y,z+d/2],[x+w/2,y,z+d/2],[x+w/2,y+h,z+d/2],[x-w/2,y+h,z+d/2]],front);polygon([[x+w/2,y,z-d/2],[x+w/2,y,z+d/2],[x+w/2,y+h,z+d/2],[x+w/2,y+h,z-d/2]],side)}
@@ -50,7 +50,7 @@ canvas.addEventListener("pointerdown",e=>{look=true;lastX=e.clientX;lastY=e.clie
 use.addEventListener("click",interact);play.addEventListener("click",perform);
 root.querySelector("#stage-reset-view").addEventListener("click",()=>{cam.x=0;cam.z=9;cam.yaw=0;keys.f=keys.s=0;say("Back at the entrance. The whole stage is yours.")});
 root.querySelector("#stage-stop-audio").addEventListener("click",()=>{if(audio){audio.close();audio=null;master=null}say("Stage audio stopped.")});
-root.querySelectorAll("[data-stage-location]").forEach(b=>b.addEventListener("click",()=>{let v={front:[0,9,0],stage:[0,-2,.0],backstage:[-10,-1,.3]}[b.dataset.stageLocation];cam.x=v[0];cam.z=v[1];cam.yaw=v[2];say(b.dataset.stageLocation==="stage"?"Welcome to the main stage.":b.dataset.stageLocation==="backstage"?"You are backstage.":"You are at the venue entrance.")}));
+root.querySelectorAll("[data-stage-location]").forEach(b=>b.addEventListener("click",()=>{let v={front:[0,9,0],stage:[-2,-3.5,.0],backstage:[-10,-1,.3]}[b.dataset.stageLocation];cam.x=v[0];cam.z=v[1];cam.yaw=v[2];say(b.dataset.stageLocation==="stage"?"Welcome to the main stage.":b.dataset.stageLocation==="backstage"?"You are backstage.":"You are at the venue entrance.")}));
 if("ResizeObserver"in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener("resize",resize);resize();say("Arena ready — walk up to an instrument to interact.");raf=requestAnimationFrame(loop);
 window.addEventListener("pagehide",()=>{cancelAnimationFrame(raf);if(audio)audio.close()},{once:true});
 })();
