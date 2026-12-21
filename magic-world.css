@@ -1067,3 +1067,54 @@ dialog{background:linear-gradient(145deg,#fff,#fff6fb 55%,#f0fbff)!important;bor
 @media(max-width:700px){.nation-stage-hero{align-items:flex-start}.nation-stage-crystal{width:88px;margin-top:25px}.nation-stage-frame{min-height:480px;border-radius:17px}#nation-stage-canvas{height:480px}.nation-stage-bottom-controls{padding:10px}.nation-stage-joystick{width:82px;height:82px}.nation-stage-joystick:before{width:52px;height:52px}#stage-joystick-knob{width:36px;height:36px}.nation-stage-hint{bottom:112px;font-size:.58rem}.nation-stage-equipment{grid-template-columns:repeat(2,minmax(0,1fr))}.nation-stage-world-head{display:block}.nation-stage-ready{margin-top:8px}}
 @media(max-width:390px){.nation-stage-hero{padding:21px}.nation-stage-crystal{width:65px}.nation-stage-actions{max-width:190px}.nation-stage-actions button{padding:9px 11px;font-size:.7rem}.nation-stage-joystick{width:72px;height:72px}.nation-stage-hint{bottom:103px}}
 @media(prefers-reduced-motion:reduce){.nation-stage-crystal{animation:none}}
+
+
+/* Grand Stage — architectural theatre rebuild */
+.stage-opening{margin:8px 0 26px;padding:clamp(20px,4vw,38px);border:1px solid #ffffffa8;border-radius:30px;background:linear-gradient(125deg,#111321,#25253c 56%,#382a48);color:#f7f2ff;box-shadow:0 26px 70px #11132135}
+.stage-opening-copy{position:relative;z-index:2;max-width:780px;margin:0 auto 22px;text-align:center}
+.stage-opening-copy .eyebrow{color:#d8b9ff}
+.stage-opening-copy h1{margin:8px 0 12px;font-size:clamp(2.3rem,6vw,4.5rem);line-height:.98;letter-spacing:-.06em;color:#fff}
+.stage-opening-copy h1 span{background:linear-gradient(90deg,#ffb5d4,#ffe7b0,#b7f2ed);background-clip:text;-webkit-background-clip:text;color:transparent}
+.stage-opening-copy>p:last-child{max-width:640px;margin:0 auto;color:#c9c6d7;line-height:1.65}
+.grand-stage-scene{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(430px,58vw,660px);border:1px solid #9b8bb8;border-radius:19px;background:linear-gradient(180deg,#090b17 0%,#141526 36%,#292438 66%,#090b14 100%);box-shadow:inset 0 0 90px #000b,0 24px 50px #0008;perspective:1000px}
+.venue-ceiling{position:absolute;inset:0 0 auto;height:24%;background:linear-gradient(180deg,#080a13,#171827 65%,transparent);clip-path:polygon(0 0,100% 0,88% 100%,12% 100%)}
+.venue-balcony{position:absolute;top:22%;width:24%;height:22%;border-top:8px solid #555061;border-bottom:12px solid #171723;background:repeating-linear-gradient(90deg,#272536 0 18px,#171723 18px 22px);box-shadow:0 14px 20px #0009}
+.venue-balcony-left{left:-2%;transform:skewY(12deg);border-radius:0 0 30px 0}
+.venue-balcony-right{right:-2%;transform:skewY(-12deg);border-radius:0 0 0 30px}
+.venue-truss{position:absolute;z-index:4;left:9%;width:82%;height:13px;border:2px solid #747184;border-radius:3px;background:repeating-linear-gradient(90deg,#252633 0 13px,#747184 13px 15px,#252633 15px 26px);box-shadow:0 5px 13px #000b}
+.venue-truss-back{top:16%;transform:perspective(500px) rotateX(-12deg)}
+.venue-truss-front{top:29%;left:16%;width:68%;height:8px;opacity:.75}
+.stage-beam,.venue-beam{position:absolute;z-index:2;top:17%;width:20%;height:67%;transform-origin:top center;opacity:.7;filter:blur(9px);mix-blend-mode:screen;clip-path:polygon(43% 0,57% 0,100% 100%,0 100%)}
+.venue-beam:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fff9,transparent 85%)}
+.beam-one{left:17%;transform:rotate(19deg);background:linear-gradient(#f6d8ff88,#a477ff05)}
+.beam-two{left:35%;transform:rotate(8deg);background:linear-gradient(#ffe8bd99,#ffc66b05)}
+.beam-three{right:35%;transform:rotate(-8deg);background:linear-gradient(#a8fff199,#65e5e005)}
+.beam-four{right:17%;transform:rotate(-19deg);background:linear-gradient(#ffc5e699,#ff7eb305)}
+.stage-curtain{position:absolute;z-index:5;top:13%;bottom:20%;width:18%;background:repeating-linear-gradient(90deg,#090b16 0 8px,#282238 9px 18px,#111322 20px 29px);box-shadow:inset -15px 0 20px #0008,0 0 24px #000a}
+.curtain-left{left:0;clip-path:polygon(0 0,100% 6%,88% 100%,0 100%);border-right:3px solid #68506f}
+.curtain-right{right:0;clip-path:polygon(0 6%,100% 0,100% 100%,12% 100%);border-left:3px solid #68506f}
+.stage-proscenium{position:absolute;z-index:3;left:13%;right:13%;top:13%;height:61%;border:9px solid #393447;border-bottom:0;border-radius:9px 9px 0 0;box-shadow:inset 0 0 0 2px #8c779d,0 0 30px #d5a4ff22}
+.stage-led-wall{position:absolute;z-index:3;left:23%;right:23%;top:24%;height:37%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;overflow:hidden;border:5px solid #333143;border-radius:4px;background:radial-gradient(ellipse at 50% 50%,#34436b 0,#18243d 45%,#090e1c 100%);box-shadow:0 0 0 2px #9b88a8,0 0 38px #a17eff55,inset 0 0 45px #000b;color:#fff;text-align:center}
+.stage-led-wall:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 4px,#ffffff08 5px),linear-gradient(115deg,transparent 25%,#a6baff17 48%,transparent 70%)}
+.stage-led-wall span{position:relative;font-size:clamp(1.2rem,4vw,3.1rem);font-weight:1000;letter-spacing:.22em;text-shadow:0 0 25px #c5b7ff}
+.stage-led-wall small{position:relative;color:#d7d1ef;font-size:clamp(.48rem,1vw,.7rem);letter-spacing:.35em}
+.stage-led-glow{position:absolute;width:65%;height:65%;border-radius:50%;background:#7c83ff35;filter:blur(45px)}
+.stage-wing{position:absolute;z-index:4;top:35%;bottom:21%;width:8%;background:linear-gradient(90deg,#070912,#353044,#090b14);border:1px solid #6b5e7a55;box-shadow:0 0 25px #000b}
+.wing-left{left:15%}.wing-right{right:15%}
+.stage-deck{position:absolute;z-index:6;left:13%;right:13%;bottom:13%;height:23%;transform:perspective(550px) rotateX(13deg);transform-origin:bottom;background:linear-gradient(180deg,#3d3b4d 0%,#1e1d2a 55%,#10121d 100%);border-top:5px solid #8b8196;box-shadow:0 22px 35px #000b,inset 0 8px 15px #ffffff12}
+.stage-deck:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9.8%,#ffffff08 10%,transparent 10.2%),linear-gradient(180deg,#ffffff12,transparent 45%)}
+.stage-deck-front{position:absolute;left:0;right:0;bottom:-18px;height:20px;background:linear-gradient(#252432,#080a12);border-top:2px solid #766d82;transform:skewX(-20deg)}
+.stage-deck-edge{position:absolute;left:0;right:0;bottom:-27px;height:8px;background:#080a10;box-shadow:0 8px 14px #000}
+.stage-floor-reflection{position:absolute;left:8%;right:8%;bottom:-95%;height:100%;background:linear-gradient(180deg,#c3a4ff22,transparent);filter:blur(15px)}
+.stage-footlights{position:absolute;z-index:7;left:18%;right:18%;bottom:17%;height:5px;background:linear-gradient(90deg,transparent,#e6c8ff,#b9efff,#ffe1b4,#e6c8ff,transparent);box-shadow:0 0 10px #d9c4ff,0 0 30px #a68dff}
+.venue-haze{position:absolute;z-index:7;left:0;right:0;bottom:0;height:40%;background:linear-gradient(0deg,#8b7aa51c,transparent);filter:blur(18px)}
+.venue-audience-glow{position:absolute;z-index:1;left:0;right:0;bottom:0;height:18%;background:radial-gradient(ellipse at 50% 0,#a18bc52c,transparent 70%),linear-gradient(0deg,#05060b,#10111c)}
+.stage-scene-caption{position:absolute;z-index:9;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;white-space:nowrap;padding:9px 14px;border:1px solid #ffffff2b;border-radius:99px;background:#090b17b8;color:#eee8ff;font-size:.63rem;font-weight:900;letter-spacing:.13em;backdrop-filter:blur(10px)}
+.stage-scene-caption span{color:#ffe3a7}.stage-scene-caption i{width:7px;height:7px;border-radius:50%;background:#8ce8ce;box-shadow:0 0 10px #8ce8ce}
+.stage-details{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;margin:24px 0 36px;padding:clamp(22px,4vw,36px);border:1px solid #ffffff;border-radius:24px;background:linear-gradient(120deg,#fff,#f4efff 60%,#edfbfa);box-shadow:0 16px 45px #493d7020}
+.stage-details h2{margin:5px 0 10px;color:#28304f;font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.05;letter-spacing:-.04em}
+.stage-details h2 span{color:#8b70d4}.stage-details p{margin:0;color:#69718b;line-height:1.7}
+.stage-detail-chips{display:flex;flex-wrap:wrap;gap:9px}
+.stage-detail-chips span{padding:10px 13px;border:1px solid #e2d9f1;border-radius:99px;background:#fff;color:#62577e;font-size:.74rem;font-weight:800}
+@media(max-width:700px){.stage-opening{padding:16px;border-radius:22px}.grand-stage-scene{min-height:420px}.venue-balcony{top:23%;height:17%;width:27%}.stage-proscenium{left:8%;right:8%;top:16%;height:57%;border-width:5px}.stage-curtain{top:15%;bottom:20%;width:15%}.stage-led-wall{left:18%;right:18%;top:27%;height:31%;border-width:3px}.stage-wing{top:39%;width:7%}.wing-left{left:10%}.wing-right{right:10%}.stage-deck{left:8%;right:8%;bottom:15%;height:22%}.stage-footlights{left:13%;right:13%;bottom:19%}.venue-truss{left:6%;width:88%}.venue-truss-front{left:12%;width:76%}.stage-details{grid-template-columns:1fr;gap:18px}.stage-scene-caption{bottom:12px;font-size:.52rem;letter-spacing:.08em}}
+@media(prefers-reduced-motion:reduce){.venue-beam{animation:none}}
