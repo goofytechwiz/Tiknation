@@ -18,101 +18,74 @@
   function beam(a,b,color,intensity,angle=Math.PI/7){const l=new THREE.SpotLight(color,intensity,48,angle,.55,1.25);l.position.set(...a);l.target.position.set(...b);l.castShadow=false;scene.add(l,l.target);return l;}
   function makeRibbedCurtain(x,z,w,h,side){box(w,h,.38,material(0x17131f,.94),x,h/2+1,z);for(let i=0;i<18;i++){box(.10,h+.03,.18,material(i%2?0x302337:0x211a2b,.92),x-w/2+.12+i*(w-.24)/17,h/2+1,z-.22);}}
   function build(){
-    scene=new THREE.Scene();scene.background=new THREE.Color(0x171d30);scene.fog=new THREE.FogExp2(0x252b40,.0045);
-    camera=new THREE.PerspectiveCamera(72,1,.1,180);camera.position.set(0,1.72,13.5);
+    scene=new THREE.Scene();scene.background=new THREE.Color(0x10182b);scene.fog=new THREE.FogExp2(0x20283d,.0026);
+    camera=new THREE.PerspectiveCamera(72,1,.1,180);camera.position.set(0,1.72,14.5);
     renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance"});
     renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-    renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.65;
-    clock=new THREE.Clock();
-    scene.add(new THREE.HemisphereLight(0xe3edff,0x51445f,2.25));
-    const ambient=new THREE.AmbientLight(0xb4c5ff,.9);scene.add(ambient);
-    const stageFill=new THREE.DirectionalLight(0xffe5ce,2.1);stageFill.position.set(0,18,-12);scene.add(stageFill);
-    const audienceFill=new THREE.DirectionalLight(0x9fcaff,.85);audienceFill.position.set(0,12,12);scene.add(audienceFill);
-    const floorMat=material(0x45485a,.28,.32);
-    const floor=box(54,.35,76,floorMat,0,-.22,-9);floor.receiveShadow=true;
-    const floorGrid=new THREE.GridHelper(54,54,0x444457,0x30303f);floorGrid.position.set(0,-.035,-9);floorGrid.material.transparent=true;floorGrid.material.opacity=.13;scene.add(floorGrid);
-    const wall=material(0x303448,.84),dark=material(0x171c2b,.82),gold=material(0xd7b77f,.38,.48),steel=material(0x78849c,.35,.62);
-    // Auditorium walls and upper balcony galleries.
-    box(1,12,76,wall,-27,5.8,-9);box(1,12,76,wall,27,5.8,-9);
-    box(54,12,1,wall,0,5.8,29);box(54,12,1,dark,0,5.8,-47);
-    for(let side of [-1,1]){
-      box(9,.55,35,material(0x252633,.75),side*22,5,-8);
-      box(9,.25,35,gold,side*22,4.68,-8);
-      for(let z=-23;z<8;z+=3)box(8,.16,.13,steel,side*22,4.35,z);
-      for(let z=-24;z<12;z+=5){const s=box(.15,2.4,.15,gold,side*17.8,3.5,z);s.castShadow=false;}
-    }
-    // Stage platform and broad empty deck.
-    const deck=box(25,1.1,11,material(0x454457,.28,.28),0,.65,-21);deck.position.y=.65;deck.castShadow=true;const accessRamp=new THREE.Mesh(new THREE.BoxGeometry(8,.18,4.15),material(0x343340,.38,.2));accessRamp.position.set(0,.59,-13.45);accessRamp.rotation.x=.30;accessRamp.receiveShadow=true;accessRamp.castShadow=true;scene.add(accessRamp);
-    box(25,.12,.25,gold,0,1.22,-26.5);box(25,.12,.25,gold,0,1.22,-15.5);
-    // Finished performance surface: illuminated fascia, clean edge lines and a central light runway.
-    box(25,1.0,.32,material(0x272a3b,.3,.42,{emissive:0x242b55,emissiveIntensity:.65}),0,.62,-26.42);
-    box(24.5,.08,.12,material(0xffdca0,.25,.25,{emissive:0xffbd68,emissiveIntensity:2.2}),0,1.27,-26.22);
+    renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.48;clock=new THREE.Clock();
+    scene.add(new THREE.HemisphereLight(0xdceaff,0x51425f,2.1));scene.add(new THREE.AmbientLight(0x9ebaff,.78));
+    const key=new THREE.DirectionalLight(0xffe5cf,2);key.position.set(-5,18,-13);scene.add(key);
+    const fill=new THREE.DirectionalLight(0x75cfff,1.15);fill.position.set(8,11,9);scene.add(fill);
+    box(54,.4,76,material(0x333b55,.32,.22),0,-.24,-9);
+    const grid=new THREE.GridHelper(54,54,0x6674a8,0x3b4565);grid.position.set(0,-.025,-9);grid.material.transparent=true;grid.material.opacity=.18;scene.add(grid);
+    const wall=material(0x252d43,.78,.18),dark=material(0x101629,.7,.25);
+    const gold=material(0xe5c98f,.28,.62,{emissive:0x6b4b20,emissiveIntensity:.25}),chrome=material(0x8499bd,.28,.72);
+    const sideGlow=(x,z,color,power=4,range=20)=>{const l=new THREE.PointLight(color,power,range);l.position.set(x,4.2,z);scene.add(l);};
+    // Tall hall walls with architectural light ribs.
+    box(1,13,76,wall,-27,6.1,-9);box(1,13,76,wall,27,6.1,-9);box(54,13,1,wall,0,6.1,29);box(54,13,1,dark,0,6.1,-47);
     for(const side of [-1,1]){
-      box(.12,.06,10.1,material(side<0?0x9cecff:0xff9fd0,.22,.15,{emissive:side<0?0x4abfff:0xff4f9d,emissiveIntensity:2.4}),side*12.25,1.24,-21);
-      const edgeGlow=new THREE.PointLight(side<0?0x76dfff:0xff8fc9,3.2,18);edgeGlow.position.set(side*11.7,2.2,-21);scene.add(edgeGlow);
+      for(let z=-39;z<=21;z+=10){box(.18,9,.24,material(0x7c86b7,.35,.35,{emissive:0x343c86,emissiveIntensity:.55}),side*26.35,4.8,z);sideGlow(side*24.8,z,side<0?0x6d9dff:0xd47bff,2,13);}
+      box(7,.32,42,material(0x30364b,.55,.25),side*22,5.2,-9);box(7,.08,42,gold,side*22,5.4,-9);
     }
-    for(let i=0;i<7;i++){
-      const x=-9+i*3;
-      const inset=box(.035,.025,7.6,material(i%2?0x9feaff:0xffc9ed,.2,.1,{emissive:i%2?0x65cfff:0xff8ac8,emissiveIntensity:1.8}),x,1.22,-21);
-      inset.castShadow=false;
+    // Wide, deep performance deck and illuminated fascia.
+    box(32,1.25,13.5,material(0x34384f,.24,.38),0,.62,-21.4);
+    box(32,1.35,.48,material(0x171d31,.32,.4,{emissive:0x222d58,emissiveIntensity:.9}),0,.58,-14.55);
+    box(31.5,.11,.16,material(0x9feaff,.2,.25,{emissive:0x54cfff,emissiveIntensity:2.2}),0,1.31,-14.25);
+    for(const side of [-1,1]){box(.14,.09,13.1,material(side<0?0x72dfff:0xff8dd2,.2,.1,{emissive:side<0?0x36bfff:0xff4fbd,emissiveIntensity:2.6}),side*15.75,1.3,-21.35);sideGlow(side*15.3,-20,side<0?0x43cfff:0xff62c4,5,24);}
+    for(let i=-4;i<=4;i++)box(.035,.025,10.5,material(i%2?0x8feaff:0xffc9ed,.2,.1,{emissive:i%2?0x5dcfff:0xff78c8,emissiveIntensity:1.5}),i*1.65,1.27,-21.3);
+    // Broad shallow access ramp from floor to deck.
+    const ramp=new THREE.Mesh(new THREE.BoxGeometry(10,.2,5.2),material(0x55536b,.34,.24));ramp.position.set(0,.56,-11.65);ramp.rotation.x=.22;ramp.receiveShadow=true;ramp.castShadow=true;scene.add(ramp);
+    box(10,.08,.13,gold,0,1.02,-14.05);
+    for(const side of [-1,1]){const edge=new THREE.PointLight(side<0?0x70dfff:0xff8bcf,3.5,15);edge.position.set(side*5,1.4,-11.5);scene.add(edge);}
+    // Proscenium portal frames the stage without closing the side passages.
+    const portal=material(0x33344d,.3,.55,{emissive:0x29264e,emissiveIntensity:.35});
+    box(1.2,11.5,1.5,portal,-17,5.8,-20.3);box(1.2,11.5,1.5,portal,17,5.8,-20.3);box(35,1.25,1.6,portal,0,11.3,-20.3);box(34,.13,.22,gold,0,10.62,-19.42);
+    // Deep high-contrast LED wall.
+    box(25,9.6,.7,dark,0,6.5,-28.25);
+    const ledMat=new THREE.MeshStandardMaterial({color:0x526da9,emissive:0x294eae,emissiveIntensity:1.55,roughness:.2,metalness:.08});
+    box(23.7,8.2,.16,ledMat,0,6.55,-27.82);
+    const ledTitle=makeText("TIKNATION",0xffffff);ledTitle.scale.set(4.4,3.5,1);ledTitle.position.set(0,6.9,-27.68);scene.add(ledTitle);
+    const ledSubtitle=makeText("THE WORLD IS YOURS",0xbafff0);ledSubtitle.scale.set(1.6,.9,1);ledSubtitle.position.set(0,4.6,-27.67);scene.add(ledSubtitle);
+    box(24.6,.14,.22,gold,0,10.72,-27.65);box(24.6,.14,.22,gold,0,2.36,-27.65);box(.14,8.3,.22,gold,-12.3,6.55,-27.65);box(.14,8.3,.22,gold,12.3,6.55,-27.65);
+    for(const [x,c] of [[-11,0x48cfff],[-6,0x9b83ff],[0,0xff82cb],[6,0x7dffe1],[11,0xffc56e]]){const wash=new THREE.PointLight(c,5.2,25);wash.position.set(x,5.8,-18.5);scene.add(wash);}
+    // Three fine overhead trusses, not a heavy ceiling of bars.
+    for(const z of [-24,-16,-7]){box(34,.2,.24,chrome,0,12.4,z);for(let x=-15;x<=15;x+=3){box(.12,.12,.55,chrome,x,12.4,z);const fixture=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,.34,12),material(0x141b2b,.28,.7));fixture.rotation.x=Math.PI/2;fixture.position.set(x,12.08,z);scene.add(fixture);}}
+    const hues=[0x75cfff,0xa18aff,0xff83c8,0x9bffe0,0xffd18a,0xffffff];
+    for(let i=0;i<9;i++){const x=-15+i*3.75,c=hues[i%hues.length];beam([x,11.9,-16],[x*.35,1.2,-21],c,105,.22);}
+    for(let i=0;i<6;i++){const x=-13+i*5.2,c=hues[(i+2)%hues.length];beam([x,11.7,-7],[x*.42,1.2,-18],c,72,.27);}
+    // Backstage corridors physically connect to both sides of the deck.
+    const wingMat=material(0x24283c,.42,.24);
+    for(const side of [-1,1]){
+      box(8,.2,24,wingMat,side*21.6,-.02,-27);box(.5,8,24,wall,side*25.7,4,-27);box(8,8,.5,wall,side*21.6,4,-39);
+      box(.5,8,5,wall,side*17.55,4,-36.5);box(.5,8,5,wall,side*17.55,4,-16.5);
+      for(const z of [-35,-28,-21]){const c=side<0?0x65dfff:0xff80cf;const practical=box(.12,.7,.12,material(0xffffff,.25,.1,{emissive:c,emissiveIntensity:2}),side*24.9,3.8,z);practical.castShadow=false;sideGlow(side*23.8,z,c,2.6,14);}
     }
-    // Broad stage wash keeps the performance area readable on mobile screens.
-    for(const [x,c] of [[-8,0x8bdcff],[-3,0xffb9d8],[3,0xb7ffe8],[8,0xffd58c]]){
-      const wash=new THREE.PointLight(c,4.5,24);wash.position.set(x,5.2,-19.5);scene.add(wash);
-    }
-
-    for(let x=-11;x<=11;x+=2.2){const light= new THREE.PointLight(0xb6a1ff,.45,4);light.position.set(x,1.15,-15.2);scene.add(light);const bulb=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),new THREE.MeshBasicMaterial({color:0xe5d9ff}));bulb.position.copy(light.position);scene.add(bulb);}
-    // Proscenium columns, arch and velvet curtains.
-    box(1.2,12,1.1,material(0x302b39,.5),-13,6,-20);box(1.2,12,1.1,material(0x302b39,.5),13,6,-20);
-    box(27,1.3,1.2,material(0x34303d,.48),0,11.5,-20);
-    makeRibbedCurtain(-11.2,-19.1,3.4,9.6,"l");makeRibbedCurtain(11.2,-19.1,3.4,9.6,"r");
-    // Large LED wall with subtle animated color wash.
-    const ledMat=new THREE.MeshStandardMaterial({color:0x43527b,emissive:0x536fca,emissiveIntensity:2.4,roughness:.24,metalness:.08});
-    box(19,7.6,.5,dark,0,6.2,-27.1);
-    const led=box(18.2,6.9,.12,ledMat,0,6.2,-26.78);const ledTitle=makeText("TIKNATION",0xe9dcff);ledTitle.scale.set(3.1,3.1,1);ledTitle.position.set(0,6.4,-26.67);scene.add(ledTitle);const ledSubtitle=makeText("THE WORLD IS YOURS",0x9ceee5);ledSubtitle.scale.set(1.15,.75,1);ledSubtitle.position.set(0,4.55,-26.66);scene.add(ledSubtitle);
-    const trim=box(18.8,.12,.2,gold,0,2.55,-26.65);box(18.8,.12,.2,gold,0,9.85,-26.65);box(.12,7.3,.2,gold,-9.4,6.2,-26.65);box(.12,7.3,.2,gold,9.4,6.2,-26.65);
-    // Lighting trusses and fixtures.
-    for(const z of [-24,-17,-10,0]){
-      const truss=box(38,.22,.24,steel,0,12.3,z);
-      for(let x=-17;x<=17;x+=2.8){box(.17,.17,.65,steel,x,12.3,z);const lamp=new THREE.Mesh(new THREE.CylinderGeometry(.16,.23,.36,12),material(0x161924,.35,.7));lamp.rotation.x=Math.PI/2;lamp.position.set(x,11.9,z);scene.add(lamp);}
-    }
-    const colors=[0x9d83ff,0x82dfff,0xffc58b,0xff8dbb,0x9fffe1,0xffffff];
-    for(let i=0;i<8;i++){const x=-15+i*(30/7),c=colors[i%colors.length];beam([x,11.8,-16],[x*.42,1,-23],c,155,.24);}
-    for(let i=0;i<4;i++){const x=-12+i*8;beam([x,11.7,-7],[x*.35,1,-19],colors[(i+1)%colors.length],115,.3);}
-    // Connected backstage wings: open passages lead directly off both sides of the stage.
-    const wingFloor=material(0x202331,.42,.22);
-    box(7.8,.22,22,wingFloor,-21.2,-.04,-27);
-    box(7.8,.22,22,wingFloor,21.2,-.04,-27);
-    // Outer backstage walls and short inner returns leave a wide, doorless entrance beside the stage.
-    box(.45,8,22,wall,-25.1,4,-27);box(.45,8,22,wall,25.1,4,-27);
-    box(7.8,8,.45,wall,-21.2,4,-38.1);box(7.8,8,.45,wall,21.2,4,-38.1);
-    box(.45,8,5.2,wall,-17.4,4,-35.5);box(.45,8,5.2,wall,17.4,4,-35.5);
-    box(.45,8,5.4,wall,-17.4,4,-14.5);box(.45,8,5.4,wall,17.4,4,-14.5);
-    // Low warm work lights make the connected wings readable without adding equipment or clutter.
-    for(const side of [-1,1])for(const z of [-34,-27,-20]){
-      const sconce=new THREE.PointLight(0xffc98d,2.2,12);sconce.position.set(side*24,3.4,z);scene.add(sconce);
-      box(.12,.8,.12,material(0xffd9a6,.35,.1,{emissive:0xb77c3c,emissiveIntensity:1.4}),side*24.7,3.4,z);
-    }
-    // Architectural practicals along the room.
-    for(let z=-37;z<=22;z+=8){for(let side of [-1,1]){const p=new THREE.PointLight(0x9baeff,1.7,15);p.position.set(side*25,7,z);scene.add(p);box(.12,.65,.12,material(0xc5baff,.35,.1,{emissive:0x7662bd,emissiveIntensity:1.5}),side*25,7,z);}}
-    const exitMat=material(0x173d35,.4,.1,{emissive:0x1b8a70,emissiveIntensity:.65});
-    box(3.5,1.1,.15,exitMat,0,8.7,27.4);
+    for(let z=-7;z<=21;z+=9)for(const side of [-1,1]){const l=new THREE.PointLight(side<0?0x73bfff:0xd18cff,1.7,14);l.position.set(side*23,6.5,z);scene.add(l);}
+    const exitMat=material(0x173d35,.4,.1,{emissive:0x1b8a70,emissiveIntensity:.65});box(3.5,1.1,.15,exitMat,0,8.7,27.4);
     const exitText=makeText("EXIT",0x9dffe0);exitText.position.set(0,8.7,27.25);scene.add(exitText);
-    // Collision boundaries: keep the visitor inside the hall, off the proscenium walls.
-    addCollider(-27, -9,1,76);addCollider(27,-9,1,76);addCollider(0,29,54,1);addCollider(0,-47,54,1);
-    addCollider(0,-27,25,1.3);
-    addCollider(-14.5,-22,2,12);addCollider(14.5,-22,2,12);
-    resize();
-    if(status)status.textContent="3D venue ready. Walk with the pad, drag to look, and explore the stage.";
+    // Keep the hall bounded while leaving the ramp and wing routes open.
+    addCollider(-27,-9,1,76);addCollider(27,-9,1,76);addCollider(0,29,54,1);addCollider(0,-47,54,1);
+    addCollider(0,-28.3,25,1.1);addCollider(-17.1,-22,1,10);addCollider(17.1,-22,1,10);
+    resize();if(status)status.textContent="Grand Stage ready. Walk the ramp and explore the connected stage wings.";
   }
   function makeText(text,color){const c=document.createElement("canvas");c.width=512;c.height=128;const ctx=c.getContext("2d");ctx.clearRect(0,0,512,128);ctx.font="bold 76px Arial";ctx.textAlign="center";ctx.fillStyle="#"+color.toString(16).padStart(6,"0");ctx.shadowColor="#8fffe0";ctx.shadowBlur=18;ctx.fillText(text,256,88);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.MeshBasicMaterial({map:t,transparent:true,side:THREE.DoubleSide});return new THREE.Mesh(new THREE.PlaneGeometry(4,1),m);}
   function resize(){if(!renderer||!host)return;const w=host.clientWidth||innerWidth,h=host.clientHeight||520;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
   function collides(x,z){if(Math.abs(x)>25.3||z>27||z< -45.5)return true;for(const c of colliders){if(Math.abs(x-c.x)<c.w/2+.45&&Math.abs(z-c.z)<c.d/2+.45)return true;}return false;}
-  function update(dt){const speed=keys.Shift?8:4.8;let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-move.y;let s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+move.x;const len=Math.hypot(f,s);if(len>1){f/=len;s/=len;}const dir=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const side=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const dx=(dir.x*f+side.x*s)*speed*dt,dz=(dir.z*f+side.z*s)*speed*dt;const nx=camera.position.x+dx,nz=camera.position.z+dz;if(!collides(nx,camera.position.z))camera.position.x=nx;if(!collides(camera.position.x,nz))camera.position.z=nz;const onDeck=Math.abs(camera.position.x)<12.2&&camera.position.z<=-15.5&&camera.position.z>=-26.5;const onRamp=Math.abs(camera.position.x)<4.1&&camera.position.z< -11.35&&camera.position.z> -15.65;const rampHeight=onRamp?clamp((-camera.position.z-11.35)/4.15,0,1.2):0;camera.position.y=1.72+(onDeck?1.2:rampHeight);camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;}
-  function animate(){if(!active)return;raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);update(dt);const t=clock.elapsedTime;scene.fog.density=.0045+Math.sin(t*.23)*.0005;renderer.render(scene,camera);}
+  function update(dt){const speed=keys.Shift?8:4.8;let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-move.y;let s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+move.x;const len=Math.hypot(f,s);if(len>1){f/=len;s/=len;}const dir=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const side=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const dx=(dir.x*f+side.x*s)*speed*dt,dz=(dir.z*f+side.z*s)*speed*dt;const nx=camera.position.x+dx,nz=camera.position.z+dz;if(!collides(nx,camera.position.z))camera.position.x=nx;if(!collides(camera.position.x,nz))camera.position.z=nz;const onDeck=Math.abs(camera.position.x)<15.6&&camera.position.z<=-14.5&&camera.position.z>=-28.1;const onRamp=Math.abs(camera.position.x)<5.1&&camera.position.z< -9.0&&camera.position.z> -14.8;const rampHeight=onRamp?clamp((-camera.position.z-9.0)/5.8,0,1.2):0;camera.position.y=1.72+(onDeck?1.2:rampHeight);camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;}
+  function animate(){if(!active)return;raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);update(dt);const t=clock.elapsedTime;scene.fog.density=.0026+Math.sin(t*.23)*.00025;renderer.render(scene,camera);}
   function start(){if(active)return;active=true;clock.start();resize();animate();}
   function stop(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;}
-  function teleport(where){if(where==="entrance"){camera.position.set(0,1.72,13.5);yaw=0;}else if(where==="stage"){camera.position.set(0,2.92,-18);yaw=0;}else if(where==="backstage"){camera.position.set(-20,1.72,-28);yaw=0;}pitch=0;camera.rotation.set(pitch,yaw,0,"YXZ");}
+  function teleport(where){if(where==="entrance"){camera.position.set(0,1.72,14.5);yaw=0;}else if(where==="stage"){camera.position.set(0,2.92,-18);yaw=0;}else if(where==="backstage"){camera.position.set(-20,1.72,-28);yaw=0;}pitch=0;camera.rotation.set(pitch,yaw,0,"YXZ");}
   // Keyboard and mouse-look.
   window.addEventListener("keydown",e=>{if(!active)return;keys[e.code]=true;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();});
   window.addEventListener("keyup",e=>{keys[e.code]=false;});
