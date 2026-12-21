@@ -1185,3 +1185,15 @@ dialog{background:linear-gradient(145deg,#fff,#fff6fb 55%,#f0fbff)!important;bor
  .grand-stage-topline span{font-size:.46rem;padding:5px 6px}
 }
 @media(max-height:720px) and (max-width:700px){.grand-stage-shell{height:48svh!important;min-height:290px!important}.grand-stage-hint{bottom:82px!important}}
+
+
+/* Grand Stage: reclaim the dead space below the venue without restoring a long page */
+.app-shell:has(.stage-opening){padding-bottom:76px!important}
+.stage-opening{margin-bottom:0!important}
+@media(max-width:700px){
+ .app-shell:has(.stage-opening){padding-bottom:76px!important}
+ .grand-stage-shell{height:clamp(360px,58svh,500px)!important;min-height:360px!important}
+}
+@media(max-height:720px) and (max-width:700px){
+ .grand-stage-shell{height:52svh!important;min-height:300px!important}
+}
