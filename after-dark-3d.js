@@ -69,8 +69,56 @@ function resize(){if(!renderer)return;const w=Math.max(1,host.clientWidth),h=Mat
 function vibe(name){const p=vibes[name]||vibes.velvet;if(scene){scene.background.setHex(p.bg);scene.fog.color.setHex(p.fog)}lights.forEach((l,i)=>{if(l.color)l.color.setHex(p.colors[i%4])});rings.forEach((r,i)=>r.material.color.setHex(p.colors[i%4]));document.querySelectorAll("[data-vip-vibe]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.vipVibe===name)));const s=document.getElementById("after-dark-status");if(s)s.textContent=name.charAt(0).toUpperCase()+name.slice(1)+" atmosphere selected."}
 function blocked(x,z){if(x< -19.1||x>19.1||z< -20.5||z>20.5)return true;return walls.some(w=>Math.abs(x-w.x)<w.w/2+.48&&Math.abs(z-w.z)<w.d/2+.48)}
 const drinks=[["Velvet Berry Fizz","Berry · sparkling · zero-proof"],["Starlight Citrus","Citrus · chilled · zero-proof"],["Neon Garden Cooler","Mint · lime · zero-proof"],["Ruby Sunset","Pomegranate · orange · zero-proof"],["Sparkling Water","Bright and refreshing"],["Peach Glow","Peach · bubbles · zero-proof"]];
-function showBar(){if(!menu){menu=document.createElement("div");menu.className="ad-new-menu";menu.innerHTML='<div class="ad-new-menu-card"><button type="button" class="ad-new-close" aria-label="Close">×</button><p class="eyebrow">✦ THE VELVET BAR</p><h2>What are we pouring?</h2><p>Choose a virtual zero-proof drink for your night.</p><div class="ad-new-drinks">'+drinks.map((d,i)=>'<button type="button" data-drink="'+i+'"><strong>'+d[0]+'</strong><small>'+d[1]+'</small></button>').join("")+'</div><p class="ad-new-message" aria-live="polite">The bar is open.</p><small>Virtual preview only · no purchase or payment.</small></div>';host.appendChild(menu);menu.addEventListener("click",e=>{if(e.target===menu||e.target.closest(".ad-new-close")){menu.classList.remove("open");return}const b=e.target.closest("[data-drink]");if(b){const d=drinks[Number(b.dataset.drink)];menu.querySelector(".ad-new-message").textContent=d[0]+" is ready. Enjoy your night ✦"}})}menu.classList.add("open")}
-function interact(){if(menu&&menu.classList.contains("open")){menu.classList.remove("open");return}const x=camera.position.x,z=camera.position.z;if(Math.hypot(x+6.5,z-8.5)<5.2){showBar();if(status)status.textContent="You're at the Velvet Bar. Choose a virtual drink.";return}if(Math.hypot(x-10,z+13)<4){if(status)status.textContent="DJ booth lights activated. The show stage is ready for a performance.";return}if(Math.hypot(x,z+2)<5.5){rings.forEach(r=>r.material.opacity=.95);if(status)status.textContent="You're on the dance floor. The lights are glowing.";return}if(Math.hypot(x-14,z-5)<5){if(status)status.textContent="Welcome to the VIP lounge.";return}if(status)status.textContent="Explore the room. The huge pink VELVET BAR sign is ahead and to your left."}
+let activeDrink=null,heldDrink=null;
+function makeDrink(index){
+ const palette=[0xc94f91,0xf2b84b,0x42c6a0,0xb83e58,0x9bdff4,0xf3a66f],group=new T.Group();
+ const glassMat=new T.MeshPhysicalMaterial({color:0xd9f4ff,roughness:.08,metalness:.05,transparent:true,opacity:.3,side:T.DoubleSide});
+ const liquidMat=new T.MeshPhysicalMaterial({color:palette[index%palette.length],roughness:.16,metalness:.08,transparent:true,opacity:.88});
+ mesh(new T.CylinderGeometry(.15,.12,.42,28,1,true),glassMat,0,.23,0,0,0,0,group);
+ mesh(new T.CylinderGeometry(.118,.105,.17,24),liquidMat,0,.16,0,0,0,0,group);
+ mesh(new T.TorusGeometry(.15,.012,8,32),material(0xe8f5ff,.12,.55),0,.445,0,0,0,0,group);
+ mesh(new T.CylinderGeometry(.012,.012,.29,8),material(0xf5e9ff,.18,.25),.055,.48,0,0,0,.12,group);
+ mesh(new T.SphereGeometry(.075,14,10),material(index===1?0xffd35a:0xff8dbd,.22,.1),-.045,.35,.035,0,0,0,group);
+ return group;
+}
+function pickUpDrink(){
+ if(!activeDrink||heldDrink)return;
+ heldDrink=activeDrink;scene.remove(heldDrink);camera.add(heldDrink);
+ heldDrink.position.set(.38,-.34,-.72);heldDrink.rotation.set(0,0,0);
+ if(menu)menu.classList.remove("open");
+ if(status)status.textContent=drinks[heldDrink.userData.drinkIndex][0]+" is in your hand. Press INTERACT or E to set it back on the bar.";
+}
+function setDownDrink(){
+ if(!heldDrink)return;
+ camera.remove(heldDrink);scene.add(heldDrink);
+ heldDrink.position.set(-8.6,1.74,9.12);heldDrink.rotation.set(0,0,0);
+ activeDrink=heldDrink;heldDrink=null;
+ if(status)status.textContent="Your drink is resting on the Velvet Bar. Choose another drink or pick it up again.";
+}
+function showBar(){
+ if(!menu){
+  menu=document.createElement("div");menu.className="ad-new-menu";
+  menu.innerHTML='<div class="ad-new-menu-card"><button type="button" class="ad-new-close" aria-label="Close">×</button><p class="eyebrow">✦ THE VELVET BAR</p><h2>What are we pouring?</h2><p>Choose a virtual zero-proof drink for your night.</p><div class="ad-new-drinks">'+drinks.map((d,i)=>'<button type="button" data-drink="'+i+'"><strong>'+d[0]+'</strong><small>'+d[1]+'</small></button>').join("")+'</div><p class="ad-new-message" aria-live="polite">The bar is open.</p><button type="button" class="ad-drink-action" hidden>✧ PICK UP DRINK</button><small>Virtual preview only · no purchase or payment.</small></div>';
+  host.appendChild(menu);
+  menu.addEventListener("click",e=>{
+   if(e.target===menu||e.target.closest(".ad-new-close")){menu.classList.remove("open");return}
+   if(e.target.closest(".ad-drink-action")){if(heldDrink)setDownDrink();else pickUpDrink();return}
+   const btn=e.target.closest("[data-drink]");
+   if(btn){
+    const i=Number(btn.dataset.drink),d=drinks[i];
+    if(activeDrink&&activeDrink!==heldDrink)scene.remove(activeDrink);
+    activeDrink=makeDrink(i);activeDrink.userData.drinkIndex=i;
+    activeDrink.position.set(-8.6,1.74,9.12);scene.add(activeDrink);
+    menu.querySelector(".ad-new-message").textContent=d[0]+" is on the counter in front of you. Pick it up when ready.";
+    const action=menu.querySelector(".ad-drink-action");action.hidden=false;action.textContent="✧ PICK UP "+d[0].toUpperCase();
+   }
+  });
+ }
+ menu.classList.add("open");
+ const action=menu.querySelector(".ad-drink-action");
+ if(action){action.hidden=!activeDrink||!!heldDrink;action.textContent="✧ PICK UP DRINK"}
+}
+function interact(){if(menu&&menu.classList.contains("open")){menu.classList.remove("open");return}if(heldDrink){setDownDrink();return}const x=camera.position.x,z=camera.position.z;if(Math.hypot(x+6.5,z-8.5)<5.2){showBar();if(status)status.textContent="You're at the Velvet Bar. Choose a virtual drink.";return}if(Math.hypot(x-10,z+13)<4){if(status)status.textContent="DJ booth lights activated. The show stage is ready for a performance.";return}if(Math.hypot(x,z+2)<5.5){rings.forEach(r=>r.material.opacity=.95);if(status)status.textContent="You're on the dance floor. The lights are glowing.";return}if(Math.hypot(x-14,z-5)<5){if(status)status.textContent="Welcome to the VIP lounge.";return}if(status)status.textContent="Explore the room. The huge pink VELVET BAR sign is ahead and to your left."}
 function start(){if(started)return;started=true;if(!renderer){try{build();resize()}catch(e){started=false;if(status)status.textContent="The 3D venue could not start on this device. Please reload.";console.error(e);return}}if(status)status.textContent="You're inside VIP After Dark. Walk toward the glowing bar on your left.";const animate=()=>{if(!started)return;raf=requestAnimationFrame(animate);const dt=Math.min(.04,clockDelta());const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-move.y;const side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+move.x;const len=Math.hypot(forward,side)||1;const speed=6.2*dt;const dx=(-Math.sin(yaw)*forward+Math.cos(yaw)*side)/len*speed,dz=(-Math.cos(yaw)*forward-Math.sin(yaw)*side)/len*speed;if(!blocked(camera.position.x+dx,camera.position.z))camera.position.x+=dx;if(!blocked(camera.position.x,camera.position.z+dz))camera.position.z+=dz;camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;rings.forEach((r,i)=>{r.rotation.z+=dt*(i%2?-.14:.18)});renderer.render(scene,camera)};animate()}
 let lastTime=0;function clockDelta(){const now=performance.now(),d=lastTime?Math.min(.04,(now-lastTime)/1000):.016;lastTime=now;return d}
 window.startVipAfterDark3D=start;window.setVipAfterDarkVibe=vibe;
