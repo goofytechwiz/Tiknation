@@ -109,8 +109,9 @@ function showBar(){
     if(activeDrink&&activeDrink!==heldDrink)scene.remove(activeDrink);
     activeDrink=makeDrink(i);activeDrink.userData.drinkIndex=i;
     activeDrink.position.set(-8.6,1.74,9.12);scene.add(activeDrink);
-    menu.querySelector(".ad-new-message").textContent=d[0]+" is on the counter in front of you. Pick it up when ready.";
-    const action=menu.querySelector(".ad-drink-action");action.hidden=false;action.textContent="✧ PICK UP "+d[0].toUpperCase();
+    pickUpDrink();
+    menu.querySelector(".ad-new-message").textContent=d[0]+" is now in your hand. Enjoy your night!";
+    const action=menu.querySelector(".ad-drink-action");action.hidden=true;action.textContent="✧ SET DOWN DRINK";
    }
   });
  }
