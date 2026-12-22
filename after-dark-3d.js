@@ -122,6 +122,11 @@
   box(6.45,.16,1.35,gold,12.15,1.52,-12.6);
   box(6.1,.1,.08,mat(0xff7bcf,.18,.2,{emissive:0xff43bd,emissiveIntensity:2.1}),12.15,.55,-11.99);
   const barSign=textPlane("THE VELVET BAR",0xffd5ed);barSign.scale.set(1.12,.35,1);barSign.position.set(12.15,2.75,-11.88);scene.add(barSign);
+  // Bright wayfinding makes the bar visible from the dance floor.
+  const barHeader=textPlane("VELVET BAR  →",0xffc4e8);barHeader.scale.set(1.55,.52,1);barHeader.position.set(11.9,4.25,-8.25);scene.add(barHeader);
+  box(7.2,.16,.22,gold,12.15,4.65,-8.35);
+  const barArchGlow=new T.PointLight(0xff65c8,3.2,13);barArchGlow.position.set(11.8,3.6,-8.5);scene.add(barArchGlow);
+  for(let i=0;i<5;i++){const guide=new T.Mesh(new T.BoxGeometry(.9,.035,.16),mat(0xff75d0,.2,.2,{emissive:0xff38bb,emissiveIntensity:1.7}));guide.position.set(10.15+i*.95,.025,-8.4);scene.add(guide);}
   // Backbar shelves are mounted along the side wall; warm shelf lighting gives the room depth.
   for(let level=0;level<3;level++){
    box(.28,.12,5.6,gold,16.55,2.05+level*1.05,-12.6);
@@ -190,7 +195,7 @@
   {id:"dj",x:-10,z:-9.1,r:3.1,label:"DJ booth",ready:"Press E to trigger the DJ light show.",done:"DJ light show activated — the stage beams are moving."},
   {id:"dance",x:0,z:1,r:3.2,label:"Dance floor",ready:"Press E to energize the dance floor.",done:"Dance floor energized — the floor lights are pulsing."},
   {id:"vip",x:-12,z:-2.1,r:2.8,label:"VIP lounge",ready:"Press E to open the VIP lounge ambiance.",done:"VIP lounge ambiance is on — warm private lighting."},
-  {id:"bar",x:9.3,z:-12.6,r:3.2,label:"Velvet Bar",ready:"Press E to browse the virtual drink menu.",done:"Welcome back to the Velvet Bar — press E to order."}
+  {id:"bar",x:12,z:-9.7,r:3.35,label:"Velvet Bar",ready:"You are at the Velvet Bar — press E to browse the virtual drink menu.",done:"Welcome back to the Velvet Bar — press E to order."}
  ];
  const interactionState={dj:false,dance:false,vip:false,bar:false};
  let nearbyZone=null,ambientAudio=null,audioNodes=null,djShow=false,dancePulse=false;
