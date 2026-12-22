@@ -97,6 +97,17 @@ function build(){
  walls.push({x:-14,z:1,w:7.3,d:1.7},{x:10,z:-13.1,w:4.9,d:1.6},{x:14,z:-7,w:5.2,d:2.8},{x:14,z:5,w:5.2,d:2.8},{x:-10,z:8.5,w:7.2,d:1.45},{x:-10,z:6.65,w:7.1,d:.38});
  const grid=new T.GridHelper(42,42,0x594a78,0x302b4b);grid.position.y=.006;scene.add(grid);
 }
+function showArrivalWelcome(){
+ if(document.getElementById("ad-arrival-welcome"))return;
+ if(!document.getElementById("ad-arrival-welcome-style")){
+  const style=document.createElement("style");style.id="ad-arrival-welcome-style";
+  style.textContent="@keyframes adWelcomeIn{0%{opacity:0;transform:translateY(18px) scale(.96);filter:blur(7px)}18%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}76%{opacity:1}100%{opacity:0;transform:translateY(-10px) scale(1.02);filter:blur(3px)}}@keyframes adWelcomeLine{0%,100%{transform:scaleX(.25);opacity:.35}45%{transform:scaleX(1);opacity:1}}.ad-arrival-welcome{position:fixed;z-index:9999;top:clamp(62px,12vh,118px);left:12px;right:12px;display:flex;justify-content:center;pointer-events:none;text-align:center;animation:adWelcomeIn 3.4s ease both}.ad-arrival-welcome-card{max-width:min(92vw,560px);padding:17px 26px 15px;border:1px solid rgba(255,190,236,.38);border-radius:18px;background:linear-gradient(135deg,rgba(24,8,34,.88),rgba(10,23,43,.82));box-shadow:0 0 38px rgba(255,73,190,.24),inset 0 0 25px rgba(104,220,255,.08);backdrop-filter:blur(12px)}.ad-arrival-kicker{margin:0 0 7px;color:#9feeff;font:700 10px/1.4 Arial,sans-serif;letter-spacing:.34em}.ad-arrival-title{margin:0;color:#fff2fb;font:900 clamp(20px,4.8vw,31px)/1.12 Arial,sans-serif;letter-spacing:.09em;text-shadow:0 0 12px #ff63c8,0 0 26px rgba(115,210,255,.55)}.ad-arrival-rule{height:2px;width:70%;margin:11px auto 9px;background:linear-gradient(90deg,transparent,#ff70ca,#8beaff,transparent);transform-origin:center;animation:adWelcomeLine 1.8s ease-in-out infinite}.ad-arrival-tag{margin:0;color:#f3d9ed;font:600 11px/1.5 Arial,sans-serif;letter-spacing:.2em}";
+  document.head.appendChild(style);
+ }
+ const overlay=document.createElement("div");overlay.id="ad-arrival-welcome";overlay.className="ad-arrival-welcome";
+ overlay.innerHTML='<div class="ad-arrival-welcome-card"><p class="ad-arrival-kicker">✦ THE VELVET DOORS ARE OPEN ✦</p><h2 class="ad-arrival-title">WELCOME TO VIP AFTER DARK</h2><div class="ad-arrival-rule"></div><p class="ad-arrival-tag">YOUR NIGHT. YOUR WORLD.</p></div>';
+ document.body.appendChild(overlay);setTimeout(()=>overlay.remove(),3600);
+}
 function createArrivalEffect(){
  const group=new T.Group();group.position.set(camera.position.x,0,camera.position.z);scene.add(group);
  const ring=new T.Mesh(new T.TorusGeometry(1.15,.055,12,72),new T.MeshBasicMaterial({color:0xff7bd0,transparent:true,opacity:.95}));
@@ -108,7 +119,7 @@ function createArrivalEffect(){
  const geo=new T.BufferGeometry();geo.setAttribute("position",new T.BufferAttribute(positions,3));
  const points=new T.Points(geo,new T.PointsMaterial({color:0xffc8ed,size:.095,transparent:true,opacity:1,depthWrite:false,blending:T.AdditiveBlending}));
  group.add(points);const light=new T.PointLight(0xff62c4,5,9);light.position.y=1.8;group.add(light);
- arrivalEffect={group,ring,inner,points,velocities,elapsed:0};if(status)status.textContent="A little arrival magic… welcome to VIP After Dark!";
+ arrivalEffect={group,ring,inner,points,velocities,elapsed:0};showArrivalWelcome();if(status)status.textContent="A little arrival magic… welcome to VIP After Dark!";
 }
 function updateArrival(dt){
  if(!arrivalEffect)return;const a=arrivalEffect;a.elapsed+=dt;const pos=a.points.geometry.attributes.position;
