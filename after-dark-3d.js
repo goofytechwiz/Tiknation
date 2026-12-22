@@ -37,13 +37,27 @@ function build(){
  block(18,5,.5,material(0x171a31,.18,.7),0,4.1,-21.1);mesh(new T.PlaneGeometry(17.4,4.3),sign("THE SHOW STARTS HERE","#a8eaff"),0,4.15,-20.82);
  for(const x of [-9.7,9.7]){block(.45,6,.55,trim,x,3,-20.7);glow(x<0?0xff55b9:0x61eaff,3,12,x,4,-19)}
  block(4.8,1.1,1.4,material(0x11192c,.2,.8),10,1.1,-13.1);block(4.5,.12,.12,material(0x66eaff,.2,.2,0x37dfff),10,1.72,-12.3);
- // Velvet bar: left side near the entrance, unmistakable and easy to reach
- const bx=-10,bz=8.5;block(7,.95,1.35,material(0x292238,.2,.72),bx,1,bz);block(7.3,.16,1.5,trim,bx,1.55,bz);block(7,.12,.1,material(0xff74c8,.2,.2,0xff39b7),bx,.55,bz+.72);
- block(7,3.4,.4,material(0x1b1c30,.4,.6),bx,3.1,-1.2);for(let i=0;i<3;i++){block(7.1,.12,.5,trim,bx,2.1+i*.95,-.88);glow(i===1?0x67eaff:0xff70c4,1.4,7,bx,2.35+i*.95,-.4)}
- mesh(new T.PlaneGeometry(7.6,1.35),sign("THE VELVET BAR  ✦","#ffd2ec"),bx,5.45,bz+1.05);\n // Bright arrival beacon and floor trail make the bar impossible to miss.\n glow(0xff58c8,5.5,20,bx,5.9,bz+1.4);\n for(let i=0;i<5;i++){const marker=mesh(new T.TorusGeometry(.48,.055,8,32),new T.MeshBasicMaterial({color:0xff8bd2}),-2-i*1.35,.045,14-i*1.15,Math.PI/2);rings.push(marker)}\n mesh(new T.PlaneGeometry(3.2,.55),sign("BAR  ←","#ffe2f5"),-3.2,2.6,13.8);
- for(let i=0;i<12;i++){const x=bx-3+i*.54,col=[0x55c8b5,0x9b7cff,0xd98b63,0x6ca9df][i%4];mesh(new T.CylinderGeometry(.13,.15,.5,12),material(col,.2,.25),x,2.48,-.48);mesh(new T.CylinderGeometry(.05,.06,.17,8),material(col,.2,.25),x,2.81,-.48)}
- // stools and a clear approach lane
- for(const z of [-1.4,1,3.4]){mesh(new T.CylinderGeometry(.34,.38,.13,20),material(0x9b588b),-9.2,.9,z);mesh(new T.CylinderGeometry(.07,.1,.8,12),trim,-9.2,.43,z)}
+ // The Velvet Bar — a detailed, welcoming cocktail-lounge build.
+ const bx=-10,bz=8.5;
+ const barStone=material(0x211a2d,.22,.62),barWood=material(0x5a304e,.28,.48),brass=material(0xd6b36f,.2,.82),pinkGlass=material(0xff62c4,.16,.45,0x7a174e);
+ block(7.2,1.05,1.45,barWood,bx,1.03,bz);block(7.45,.16,1.62,barStone,bx,1.63,bz);block(7.5,.07,1.66,brass,bx,1.53,bz);
+ block(6.7,.09,.08,pinkGlass,bx,.62,bz+.75);for(let i=0;i<5;i++)block(.035,.68,.045,brass,bx-2.75+i*1.37,1.05,bz+.74);
+ // Back bar, shelves and bottle silhouettes.
+ block(7.1,3.7,.38,barStone,bx,2.95,bz-1.85);
+ for(let level=0;level<3;level++){const sy=2.05+level*1.02;block(7.15,.1,.72,brass,bx,sy,bz-1.38);block(6.9,.045,.05,pinkGlass,bx,sy+.12,bz-1.0);glow(level===1?0x70dcff:0xff83ca,1.15,7,bx,sy+.32,bz-.95);}
+ for(let i=0;i<18;i++){const x=bx-3.05+(i%9)*.76,y=2.34+Math.floor(i/9)*1.02,palette=[0x48a99a,0x9a6cc7,0xc27b45,0x5d9acb,0xb84d76],bottle=material(palette[i%palette.length],.16,.24);mesh(new T.CylinderGeometry(.105,.14,.48,12),bottle,x,y,bz-1.0);mesh(new T.CylinderGeometry(.045,.055,.14,10),bottle,x,y+.31,bz-1.0);mesh(new T.CylinderGeometry(.12,.12,.035,12),material(0xe7d8c4,.28,.1),x,y-.12,bz-1.0);}
+ // Three brass taps and a drip tray.
+ block(2.25,.08,.65,brass,bx,1.82,bz-.32);
+ for(let i=0;i<3;i++){const x=bx-.72+i*.72;mesh(new T.CylinderGeometry(.045,.055,.48,12),brass,x,2.08,bz-.35);mesh(new T.CylinderGeometry(.12,.12,.13,12),material(0xf0e8dd,.2,.15),x,2.35,bz-.35);block(.1,.34,.12,material([0x77d8d0,0xd8a0ce,0xa9c7f2][i],.2,.2),x,2.56,bz-.35);}
+ // Hanging glassware and warm pendant globes.
+ for(let i=0;i<8;i++){const x=bx-2.55+i*.73;block(.025,.65,.025,brass,x,4.95,bz-.5);mesh(new T.SphereGeometry(.14,12,10),new T.MeshBasicMaterial({color:0xffd8a2}),x,4.58,bz-.5);mesh(new T.CylinderGeometry(.055,.12,.24,12),new T.MeshPhysicalMaterial({color:0xb9e9ef,roughness:.08,transparent:true,opacity:.52}),x,4.18,bz-.5);}
+ for(const x of [bx-2.2,bx,bx+2.2]){block(.045,.55,.045,brass,x,5.15,bz-.95);mesh(new T.SphereGeometry(.24,18,14),new T.MeshBasicMaterial({color:0xffb5df}),x,4.82,bz-.95);glow(0xff83ce,1.35,5,x,4.7,bz-.95);}
+ mesh(new T.PlaneGeometry(7.7,1.25),sign("THE VELVET BAR  ✦","#ffd2ec"),bx,5.72,bz+1.05);mesh(new T.PlaneGeometry(4.1,.48),sign("ZERO-PROOF  ·  HOUSE SPECIALS","#bcefff"),bx,3.75,bz+1.04);
+ // Four upholstered stools with brass stems and footrests.
+ for(const x of [bx-2.5,bx-.85,bx+.85,bx+2.5]){mesh(new T.CylinderGeometry(.37,.4,.16,24),material(0x9b588b,.3,.25),x,.93,bz+2.15);mesh(new T.CylinderGeometry(.09,.12,.78,16),brass,x,.48,bz+2.15);mesh(new T.TorusGeometry(.25,.035,8,24),brass,x,.3,bz+2.15);mesh(new T.CylinderGeometry(.31,.31,.08,24),material(0x3b2944,.25,.35),x,.12,bz+2.15);}
+ block(8,.035,4.1,material(0x261b35,.65,.1),bx,.015,bz+3.6);
+ for(let i=0;i<5;i++){const marker=mesh(new T.TorusGeometry(.48,.055,8,32),new T.MeshBasicMaterial({color:0xff8bd2}),-2-i*1.35,.045,14-i*1.15,Math.PI/2);rings.push(marker);}
+ mesh(new T.PlaneGeometry(3.2,.55),sign("BAR  ←","#ffe2f5"),-3.2,2.6,13.8);glow(0xff58c8,5.5,20,bx,5.9,bz+1.4);
  // Lounge suites on right side
  for(const z of [-7,5]){block(5,.55,2.5,material(0x492642,.55,.2),14,.45,z);block(5,1.2,.35,material(0x96517e,.5,.15),14,1.1,z-1);mesh(new T.CylinderGeometry(.7,.8,.14,32),trim,10.7,.72,z+1.9);glow(0x7bdfff,2.2,8,10.7,1.6,z+1.9)}
  for(const x of [-18,18])for(const z of [-14,-6,2,10]){block(.42,7,.42,trim,x,3.5,z);glow(x<0?0xff5cba:0x6aeaff,1.2,8,x,4,z)}
