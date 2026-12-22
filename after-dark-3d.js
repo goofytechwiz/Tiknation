@@ -43,8 +43,7 @@ function build(){
  }
  // Velvet ropes between the gold posts, kept outside the walking lane.
  for(const x of [-2.15,2.15])for(const z of [10.9,14.5]){
-  const rope=mesh(new T.CylinderGeometry(.025,.025,3.0,10),material(0x9d315e,.48,.35),x, .91,z,0,0,Math.PI/2);
-  rope.rotation.z=Math.PI/2;
+  const rope=mesh(new T.CylinderGeometry(.025,.025,3.0,10),material(0x9d315e,.48,.35),x,.91,z,Math.PI/2,0,0);
  }
  const arrivalSign=mesh(new T.PlaneGeometry(4.8,.72),sign("VIP ARRIVALS  ✦","#ffe0f4"),0,2.25,16.8);
  scene.userData.arrivalLights=arrivalGlowMats;
