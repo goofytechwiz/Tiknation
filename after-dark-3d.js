@@ -30,7 +30,39 @@ function build(){
  mesh(new T.CylinderGeometry(7.4,7.7,.35,96),material(0x29213d,.2,.75),0,.02,-2);
  mesh(new T.CylinderGeometry(6.8,6.8,.08,96),material(0x111a30,.12,.65,0x172c5b),0,.23,-2);
  for(let i=0;i<4;i++){const r=mesh(new T.TorusGeometry(1.7+i*1.45,.045,10,96),new T.MeshBasicMaterial({color:vibes.velvet.colors[i],transparent:true,opacity:.9}),0,.29+i*.012,-2,Math.PI/2);rings.push(r)}
- const globe=mesh(new T.SphereGeometry(.9,28,22),material(0xe2eaff,.08,1),0,6.7,-2);mesh(new T.SphereGeometry(.92,18,14),new T.MeshBasicMaterial({color:0xffffff,wireframe:true,transparent:true,opacity:.28}),0,0,0,0,0,0,globe);
+ // Signature mirrored disco ball: tiled mirror facets, ceiling mount and moving floor reflections.
+ const discoMount=mesh(new T.CylinderGeometry(.035,.035,.82,12),brass,0,8.12,-2);
+ mesh(new T.TorusGeometry(.25,.035,10,32),brass,0,7.68,-2,Math.PI/2);
+ const discoBall=new T.Group();discoBall.position.set(0,6.7,-2);scene.add(discoBall);
+ mesh(new T.SphereGeometry(.86,32,24),new T.MeshStandardMaterial({color:0x424958,roughness:.22,metalness:.88}),0,0,0,0,0,0,discoBall);
+ const mirrorTones=[0xcbd5e3,0xf2f5fa,0x929eaf,0xdde4ed,0xaeb9c9];
+ for(let band=0;band<9;band++){
+  const theta=(band+.5)*Math.PI/9;
+  for(let tile=0;tile<20;tile++){
+   const phi=tile*Math.PI*2/20+(band%2)*Math.PI/20;
+   const normal=new T.Vector3(Math.sin(theta)*Math.cos(phi),Math.cos(theta),Math.sin(theta)*Math.sin(phi));
+   const facet=new T.Mesh(new T.BoxGeometry(.19,.205,.035),new T.MeshStandardMaterial({color:mirrorTones[(band*7+tile*3)%mirrorTones.length],roughness:.16,metalness:.94,emissive:0x303746,emissiveIntensity:.22}));
+   facet.position.copy(normal.clone().multiplyScalar(.89));
+   facet.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),normal);
+   facet.rotateZ(((band+tile)%3-1)*.035);
+   facet.castShadow=true;discoBall.add(facet);
+  }
+ }
+ const discoSpots=[];
+ const spotColors=[0xff4fba,0x55dfff,0xffd36c,0x9b79ff,0x6dffc8,0xffffff];
+ for(let i=0;i<24;i++){
+  const spot=new T.Mesh(new T.CircleGeometry(.105+(i%3)*.035,14),new T.MeshBasicMaterial({color:spotColors[i%spotColors.length],transparent:true,opacity:.78,depthWrite:false,side:T.DoubleSide}));
+  spot.rotation.x=-Math.PI/2;spot.position.y=.34;scene.add(spot);
+  discoSpots.push({mesh:spot,phase:i*Math.PI*2/24,radius:2.1+(i%6)*.83,speed:.22+(i%5)*.035});
+ }
+ const discoWash=[0xff5ac8,0x55dfff,0xffd36c,0x9b79ff];
+ for(let i=0;i<4;i++){
+  const a=i*Math.PI/2,beam=new T.SpotLight(discoWash[i],32,22,.28,.7,1.2);
+  beam.position.set(Math.cos(a)*4,8.15,-2+Math.sin(a)*4);
+  beam.target.position.set(0,6.7,-2);scene.add(beam,beam.target);lights.push(beam);
+ }
+ discoBall.userData.spin=true;
+ scene.userData.discoBall=discoBall;scene.userData.discoSpots=discoSpots;
  for(let i=0;i<8;i++){const a=i*Math.PI/4,l=new T.SpotLight(vibes.velvet.colors[i%4],65,36,.36,.72,1);l.position.set(Math.cos(a)*13,7.8,Math.sin(a)*13-2);l.target.position.set(0,0,-2);scene.add(l,l.target);lights.push(l)}
  // Stage at far end, with wide LED wall and DJ platform
  mesh(new T.CylinderGeometry(8.2,8.5,.72,64,1,false,Math.PI*.08,Math.PI*.84),material(0x382342,.24,.68),0,.48,-15.2,0,Math.PI,0);
@@ -123,7 +155,7 @@ function showBar(){
  if(action){action.hidden=!activeDrink||!!heldDrink;action.textContent="✧ PICK UP DRINK"}
 }
 function sitDown(seat){seated=true;seatReturn={x:camera.position.x,y:camera.position.y,z:camera.position.z};camera.position.set(seat.x,1.18,seat.z);if(status)status.textContent="You are seated at the Velvet Bar. Press INTERACT or E to stand up.";}function standUp(){if(!seated)return;seated=false;if(seatReturn){camera.position.set(seatReturn.x,1.68,seatReturn.z);seatReturn=null;}if(status)status.textContent="You are back on your feet. Enjoy the night!";}function interact(){if(menu&&menu.classList.contains("open")){menu.classList.remove("open");return}if(seated){standUp();return}const x=camera.position.x,z=camera.position.z;if(heldDrink){setDownDrink();return}const nearestSeat=seats.map(s=>({...s,d:Math.hypot(x-s.x,z-s.z)})).sort((a,b)=>a.d-b.d)[0];if(nearestSeat&&nearestSeat.d<1.8){sitDown(nearestSeat);return}if(Math.hypot(x+10,z-10.65)<5.2){showBar();if(status)status.textContent="You're at the Velvet Bar. Choose a virtual drink.";return}if(Math.hypot(x-10,z+13)<4){if(status)status.textContent="DJ booth lights activated. The show stage is ready for a performance.";return}if(Math.hypot(x,z+2)<5.5){rings.forEach(r=>r.material.opacity=.95);if(status)status.textContent="You're on the dance floor. The lights are glowing.";return}if(Math.hypot(x-14,z-5)<5){if(status)status.textContent="Welcome to the VIP lounge.";return}if(status)status.textContent="Explore the room. The huge pink VELVET BAR sign is ahead and to your left."}
-function start(){if(started)return;started=true;if(!renderer){try{build();resize()}catch(e){started=false;if(status)status.textContent="The 3D venue could not start on this device. Please reload.";console.error(e);return}}if(status)status.textContent="You're inside VIP After Dark. Walk toward the glowing bar on your left.";const animate=()=>{if(!started)return;raf=requestAnimationFrame(animate);const dt=Math.min(.04,clockDelta());const forward=seated?0:(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-move.y;const side=seated?0:(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+move.x;const len=Math.hypot(forward,side)||1;const speed=6.2*dt;const dx=(-Math.sin(yaw)*forward+Math.cos(yaw)*side)/len*speed,dz=(-Math.cos(yaw)*forward-Math.sin(yaw)*side)/len*speed;if(!blocked(camera.position.x+dx,camera.position.z))camera.position.x+=dx;if(!blocked(camera.position.x,camera.position.z+dz))camera.position.z+=dz;camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;rings.forEach((r,i)=>{r.rotation.z+=dt*(i%2?-.14:.18)});renderer.render(scene,camera)};animate()}
+function start(){if(started)return;started=true;if(!renderer){try{build();resize()}catch(e){started=false;if(status)status.textContent="The 3D venue could not start on this device. Please reload.";console.error(e);return}}if(status)status.textContent="You're inside VIP After Dark. Walk toward the glowing bar on your left.";const animate=()=>{if(!started)return;raf=requestAnimationFrame(animate);const dt=Math.min(.04,clockDelta());const forward=seated?0:(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-move.y;const side=seated?0:(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+move.x;const len=Math.hypot(forward,side)||1;const speed=6.2*dt;const dx=(-Math.sin(yaw)*forward+Math.cos(yaw)*side)/len*speed,dz=(-Math.cos(yaw)*forward-Math.sin(yaw)*side)/len*speed;if(!blocked(camera.position.x+dx,camera.position.z))camera.position.x+=dx;if(!blocked(camera.position.x,camera.position.z+dz))camera.position.z+=dz;camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;rings.forEach((r,i)=>{r.rotation.z+=dt*(i%2?-.14:.18)});if(scene.userData.discoBall)scene.userData.discoBall.rotation.y+=dt*.32;if(scene.userData.discoSpots)scene.userData.discoSpots.forEach((s,i)=>{const a=s.phase+performance.now()*.00018*s.speed;s.mesh.position.x=Math.cos(a)*s.radius;s.mesh.position.z=-2+Math.sin(a)*s.radius;s.mesh.material.opacity=.55+.3*Math.sin(a*2+i)});renderer.render(scene,camera)};animate()}
 let lastTime=0;function clockDelta(){const now=performance.now(),d=lastTime?Math.min(.04,(now-lastTime)/1000):.016;lastTime=now;return d}
 window.startVipAfterDark3D=start;window.setVipAfterDarkVibe=vibe;
 document.addEventListener("keydown",e=>{keys[e.code]=true;if(e.code==="KeyE"&&!e.repeat)interact();if(e.code==="Escape"&&menu)menu.classList.remove("open")});
