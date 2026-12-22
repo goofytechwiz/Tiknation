@@ -251,7 +251,7 @@
 <section class="ad-new-mood"><div><p class="ad-new-kicker">SET THE MOOD</p><h3>What kind of night?</h3></div><div class="after-dark-vibes"><button type="button" data-vip-vibe="velvet" aria-pressed="true">Velvet</button><button type="button" data-vip-vibe="neon" aria-pressed="false">Neon</button><button type="button" data-vip-vibe="starlight" aria-pressed="false">Starlight</button></div><p id="after-dark-status" role="status">Velvet atmosphere selected.</p></section>
 <section class="ad-new-respect"><span>♡</span><div><strong>Good nights begin with respect.</strong><p>Consent, personal space and kindness come first. This is a visual prototype: live streams, real bookings, payments, music licensing and live moderation are not connected.</p></div></section>
 </div><p class="ad-new-footnote">18+ concept destination · prototype age declaration only · no real purchases or live performances are connected.</p></div></section>
-<script>(function(){const enter=document.getElementById("after-dark-enter"),gate=document.getElementById("after-dark-gate"),room=document.getElementById("after-dark-room");if(enter&&gate&&room)enter.addEventListener("click",function(){gate.classList.add("hidden");room.classList.remove("hidden");if(window.startVipAfterDark3D)window.startVipAfterDark3D();});})();</script>
+<script>(function(){const enter=document.getElementById("after-dark-enter"),gate=document.getElementById("after-dark-gate"),room=document.getElementById("after-dark-room");if(enter&&gate&&room)enter.addEventListener("click",function(){gate.classList.add("hidden");room.classList.remove("hidden");if(window.startVipAfterDark3D){window.startVipAfterDark3D();}else{window.__vipAfterDarkPendingStart=true;const s=document.getElementById("after-dark-walk-status");if(s)s.textContent="Opening the venue…";}});})();</script>
 <section class="page" id="page-live">
         <div class="page-intro"><p class="eyebrow">THE MOMENT IS YOURS</p><h1>Enter a <span>Live World.</span></h1><p class="subcopy">Discover the Live Worlds experience as it takes shape. Real broadcasts will appear here when streaming is connected.</p></div>
         <div class="notice"><span>✦</span><div><strong>Live streaming is in preview</strong><p>This lobby is a preview. Real broadcasts will appear here once video streaming is connected and the live safety checks are ready.</p></div></div>
@@ -1420,8 +1420,8 @@
  const status=document.getElementById("after-dark-walk-status");
  const sources=["https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js","https://unpkg.com/three@0.159.0/build/three.min.js"];
  function loadVenue(){
-  const script=document.createElement("script");script.src="./after-dark-3d.js?v=20261222-diagnostic-v27";
-  script.onload=function(){if(typeof window.startVipAfterDark3D!=="function"&&status)status.textContent="The 3D room could not initialize. Please reload and try again.";};
+  const script=document.createElement("script");script.src="./after-dark-3d.js?v=20261222-start-race-v28";
+  script.onload=function(){if(typeof window.startVipAfterDark3D!=="function"){if(status)status.textContent="The 3D room could not initialize. Please reload and try again.";return;}const room=document.getElementById("after-dark-room");if(window.__vipAfterDarkPendingStart||(room&&!room.classList.contains("hidden"))){window.__vipAfterDarkPendingStart=false;window.startVipAfterDark3D();}};
   script.onerror=function(){if(status)status.textContent="The venue controls could not load. Check your connection and reload.";};
   document.head.appendChild(script);
  }
