@@ -62,7 +62,7 @@ function build(){
  for(const z of [-7,5]){block(5,.55,2.5,material(0x492642,.55,.2),14,.45,z);block(5,1.2,.35,material(0x96517e,.5,.15),14,1.1,z-1);mesh(new T.CylinderGeometry(.7,.8,.14,32),trim,10.7,.72,z+1.9);glow(0x7bdfff,2.2,8,10.7,1.6,z+1.9)}
  for(const x of [-18,18])for(const z of [-14,-6,2,10]){block(.42,7,.42,trim,x,3.5,z);glow(x<0?0xff5cba:0x6aeaff,1.2,8,x,4,z)}
  // Invisible boundary barriers and feature proximity zones
- walls.push({x:-14,z:1,w:7.3,d:1.7},{x:10,z:-13.1,w:4.9,d:1.6},{x:14,z:-7,w:5.2,d:2.8},{x:14,z:5,w:5.2,d:2.8});
+ walls.push({x:-14,z:1,w:7.3,d:1.7},{x:10,z:-13.1,w:4.9,d:1.6},{x:14,z:-7,w:5.2,d:2.8},{x:14,z:5,w:5.2,d:2.8},{x:-10,z:8.5,w:7.2,d:1.45},{x:-10,z:6.65,w:7.1,d:.38});
  const grid=new T.GridHelper(42,42,0x594a78,0x302b4b);grid.position.y=.006;scene.add(grid);
 }
 function resize(){if(!renderer)return;const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
@@ -72,19 +72,22 @@ const drinks=[["Velvet Berry Fizz","Berry · sparkling · zero-proof"],["Starlig
 let activeDrink=null,heldDrink=null;
 function makeDrink(index){
  const palette=[0xc94f91,0xf2b84b,0x42c6a0,0xb83e58,0x9bdff4,0xf3a66f],group=new T.Group();
- const glassMat=new T.MeshPhysicalMaterial({color:0xd9f4ff,roughness:.08,metalness:.05,transparent:true,opacity:.3,side:T.DoubleSide});
- const liquidMat=new T.MeshPhysicalMaterial({color:palette[index%palette.length],roughness:.16,metalness:.08,transparent:true,opacity:.88});
- mesh(new T.CylinderGeometry(.15,.12,.42,28,1,true),glassMat,0,.23,0,0,0,0,group);
- mesh(new T.CylinderGeometry(.118,.105,.17,24),liquidMat,0,.16,0,0,0,0,group);
- mesh(new T.TorusGeometry(.15,.012,8,32),material(0xe8f5ff,.12,.55),0,.445,0,0,0,0,group);
- mesh(new T.CylinderGeometry(.012,.012,.29,8),material(0xf5e9ff,.18,.25),.055,.48,0,0,0,.12,group);
- mesh(new T.SphereGeometry(.075,14,10),material(index===1?0xffd35a:0xff8dbd,.22,.1),-.045,.35,.035,0,0,0,group);
+ const glassMat=new T.MeshBasicMaterial({color:0xe6fbff,transparent:true,opacity:.34,side:T.DoubleSide});
+ const liquidMat=new T.MeshBasicMaterial({color:palette[index%palette.length]});
+ const brightMat=new T.MeshBasicMaterial({color:0xffffff});
+ mesh(new T.CylinderGeometry(.17,.135,.48,32,1,true),glassMat,0,.25,0,0,0,0,group);
+ mesh(new T.CylinderGeometry(.132,.12,.23,28),liquidMat,0,.16,0,0,0,0,group);
+ mesh(new T.TorusGeometry(.17,.018,10,36),brightMat,0,.5,0,0,0,0,group);
+ mesh(new T.CylinderGeometry(.015,.015,.34,10),new T.MeshBasicMaterial({color:0xfff1c9}),.065,.53,0,0,0,.12,group);
+ mesh(new T.SphereGeometry(.085,18,12),new T.MeshBasicMaterial({color:index===1?0xffd35a:0xff8dbd}),-.055,.39,.045,0,0,0,group);
+ mesh(new T.TorusGeometry(.11,.018,8,24),new T.MeshBasicMaterial({color:0xffffff}),-.055,.39,.045,Math.PI/2,0,0,group);
+ group.scale.setScalar(1.65);
  return group;
 }
 function pickUpDrink(){
  if(!activeDrink||heldDrink)return;
  heldDrink=activeDrink;scene.remove(heldDrink);camera.add(heldDrink);
- heldDrink.position.set(.38,-.34,-.72);heldDrink.rotation.set(0,0,0);
+ heldDrink.position.set(.48,-.32,-1.05);heldDrink.rotation.set(0,0,0);
  if(menu)menu.classList.remove("open");
  if(status)status.textContent=drinks[heldDrink.userData.drinkIndex][0]+" is in your hand. Press INTERACT or E to set it back on the bar.";
 }
