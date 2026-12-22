@@ -31,8 +31,8 @@ function build(){
  mesh(new T.CylinderGeometry(6.8,6.8,.08,96),material(0x111a30,.12,.65,0x172c5b),0,.23,-2);
  for(let i=0;i<4;i++){const r=mesh(new T.TorusGeometry(1.7+i*1.45,.045,10,96),new T.MeshBasicMaterial({color:vibes.velvet.colors[i],transparent:true,opacity:.9}),0,.29+i*.012,-2,Math.PI/2);rings.push(r)}
  // Signature mirrored disco ball: tiled mirror facets, ceiling mount and moving floor reflections.
- const discoMount=mesh(new T.CylinderGeometry(.035,.035,.82,12),brass,0,8.12,-2);
- mesh(new T.TorusGeometry(.25,.035,10,32),brass,0,7.68,-2,Math.PI/2);
+ const discoMount=mesh(new T.CylinderGeometry(.035,.035,.82,12),trim,0,8.12,-2);
+ mesh(new T.TorusGeometry(.25,.035,10,32),trim,0,7.68,-2,Math.PI/2);
  const discoBall=new T.Group();discoBall.position.set(0,6.7,-2);scene.add(discoBall);
  mesh(new T.SphereGeometry(.86,32,24),new T.MeshStandardMaterial({color:0x424958,roughness:.22,metalness:.88}),0,0,0,0,0,0,discoBall);
  const mirrorTones=[0xcbd5e3,0xf2f5fa,0x929eaf,0xdde4ed,0xaeb9c9];
