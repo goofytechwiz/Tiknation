@@ -1420,7 +1420,7 @@
  const status=document.getElementById("after-dark-walk-status");
  const sources=["https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js","https://unpkg.com/three@0.159.0/build/three.min.js"];
  function loadVenue(){
-  const script=document.createElement("script");script.src="./after-dark-3d.js?v=20261222-mirrored-disco-ball-v12";
+  const script=document.createElement("script");script.src="./after-dark-3d.js?v=20261222-startup-fix-v13";
   script.onload=function(){if(typeof window.startVipAfterDark3D!=="function"&&status)status.textContent="The 3D room could not initialize. Please reload and try again.";};
   script.onerror=function(){if(status)status.textContent="The venue controls could not load. Check your connection and reload.";};
   document.head.appendChild(script);
