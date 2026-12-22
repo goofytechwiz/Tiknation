@@ -1331,3 +1331,20 @@ dialog{background:linear-gradient(145deg,#fff,#fff6fb 55%,#f0fbff)!important;bor
 @media(max-width:700px){.after-dark-page{padding:12px 12px 70px}.ad-new-hero{grid-template-columns:1fr;min-height:0;padding:25px 20px}.ad-new-hero-art{min-height:160px}.ad-new-halo{width:145px}.ad-new-star{font-size:3.8rem}.ad-new-art-label{bottom:0}.ad-new-walk-shell .after-dark-world{height:clamp(470px,68svh,620px);min-height:470px}.ad-new-menu-card{padding:20px 15px}.ad-new-drinks{grid-template-columns:1fr 1fr}.after-dark-topline{font-size:.57rem}}
 @media(max-width:390px){.ad-new-drinks{grid-template-columns:1fr}.ad-new-hero h1{font-size:2.35rem}}
 @media(prefers-reduced-motion:reduce){.ad-new-halo,.ad-new-star{animation:none!important}}
+
+
+/* VIP After Dark visibility guard — keep the destination visible on mobile browsers. */
+body[data-current-page="after-dark"] #page-after-dark{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  min-height:100vh;
+}
+#page-after-dark.active .after-dark-topline,
+#page-after-dark.active .ad-new-hero,
+#page-after-dark.active .ad-new-gate,
+#page-after-dark.active .after-dark-footnote{visibility:visible;opacity:1}
+#page-after-dark .ad-new-gate:not(.hidden){display:grid!important;grid-template-columns:auto 1fr;align-items:center;gap:22px}
+#page-after-dark .after-dark-room:not(.hidden){display:block!important;visibility:visible!important;opacity:1!important}
+#page-after-dark .after-dark-world{display:block!important;min-height:470px}
+@media(max-width:600px){
+  #page-after-dark .ad-new-gate:not(.hidden){grid-template-columns:1fr;gap:12px}
+}
