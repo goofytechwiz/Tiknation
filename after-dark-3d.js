@@ -18,16 +18,16 @@ function point(color,intensity,distance,x,y,z){const l=new T.PointLight(color,in
 function makeSign(label,color){const c=document.createElement("canvas");c.width=1024;c.height=256;const g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);g.textAlign="center";g.textBaseline="middle";const maxWidth=880;let fontSize=104;g.font="900 "+fontSize+"px Arial";while(g.measureText(label).width>maxWidth&&fontSize>42){fontSize-=2;g.font="900 "+fontSize+"px Arial";}g.shadowColor=color;g.shadowBlur=28;g.fillStyle=color;g.fillText(label,512,128,maxWidth);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return new T.MeshBasicMaterial({map:t,transparent:true,side:T.DoubleSide,depthWrite:false});}
 function sign(label,color,x,y,z,w=9,h=1.8){return addMesh(new T.PlaneGeometry(w,h),makeSign(label,color),x,y,z);}
 function build(){
- scene=new T.Scene();scene.background=new T.Color(0x080a18);scene.fog=new T.FogExp2(0x100d22,.0105);
- camera=new T.PerspectiveCamera(72,1,.1,120);camera.position.set(0,1.68,29);
+ scene=new T.Scene();scene.background=new T.Color(0x18243b);scene.fog=new T.FogExp2(0x26334b,.0038);
+ camera=new T.PerspectiveCamera(66,1,.1,120);camera.position.set(0,1.68,32.5);
  renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:"low-power",failIfMajorPerformanceCaveat:false,preserveDrawingBuffer:true});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;
- scene.add(new T.HemisphereLight(0xbacbff,0x201126,1.75),new T.AmbientLight(0x8b78a8,.45));
- const floor=mat(0x111527,.22,.72),wall=mat(0x191629,.58,.35),gold=mat(0xd9b66e,.2,.82,0x50320d),plum=mat(0x552344,.28,.48),glass=new T.MeshPhysicalMaterial({color:0x72dfff,roughness:.12,metalness:.22,transparent:true,opacity:.16});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.9;
+ scene.add(new T.HemisphereLight(0xd9e7ff,0x49304f,2.7),new T.AmbientLight(0xc1a8d8,1.05));
+ const floor=mat(0x30344d,.3,.5,0x15172b),wall=mat(0x302943,.58,.25,0x100b20),gold=mat(0xf0cb7d,.2,.72,0x806020),plum=mat(0x7b3567,.28,.38,0x32102d),glass=new T.MeshPhysicalMaterial({color:0x72dfff,roughness:.12,metalness:.22,transparent:true,opacity:.16});
  box(42,.55,46,floor,0,-.3,0);
  // Exterior arrival court gives guests room to see the full entrance before walking in
  box(24,.5,16,mat(0x171326,.42,.38),0,-.34,27);
- box(4.4,.08,12,mat(0x711c4c,.86,.05),0,-.02,23.5);
+ box(4.4,.08,7.2,mat(0x8d356e,.72,.08,0x3b0c38),0,-.02,21.1);
  for(const x of [-7.2,7.2]){box(.28,2.8,.28,gold,x,1.05,25.5);point(x<0?0xff61c7:0x63eaff,1.4,7,x,2,25.5);}
  box(42,9,.8,wall,0,4.1,-22.7);box(.8,9,46,wall,-21,4.1,0);box(.8,9,46,wall,21,4.1,0);box(42,.7,46,wall,0,9,0);
  // Grand VIP entrance: layered illuminated arch, glass wings, and a proper marquee
@@ -58,7 +58,7 @@ function build(){
  for(const x of [-2.6,2.6])for(const z of [18.8,21.2,23.6,26]){addMesh(new T.CylinderGeometry(.09,.14,1.1,16),gold,x,.55,z);addMesh(new T.SphereGeometry(.15,16,12),gold,x,1.17,z);point(x<0?0xff61c7:0x63eaff,1.1,5,x,1.2,z);}
  for(const x of [-8.3,8.3]){box(.16,2.8,.16,gold,x,1.4,24.5);addMesh(new T.SphereGeometry(.24,16,12),new T.MeshBasicMaterial({color:x<0?0xff7acb:0x75edff}),x,2.95,24.5);point(x<0?0xff61c7:0x63eaff,2.4,8,x,2.8,24.5);}
  // Architectural light ribs and mezzanine ring
- for(let i=0;i<12;i++){const a=i*Math.PI/6,x=Math.cos(a)*17,z=Math.sin(a)*17;const rib=addMesh(new T.CylinderGeometry(.08,.08,7.8,10),gold,x,4.1,z);rib.rotation.z=Math.sin(a)*.12;rib.rotation.x=Math.cos(a)*.12;}
+ for(const x of [-18,18])for(const z of [-14,-4,6]){box(.32,7.2,.32,gold,x,3.6,z);point(x<0?0xff80d2:0x75eaff,2.8,15,x,5.8,z);}
  const ring=addMesh(new T.TorusGeometry(15.6,.12,10,128),gold,0,6.1,-1.5);ring.rotation.x=Math.PI/2;
  // Central mirrored dance floor
  addMesh(new T.CylinderGeometry(8.1,8.35,.32,96),mat(0x25213a,.16,.85),0,.02,-2);
@@ -90,7 +90,7 @@ function build(){
  box(4.6,3.6,.25,wall,-16,1.8,-12);sign("FLASH LOUNGE","#ff9bd5",-16,3.3,-11.82,4.2,.8);point(0xff5ec4,2.2,7,-16,2.4,-10);
  // Accent fixtures, ceiling constellations, and warm edge lighting
  for(let i=0;i<24;i++){const a=i*Math.PI*2/24,x=Math.cos(a)*19,z=Math.sin(a)*19;addMesh(new T.SphereGeometry(.11,10,8),new T.MeshBasicMaterial({color:vibeColors[vibe][i%4]}),x,7.8,z);}
- point(0xff5cbd,3.5,22,0,5,11);point(0x56dfff,2.8,20,0,4,1);point(0x9c78ff,2.4,18,12,4,-5);
+ point(0xff5cbd,6.5,28,0,5,11);point(0x56dfff,5.5,26,0,4,1);point(0x9c78ff,4.8,24,12,4,-5);point(0xffd28a,3.8,22,-12,4,8);point(0x8cefff,4.2,24,0,6,-14);
  scene.userData.partyBeams=[];
  for(let i=0;i<6;i++){const b=addMesh(new T.CylinderGeometry(.025,.025,9,8),new T.MeshBasicMaterial({color:vibeColors[vibe][i%4],transparent:true,opacity:.07}),-10+i*4,4.8,-2);scene.userData.partyBeams.push(b);}
 }
