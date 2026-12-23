@@ -1433,5 +1433,18 @@
  loadThree(0);
 })();
 </script>
+
+<script>
+/* Independent VIP After Dark navigation fallback: keeps the destination reachable even if app navigation is delayed. */
+document.addEventListener("click",function(event){
+ const trigger=event.target.closest&&event.target.closest('[data-go="after-dark"]');
+ if(!trigger)return;
+ const page=document.getElementById("page-after-dark");
+ if(!page)return;
+ document.querySelectorAll("main .page").forEach(function(section){section.classList.toggle("active",section===page)});
+ document.body.dataset.currentPage="after-dark";
+ window.scrollTo({top:0,behavior:"auto"});
+},true);
+</script>
 </body>
 </html>
