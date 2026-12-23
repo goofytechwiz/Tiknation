@@ -263,6 +263,24 @@
   </section>
   <div id="after-dark-room" class="nocturne-room hidden">
     <div class="nocturne-welcome"><div><p class="nocturne-eyebrow">WELCOME TO THE ROOFTOP</p><h2>Your night. Your atmosphere.</h2></div><span class="nocturne-open-label"><i></i> VENUE PREVIEW OPEN</span></div>
+    <section class="nocturne-3d-section" aria-label="Interactive 3D rooftop venue">
+      <div class="nocturne-3d-heading"><div><p class="nocturne-eyebrow">STEP INSIDE THE WORLD</p><h3>Explore the rooftop in 3D</h3><p>Turn the view to look around the night.</p></div><span class="nocturne-3d-live">✦ 3D WORLD</span></div>
+      <div class="nocturne-3d-viewport" id="nocturne-3d-viewport">
+        <div class="nocturne-3d-camera" id="nocturne-3d-camera">
+          <div class="nocturne-3d-world" id="nocturne-3d-world">
+            <div class="n3d-sky"><div class="n3d-moon"></div><div class="n3d-stars">✦　·　✧　　 ·　✦　　　✧　·　✦</div><div class="n3d-skyline"></div></div>
+            <div class="n3d-floor"></div><div class="n3d-back-wall"></div><div class="n3d-left-wall"></div><div class="n3d-right-wall"></div>
+            <div class="n3d-dj-booth"><span>NOCTURNE</span><i>♫　♫　♫</i></div>
+            <div class="n3d-pillar n3d-pillar-a"></div><div class="n3d-pillar n3d-pillar-b"></div>
+            <div class="n3d-lounge-seat n3d-seat-a"></div><div class="n3d-lounge-seat n3d-seat-b"></div>
+            <div class="n3d-disco"></div><div class="n3d-dancer n3d-person-a"></div><div class="n3d-dancer n3d-person-b"></div><div class="n3d-dancer n3d-person-c"></div>
+          </div>
+        </div>
+        <div class="nocturne-3d-hud"><span>ROOFTOP · MIDNIGHT</span><span id="nocturne-3d-direction">FACING THE CITY</span></div>
+      </div>
+      <div class="nocturne-3d-controls"><button type="button" id="nocturne-look-left" aria-label="Look left">↶ LOOK LEFT</button><button type="button" id="nocturne-look-center">◎ CENTER VIEW</button><button type="button" id="nocturne-look-right" aria-label="Look right">LOOK RIGHT ↷</button></div>
+      <p class="nocturne-3d-note">This is a lightweight 3D-style interactive scene built into the page. Drag is not required—use the view controls to look around.</p>
+    </section>
     <section class="nocturne-floor" id="nocturne-dance-floor">
       <div class="nocturne-floor-sky"><span class="nocturne-star star-a">✦</span><span class="nocturne-star star-b">✧</span><span class="nocturne-star star-c">✦</span><div class="nocturne-discoball">✧</div><div class="nocturne-floor-sign">THE GRAND FLOOR<small>LET THE NIGHT MOVE YOU</small></div></div>
       <div class="nocturne-floor-deck"><div class="nocturne-dancer" id="nocturne-dancer"><span>✦</span></div><div class="nocturne-floor-controls"><button type="button" id="after-dark-sit-dance" class="nocturne-primary">♫ START DANCING</button><button type="button" id="nocturne-stop-dance" class="nocturne-secondary">PAUSE</button><span id="after-dark-walk-status" role="status" aria-live="polite">The dance floor is yours.</span></div></div>
@@ -286,6 +304,8 @@
  function enterVenue(){let ok=false;try{ok=sessionStorage.getItem("tiknation-after-dark-age-check")==="passed";}catch(e){}if(!ok){const n=age(dob.value);if(n<0){error.textContent="Please enter a valid date of birth.";dob.focus();return;}if(n<18){error.textContent="Access denied. This destination is for adults aged 18 or older.";return;}try{sessionStorage.setItem("tiknation-after-dark-age-check","passed");}catch(e){}}error.textContent="";gate.classList.add("hidden");room.classList.remove("hidden");room.scrollIntoView({behavior:"smooth",block:"start"});}
  enter.addEventListener("click",enterVenue);
  $("after-dark-return")?.addEventListener("click",()=>{const home=document.querySelector('[data-go="home"]');if(home)home.click();else{document.querySelectorAll("main .page").forEach(p=>p.classList.toggle("active",p.id==="page-home"));}});
+ let viewAngle=0;function setNocturneView(next){viewAngle=Math.max(-38,Math.min(38,next));const cam=$("nocturne-3d-camera");if(cam)cam.style.transform="rotateY("+viewAngle+"deg)";const label=$("nocturne-3d-direction");if(label)label.textContent=viewAngle<-8?"LOOKING LEFT":viewAngle>8?"LOOKING RIGHT":"FACING THE CITY";} 
+ $("nocturne-look-left")?.addEventListener("click",()=>setNocturneView(viewAngle-16));$("nocturne-look-right")?.addEventListener("click",()=>setNocturneView(viewAngle+16));$("nocturne-look-center")?.addEventListener("click",()=>setNocturneView(0));
  let dancing=false;function dance(on){dancing=on;$("nocturne-dance-floor").classList.toggle("is-dancing",on);$("after-dark-sit-dance").textContent=on?"♫ DANCING · STOP":"♫ START DANCING";$("after-dark-walk-status").textContent=on?"Dance floor activated. Enjoy the rhythm!":"Dance paused. Take a breath."; }
  $("after-dark-sit-dance").addEventListener("click",()=>dance(!dancing));$("nocturne-stop-dance").addEventListener("click",()=>dance(false));
  document.querySelectorAll("[data-vip-vibe]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-vip-vibe]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));room.dataset.mood=b.dataset.vipVibe;$("after-dark-status").textContent=b.dataset.vipVibe.charAt(0).toUpperCase()+b.dataset.vipVibe.slice(1)+" atmosphere selected.";}));
