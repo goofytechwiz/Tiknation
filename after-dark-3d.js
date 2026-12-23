@@ -19,12 +19,12 @@ function makeSign(label,color){const c=document.createElement("canvas");c.width=
 function sign(label,color,x,y,z,w=9,h=1.8){return addMesh(new T.PlaneGeometry(w,h),makeSign(label,color),x,y,z);}
 function build(){
  scene=new T.Scene();scene.background=new T.Color(0x080a18);scene.fog=new T.FogExp2(0x100d22,.0105);
- camera=new T.PerspectiveCamera(72,1,.1,120);camera.position.set(0,1.68,18.5);
+ camera=new T.PerspectiveCamera(72,1,.1,120);camera.position.set(0,1.68,29);
  renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:"low-power",failIfMajorPerformanceCaveat:false});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;
  scene.add(new T.HemisphereLight(0xbacbff,0x201126,1.75),new T.AmbientLight(0x8b78a8,.45));
  const floor=mat(0x111527,.22,.72),wall=mat(0x191629,.58,.35),gold=mat(0xd9b66e,.2,.82,0x50320d),plum=mat(0x552344,.28,.48),glass=new T.MeshPhysicalMaterial({color:0x72dfff,roughness:.12,metalness:.22,transparent:true,opacity:.16});
- box(42,.55,46,floor,0,-.3,0);
+ box(42,.55,46,floor,0,-.3,0);\n // Exterior arrival court gives guests room to see the full entrance before walking in\n box(24,.5,16,mat(0x171326,.42,.38),0,-.34,27);\n box(4.4,.08,12,mat(0x711c4c,.86,.05),0,-.02,23.5);\n for(const x of [-7.2,7.2]){box(.28,2.8,.28,gold,x,1.05,25.5);point(x<0?0xff61c7:0x63eaff,1.4,7,x,2,25.5);}
  box(42,9,.8,wall,0,4.1,-22.7);box(.8,9,46,wall,-21,4.1,0);box(.8,9,46,wall,21,4.1,0);box(42,.7,46,wall,0,9,0);
  // New grand entrance: twin illuminated portal arches and runway
  for(const x of [-5.8,5.8]){box(.35,6,.55,gold,x,3,17.8);const glow=point(x<0?0xff55bd:0x5deaff,3.2,15,x,3.5,16.8);}
@@ -69,7 +69,7 @@ function build(){
  for(let i=0;i<6;i++){const b=addMesh(new T.CylinderGeometry(.025,.025,9,8),new T.MeshBasicMaterial({color:vibeColors[vibe][i%4],transparent:true,opacity:.07}),-10+i*4,4.8,-2);scene.userData.partyBeams.push(b);}
 }
 function resize(){if(!renderer||!camera)return;const r=host.getBoundingClientRect();const w=Math.max(1,Math.floor(r.width)),h=Math.max(1,Math.floor(r.height));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
-function blocked(x,z){if(x<-19.2||x>19.2||z<-21.2||z>20.8)return true;return colliders.some(c=>Math.abs(x-c.x)<c.rx&&Math.abs(z-c.z)<c.rz);}
+function blocked(x,z){if(x<-19.2||x>19.2||z<-21.2||z>34)return true;return colliders.some(c=>Math.abs(x-c.x)<c.rx&&Math.abs(z-c.z)<c.rz);}
 function setStatus(s){if(status)status.textContent=s;}
 function showMenu(){if(!menu){menu=document.createElement("div");menu.className="ad-new-menu";menu.innerHTML='<div class="ad-new-menu-card"><button type="button" class="ad-new-close" aria-label="Close">×</button><p class="eyebrow">✦ THE VELVET BAR</p><h2>Choose your signature sip.</h2><p>Complimentary virtual zero-proof menu.</p><div class="ad-new-drinks"><button data-drink="0"><strong>Velvet Stardust</strong><small>Berry · citrus · sparkle</small></button><button data-drink="1"><strong>Neon Dream</strong><small>Blue raspberry · lime</small></button><button data-drink="2"><strong>Golden Hour</strong><small>Peach · ginger · fizz</small></button></div><p class="ad-new-message">Your night, your way.</p><small>Virtual experience only — no purchase or payment.</small></div>';host.appendChild(menu);menu.addEventListener("click",e=>{if(e.target===menu||e.target.closest(".ad-new-close")){menu.classList.remove("open");return;}const b=e.target.closest("[data-drink]");if(b){if(heldDrink)scene.remove(heldDrink);heldDrink=addMesh(new T.CylinderGeometry(.16,.19,.42,20),mat([0xc34d91,0x3999cf,0xd69a55][Number(b.dataset.drink)],.15,.3),0,0,0,camera);heldDrink.position.set(.48,-.32,-.85);setStatus(b.querySelector("strong").textContent+" is in your hand. Enjoy the atmosphere!");menu.querySelector(".ad-new-message").textContent="✦ Your virtual drink is ready.";}});}
 menu.classList.add("open");}
