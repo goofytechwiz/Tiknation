@@ -263,23 +263,16 @@
   </section>
   <div id="after-dark-room" class="nocturne-room hidden">
     <div class="nocturne-welcome"><div><p class="nocturne-eyebrow">WELCOME TO THE ROOFTOP</p><h2>Your night. Your atmosphere.</h2></div><span class="nocturne-open-label"><i></i> VENUE PREVIEW OPEN</span></div>
-    <section class="nocturne-3d-section" aria-label="Interactive 3D rooftop venue">
-      <div class="nocturne-3d-heading"><div><p class="nocturne-eyebrow">STEP INSIDE THE WORLD</p><h3>Explore the rooftop in 3D</h3><p>Turn the view to look around the night.</p></div><span class="nocturne-3d-live">✦ 3D WORLD</span></div>
-      <div class="nocturne-3d-viewport" id="nocturne-3d-viewport">
-        <div class="nocturne-3d-camera" id="nocturne-3d-camera">
-          <div class="nocturne-3d-world" id="nocturne-3d-world">
-            <div class="n3d-sky"><div class="n3d-moon"></div><div class="n3d-stars">✦　·　✧　　 ·　✦　　　✧　·　✦</div><div class="n3d-skyline"></div></div>
-            <div class="n3d-floor"></div><div class="n3d-back-wall"></div><div class="n3d-left-wall"></div><div class="n3d-right-wall"></div>
-            <div class="n3d-dj-booth"><span>NOCTURNE</span><i>♫　♫　♫</i></div>
-            <div class="n3d-pillar n3d-pillar-a"></div><div class="n3d-pillar n3d-pillar-b"></div>
-            <div class="n3d-lounge-seat n3d-seat-a"></div><div class="n3d-lounge-seat n3d-seat-b"></div>
-            <div class="n3d-disco"></div><div class="n3d-dancer n3d-person-a"></div><div class="n3d-dancer n3d-person-b"></div><div class="n3d-dancer n3d-person-c"></div>
-          </div>
-        </div>
-        <div class="nocturne-3d-hud"><span>ROOFTOP · MIDNIGHT</span><span id="nocturne-3d-direction">FACING THE CITY</span></div>
+    <section class="nocturne-3d-section" aria-label="Walkable 3D rooftop nightclub">
+      <div class="nocturne-3d-heading"><div><p class="nocturne-eyebrow">STEP INSIDE THE WORLD</p><h3>Walk the rooftop in 3D</h3><p>Explore the dance floor, Skyline Lounge, Moonlight Bar and Night Gallery.</p></div><span class="nocturne-3d-live">✦ WALKABLE WORLD</span></div>
+      <div class="nocturne-3d-viewport nocturne-walk-viewport" id="nocturne-3d-viewport">
+        <canvas id="nocturne-3d-canvas" aria-label="Interactive 3D rooftop. Use the joystick to walk and drag to look around."></canvas>
+        <div class="nocturne-3d-hud"><span id="nocturne-3d-location">ROOFTOP · GRAND FLOOR</span><span id="nocturne-3d-direction">READY TO EXPLORE</span></div>
+        <div class="nocturne-joystick" id="nocturne-joystick" aria-label="Movement joystick"><div class="nocturne-joystick-knob" id="nocturne-joystick-knob"></div></div>
+        <div class="nocturne-look-hint">DRAG TO LOOK · MOVE WITH JOYSTICK</div>
       </div>
-      <div class="nocturne-3d-controls"><button type="button" id="nocturne-look-left" aria-label="Look left">↶ LOOK LEFT</button><button type="button" id="nocturne-look-center">◎ CENTER VIEW</button><button type="button" id="nocturne-look-right" aria-label="Look right">LOOK RIGHT ↷</button></div>
-      <p class="nocturne-3d-note">This is a lightweight 3D-style interactive scene built into the page. Drag is not required—use the view controls to look around.</p>
+      <div class="nocturne-3d-controls"><button type="button" id="nocturne-3d-reset">↺ RESET POSITION</button><button type="button" id="nocturne-3d-fullscreen">⛶ FULLSCREEN</button></div>
+      <p class="nocturne-3d-note" id="nocturne-3d-note">Use the on-screen joystick to walk. Drag across the scene to turn your view. On a computer, use W A S D or the arrow keys and drag to look.</p>
     </section>
     <section class="nocturne-floor" id="nocturne-dance-floor">
       <div class="nocturne-floor-sky"><span class="nocturne-star star-a">✦</span><span class="nocturne-star star-b">✧</span><span class="nocturne-star star-c">✦</span><div class="nocturne-discoball">✧</div><div class="nocturne-floor-sign">THE GRAND FLOOR<small>LET THE NIGHT MOVE YOU</small></div></div>
@@ -304,8 +297,7 @@
  function enterVenue(){let ok=false;try{ok=sessionStorage.getItem("tiknation-after-dark-age-check")==="passed";}catch(e){}if(!ok){const n=age(dob.value);if(n<0){error.textContent="Please enter a valid date of birth.";dob.focus();return;}if(n<18){error.textContent="Access denied. This destination is for adults aged 18 or older.";return;}try{sessionStorage.setItem("tiknation-after-dark-age-check","passed");}catch(e){}}error.textContent="";gate.classList.add("hidden");room.classList.remove("hidden");room.scrollIntoView({behavior:"smooth",block:"start"});}
  enter.addEventListener("click",enterVenue);
  $("after-dark-return")?.addEventListener("click",()=>{const home=document.querySelector('[data-go="home"]');if(home)home.click();else{document.querySelectorAll("main .page").forEach(p=>p.classList.toggle("active",p.id==="page-home"));}});
- let viewAngle=0;function setNocturneView(next){viewAngle=Math.max(-38,Math.min(38,next));const cam=$("nocturne-3d-camera");if(cam)cam.style.transform="rotateY("+viewAngle+"deg)";const label=$("nocturne-3d-direction");if(label)label.textContent=viewAngle<-8?"LOOKING LEFT":viewAngle>8?"LOOKING RIGHT":"FACING THE CITY";} 
- $("nocturne-look-left")?.addEventListener("click",()=>setNocturneView(viewAngle-16));$("nocturne-look-right")?.addEventListener("click",()=>setNocturneView(viewAngle+16));$("nocturne-look-center")?.addEventListener("click",()=>setNocturneView(0));
+ window.dispatchEvent(new Event("nocturne:venue-entered"));
  let dancing=false;function dance(on){dancing=on;$("nocturne-dance-floor").classList.toggle("is-dancing",on);$("after-dark-sit-dance").textContent=on?"♫ DANCING · STOP":"♫ START DANCING";$("after-dark-walk-status").textContent=on?"Dance floor activated. Enjoy the rhythm!":"Dance paused. Take a breath."; }
  $("after-dark-sit-dance").addEventListener("click",()=>dance(!dancing));$("nocturne-stop-dance").addEventListener("click",()=>dance(false));
  document.querySelectorAll("[data-vip-vibe]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-vip-vibe]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));room.dataset.mood=b.dataset.vipVibe;$("after-dark-status").textContent=b.dataset.vipVibe.charAt(0).toUpperCase()+b.dataset.vipVibe.slice(1)+" atmosphere selected.";}));
@@ -314,6 +306,77 @@
  $("vip-guestbook-form").addEventListener("submit",e=>{e.preventDefault();const input=$("vip-guestbook-message"),list=$("vip-guestbook-list"),v=input.value.trim();if(!v){input.focus();return;}let a=[];try{a=JSON.parse(localStorage.getItem("tn-nocturne-guestbook")||"[]");}catch(e){}a.unshift({message:v.slice(0,180),date:new Date().toLocaleDateString()});a=a.slice(0,8);try{localStorage.setItem("tn-nocturne-guestbook",JSON.stringify(a));}catch(e){}list.replaceChildren();a.forEach(x=>{const p=document.createElement("p");p.textContent=x.message+" · "+x.date;list.appendChild(p);});input.value="";});
  let saved=[];try{saved=JSON.parse(localStorage.getItem("tn-nocturne-guestbook")||"[]");}catch(e){}saved.slice(0,8).forEach(x=>{const p=document.createElement("p");p.textContent=x.message+" · "+x.date;$("vip-guestbook-list").appendChild(p);});
  window.tikNationAfterDarkEnter=enterVenue;
+})();
+</script>
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+(()=>{
+ const canvas=document.getElementById("nocturne-3d-canvas"),viewport=document.getElementById("nocturne-3d-viewport");
+ if(!canvas||!viewport)return;
+ const status=document.getElementById("nocturne-3d-location"),direction=document.getElementById("nocturne-3d-direction"),stick=document.getElementById("nocturne-joystick"),knob=document.getElementById("nocturne-joystick-knob");
+ let renderer,scene,camera,ready=false,active=false,raf=0,yaw=0,pitch=0,moveX=0,moveY=0,dragging=false,lastX=0,lastY=0,joyPointer=null,keys={};
+ const clock=new THREE.Clock(),colliders=[];
+ const mat=(color,roughness=.65,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+ const addBox=(w,h,d,x,y,z,material,collide=false)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);if(collide)colliders.push({x,z,rx:w/2,rz:d/2});return m;};
+ function build(){
+  if(ready)return;ready=true;
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setClearColor(0x11172a);
+  scene=new THREE.Scene();scene.background=new THREE.Color(0x11172a);scene.fog=new THREE.Fog(0x11172a,24,58);
+  camera=new THREE.PerspectiveCamera(72,1,.1,100);camera.position.set(0,1.68,7);
+  scene.add(new THREE.HemisphereLight(0xb9c7ff,0x241528,2.0));
+  const moon=new THREE.DirectionalLight(0xffd9bd,2.2);moon.position.set(-8,14,5);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);scene.add(moon);
+  const pink=new THREE.PointLight(0xff5eb8,28,18);pink.position.set(-4,4,-3);scene.add(pink);
+  const cyan=new THREE.PointLight(0x54dfff,24,18);cyan.position.set(5,4,-4);scene.add(cyan);
+  const gold=mat(0xb99562,.32,.5),dark=mat(0x171a2d),wall=mat(0x27243a),floor=mat(0x25243a,.34,.25),velvet=mat(0x783b61),cream=mat(0xe8c88b,.3,.45);
+  addBox(26,.5,22,0,-.3,0,floor,true);
+  const grid=new THREE.GridHelper(24,24,0x9b7892,0x51415b);grid.position.y=-.02;scene.add(grid);
+  // perimeter parapet leaves the skyline open above it
+  addBox(26,1.5,.35,0,.45,-11,wall,true);addBox(26,1.5,.35,0,.45,11,wall,true);addBox(.35,1.5,22,-13,.45,0,wall,true);addBox(.35,1.5,22,13,.45,0,wall,true);
+  for(let i=0;i<25;i++){let x=-24+i*2;let height=2+Math.random()*8;let b=addBox(1.25,height,.9,x,height/2-1.3,-19,mat(i%3?0x1c2942:0x34243d));for(let j=0;j<4;j++)for(let k=0;k<2;k++){let win=addBox(.08,.12,.03,x-0.38+j*.24,.25+k*1.15,-18.52,mat(0xe8c88b));}}
+  // DJ booth and glowing dance floor
+  addBox(5,1.25,1.3,0,.65,-7,mat(0x30233c),true);addBox(4.8,.12,1.34,0,1.32,-7,cream);
+  const sign=addBox(3.8,.52,.08,0,.78,-6.29,mat(0x6c3c69));const signLight=new THREE.PointLight(0xe879c4,18,9);signLight.position.set(0,2,-6);scene.add(signLight);
+  const dance=new THREE.Mesh(new THREE.BoxGeometry(9,.08,7),new THREE.MeshStandardMaterial({color:0x392744,emissive:0x39143e,emissiveIntensity:.65,metalness:.45,roughness:.25}));dance.position.set(0,.03,-1);scene.add(dance);
+  for(let i=-3;i<=3;i++){const strip=addBox(.035,.025,6.8,i*1.25,.09,-1,mat(i%2?0x9e69c2:0xe8c88b));}
+  const disco=new THREE.Mesh(new THREE.SphereGeometry(.48,24,16),new THREE.MeshStandardMaterial({color:0xe7d4bd,metalness:.85,roughness:.15}));disco.position.set(0,5,-1);scene.add(disco);const discoLight=new THREE.PointLight(0xffd6ef,42,18);discoLight.position.set(0,4.7,-1);scene.add(discoLight);
+  // Lounge on the left
+  addBox(5,.5,4,-8,.25,-4,mat(0x39263b),true);
+  for(const z of [-5.4,-2.6]){addBox(3,.8,1.1,-9,.65,z,velvet,true);addBox(3,.12,1.15,-9,1.1,z,mat(0x9b5777));}
+  addBox(1.5,.55,1.5,-6,.3,-4,gold,true);
+  // Moonlight bar on the right
+  addBox(5,1.15,1.2,8,.58,-6,mat(0x263b4b),true);addBox(5.1,.1,1.3,8,1.2,-6,cream);
+  for(let i=0;i<5;i++){const bottle=new THREE.Mesh(new THREE.CylinderGeometry(.12,.14,.65,10),mat([0x67c9c1,0xd37cae,0xe6c98b][i%3]));bottle.position.set(6+i*.9,1.58,-6);scene.add(bottle);}
+  // Gallery wall and frames
+  addBox(8,3,.35,0,2.2,-10.7,wall,true);
+  for(let i=0;i<4;i++){addBox(1.15,1.35,.12,-3.1+i*2.05,2.2,-10.45,gold);addBox(.94,1.12,.04,-3.1+i*2.05,2.2,-10.35,mat([0x70456c,0x31546a,0x8a5265,0x4a527c][i]));}
+  // columns and ambient lamps
+  for(const x of [-5.5,5.5]){addBox(.4,4,.4,x,2,-7.5,gold,true);const l=new THREE.PointLight(0xe8a5c7,8,7);l.position.set(x,3,-7);scene.add(l);}
+  // seating, tables and planters
+  for(const [x,z] of [[-10,2],[-7,4],[7,3],[10,1]]){addBox(2,.7,1.1,x,.35,z,velvet,true);const t=new THREE.Mesh(new THREE.CylinderGeometry(.45,.5,.12,20),gold);t.position.set(x,1,z-1);scene.add(t);}
+  const plantMat=mat(0x326c61);for(const [x,z] of [[-11,-8],[11,-8],[-11,8],[11,8]]){const pot=new THREE.Mesh(new THREE.CylinderGeometry(.35,.45,.7,16),gold);pot.position.set(x,.35,z);scene.add(pot);for(let j=0;j<5;j++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(.18,1.2,8),plantMat);leaf.position.set(x+(Math.random()-.5)*.45,1.15,z+(Math.random()-.5)*.45);leaf.rotation.z=(Math.random()-.5)*.8;scene.add(leaf);}}
+  // decorative guests around the dance floor
+  const skin=mat(0xe2b4a2),clothes=[mat(0x9d5c87),mat(0x416b7c),mat(0xb18a52)];
+  for(let i=0;i<8;i++){const x=-4.5+(i%4)*3,z=-3+Math.floor(i/4)*2.2;const body=new THREE.Mesh(new THREE.CapsuleGeometry(.23,.75,4,8),clothes[i%3]);body.position.set(x,.9,z);scene.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.2,12,10),skin);head.position.set(x,1.55,z);scene.add(head);}
+  // entrance arch
+  addBox(3,.3,.3,0,3.3,9,cream);addBox(.3,3,.3,-1.5,1.8,9,cream);addBox(.3,3,.3,1.5,1.8,9,cream);
+  const resize=()=>{const r=viewport.getBoundingClientRect();if(r.width&&r.height){renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();}};new ResizeObserver(resize).observe(viewport);resize();
+  window.addEventListener("keydown",e=>{if(["w","a","s","d","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)){keys[e.key.toLowerCase()]=true;e.preventDefault();}});
+  window.addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
+  viewport.addEventListener("pointerdown",e=>{if(e.target.closest("#nocturne-joystick"))return;dragging=true;lastX=e.clientX;lastY=e.clientY;viewport.setPointerCapture(e.pointerId);});
+  viewport.addEventListener("pointermove",e=>{if(!dragging)return;yaw-=(e.clientX-lastX)*.004;pitch=Math.max(-.45,Math.min(.45,pitch-(e.clientY-lastY)*.003));lastX=e.clientX;lastY=e.clientY;});
+  const endDrag=()=>dragging=false;viewport.addEventListener("pointerup",endDrag);viewport.addEventListener("pointercancel",endDrag);
+  stick.addEventListener("pointerdown",e=>{joyPointer=e.pointerId;stick.setPointerCapture(e.pointerId);updateJoy(e);});
+  stick.addEventListener("pointermove",e=>{if(joyPointer===e.pointerId)updateJoy(e);});
+  const release=e=>{if(joyPointer!==e.pointerId)return;joyPointer=null;moveX=moveY=0;knob.style.transform="translate(-50%,-50%)";};stick.addEventListener("pointerup",release);stick.addEventListener("pointercancel",release);
+  function updateJoy(e){const r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),max=r.width*.34,k=Math.min(1,max/(len||1));moveX=dx*k/max;moveY=dy*k/max;knob.style.transform="translate(calc(-50% + "+(dx*k)+"px),calc(-50% + "+(dy*k)+"px))";}
+  document.getElementById("nocturne-3d-reset").addEventListener("click",()=>{camera.position.set(0,1.68,7);yaw=0;pitch=0;});
+  document.getElementById("nocturne-3d-fullscreen").addEventListener("click",()=>{if(document.fullscreenElement)document.exitFullscreen?.();else viewport.requestFullscreen?.();});
+  function frame(){raf=requestAnimationFrame(frame);if(!active)return;const dt=Math.min(clock.getDelta(),.05);let forward=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-moveY;let side=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+moveX;const len=Math.hypot(forward,side);if(len>.08){forward/=Math.max(1,len);side/=Math.max(1,len);const speed=dt*4.4,dx=(Math.sin(yaw)*forward+Math.cos(yaw)*side)*speed,dz=(-Math.cos(yaw)*forward+Math.sin(yaw)*side)*speed;const nx=camera.position.x+dx,nz=camera.position.z+dz;if(Math.abs(nx)<11.9)camera.position.x=nx;if(Math.abs(nz)<9.9)camera.position.z=nz;for(const c of colliders){if(Math.abs(camera.position.x-c.x)<c.rx+.35&&Math.abs(camera.position.z-c.z)<c.rz+.35){camera.position.x-=dx;camera.position.z-=dz;break;}}}
+   camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;const x=camera.position.x,z=camera.position.z;status.textContent=z<-5&&x>4?"MOONLIGHT BAR":z<-5&&x<-4?"SKYLINE LOUNGE":z<-8?"NIGHT GALLERY":Math.abs(x)<5&&z<3?"THE GRAND FLOOR":"ROOFTOP TERRACE";direction.textContent=len>.08?"EXPLORING":"DRAG TO LOOK AROUND";renderer.render(scene,camera);}
+  frame();
+ }
+ window.addEventListener("nocturne:venue-entered",()=>{build();active=true;clock.getDelta();});
+ document.addEventListener("visibilitychange",()=>{active=!document.hidden&&!!document.getElementById("after-dark-room")&&!document.getElementById("after-dark-room").classList.contains("hidden");});
 })();
 </script>
 </section>
