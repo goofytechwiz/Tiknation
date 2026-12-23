@@ -24,7 +24,11 @@ function build(){
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;
  scene.add(new T.HemisphereLight(0xbacbff,0x201126,1.75),new T.AmbientLight(0x8b78a8,.45));
  const floor=mat(0x111527,.22,.72),wall=mat(0x191629,.58,.35),gold=mat(0xd9b66e,.2,.82,0x50320d),plum=mat(0x552344,.28,.48),glass=new T.MeshPhysicalMaterial({color:0x72dfff,roughness:.12,metalness:.22,transparent:true,opacity:.16});
- box(42,.55,46,floor,0,-.3,0);\n // Exterior arrival court gives guests room to see the full entrance before walking in\n box(24,.5,16,mat(0x171326,.42,.38),0,-.34,27);\n box(4.4,.08,12,mat(0x711c4c,.86,.05),0,-.02,23.5);\n for(const x of [-7.2,7.2]){box(.28,2.8,.28,gold,x,1.05,25.5);point(x<0?0xff61c7:0x63eaff,1.4,7,x,2,25.5);}
+ box(42,.55,46,floor,0,-.3,0);
+ // Exterior arrival court gives guests room to see the full entrance before walking in
+ box(24,.5,16,mat(0x171326,.42,.38),0,-.34,27);
+ box(4.4,.08,12,mat(0x711c4c,.86,.05),0,-.02,23.5);
+ for(const x of [-7.2,7.2]){box(.28,2.8,.28,gold,x,1.05,25.5);point(x<0?0xff61c7:0x63eaff,1.4,7,x,2,25.5);}
  box(42,9,.8,wall,0,4.1,-22.7);box(.8,9,46,wall,-21,4.1,0);box(.8,9,46,wall,21,4.1,0);box(42,.7,46,wall,0,9,0);
  // New grand entrance: twin illuminated portal arches and runway
  for(const x of [-5.8,5.8]){box(.35,6,.55,gold,x,3,17.8);const glow=point(x<0?0xff55bd:0x5deaff,3.2,15,x,3.5,16.8);}
