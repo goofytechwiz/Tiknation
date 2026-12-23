@@ -1419,3 +1419,11 @@ dialog{background:linear-gradient(145deg,#fff,#fff6fb 55%,#f0fbff)!important;bor
 }
 @keyframes adGatePulse{from{opacity:.55;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}
 @keyframes adGateSpin{to{rotate:360deg}}
+
+
+/* VIP After Dark: clear, thumb-friendly interaction controls */
+.ad-new-action-buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.ad-new-action-buttons button{min-height:46px;padding:11px 16px;border:1px solid rgba(255,188,231,.42);border-radius:999px;background:linear-gradient(135deg,rgba(92,38,104,.94),rgba(30,36,79,.96));color:#fff;font:800 12px/1.2 inherit;letter-spacing:.07em;box-shadow:0 8px 24px rgba(10,5,28,.28);touch-action:manipulation}
+.ad-new-action-buttons button:focus-visible{outline:3px solid #83eaff;outline-offset:3px}
+.ad-new-action-buttons button:active{transform:translateY(1px) scale(.98)}
+@media(max-width:600px){.ad-new-action-buttons{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ad-new-action-buttons button{width:100%;padding:12px 8px;font-size:10px}}
