@@ -2696,3 +2696,41 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 #page-after-dark .nocturne-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 0 4px;border-top:1px solid #e8c88b44;color:#e8c88b;font-size:9px;font-weight:900;letter-spacing:.12em}
 @media(max-width:700px){#page-after-dark .nocturne-hero{grid-template-columns:1fr}#page-after-dark .nocturne-hero-art{min-height:230px}#page-after-dark .nocturne-entry{grid-template-columns:1fr}#page-after-dark .nocturne-entry-mark{width:100px;height:100px}#page-after-dark .nocturne-entry-mark strong{font-size:38px}#page-after-dark .nocturne-destinations{grid-template-columns:1fr}#page-after-dark .nocturne-place{min-height:0}#page-after-dark .nocturne-place p{min-height:0}#page-after-dark .nocturne-guestbook{grid-template-columns:1fr}#page-after-dark .nocturne-welcome{align-items:flex-start;flex-direction:column}}
 @media(max-width:430px){#page-after-dark .nocturne-moods{grid-template-columns:1fr}#page-after-dark .nocturne-moods button{min-height:78px}#page-after-dark .nocturne-section-head{align-items:flex-start;flex-direction:column}#page-after-dark .nocturne-event-list button{grid-template-columns:68px 1fr}#page-after-dark .nocturne-event-list button>b{grid-column:2;grid-row:3}#page-after-dark .nocturne-floor-controls{flex-direction:column}#page-after-dark .nocturne-floor-controls button{width:100%}}
+
+/* NOCTURNE · immersive CSS 3D rooftop world */
+#page-after-dark .nocturne-3d-section{margin:34px 0 40px;padding:clamp(14px,3vw,26px);border:1px solid #e8c88b55;background:linear-gradient(145deg,#121a2c,#20162a 60%,#102733);box-shadow:0 20px 55px #0006}
+#page-after-dark .nocturne-3d-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+#page-after-dark .nocturne-3d-heading h3{margin:0;color:#fff2df;font:400 clamp(24px,4vw,35px) Georgia,serif}
+#page-after-dark .nocturne-3d-heading p:last-child{margin:7px 0 0;color:#c6c4d0;font-size:11px}
+#page-after-dark .nocturne-3d-live{padding:9px 12px;border:1px solid #e8c88b88;color:#e8c88b;font-size:9px;font-weight:900;letter-spacing:.13em;white-space:nowrap}
+#page-after-dark .nocturne-3d-viewport{position:relative;height:clamp(260px,43vw,470px);overflow:hidden;border:1px solid #d9b78b66;background:radial-gradient(ellipse at 50% 55%,#53304c,#10172b 68%,#070b16);perspective:850px;isolation:isolate}
+#page-after-dark .nocturne-3d-camera{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+#page-after-dark .nocturne-3d-world{position:absolute;inset:0;overflow:hidden;transform-style:preserve-3d;background:linear-gradient(#101a30 0 48%,#21182a 48% 100%)}
+#page-after-dark .n3d-sky{position:absolute;inset:0 0 38%;background:radial-gradient(circle at 50% 38%,#f0a8b6 0 3%,#c57c9a 3.5% 8%,transparent 8.5%),linear-gradient(180deg,#101a34,#49304b 78%,#b06c82);transform:translateZ(-110px) scale(1.35)}
+#page-after-dark .n3d-moon{position:absolute;top:12%;left:calc(50% - 44px);width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff5dc,#f2b6bd 58%,#a96c9b);box-shadow:0 0 65px #f6b5ca99}
+#page-after-dark .n3d-stars{position:absolute;top:9%;left:8%;right:8%;color:#fff1d7;font-size:15px;letter-spacing:9px;text-shadow:0 0 13px #fff}
+#page-after-dark .n3d-skyline{position:absolute;bottom:0;left:-3%;width:106%;height:44%;background:repeating-linear-gradient(90deg,#0c1427 0 24px,#e8c88b 25px 26px,#111a30 27px 55px);clip-path:polygon(0 38%,7% 38%,7% 8%,14% 8%,14% 48%,21% 48%,21% 0,29% 0,29% 36%,37% 36%,37% 17%,45% 17%,45% 50%,53% 50%,53% 4%,61% 4%,61% 39%,70% 39%,70% 12%,78% 12%,78% 44%,87% 44%,87% 20%,95% 20%,95% 42%,100% 42%,100% 100%,0 100%);box-shadow:0 0 30px #e8c88b55}
+#page-after-dark .n3d-floor{position:absolute;left:-25%;right:-25%;bottom:-43%;height:90%;transform:rotateX(66deg);transform-origin:top center;background:repeating-linear-gradient(90deg,#272139 0 2px,#151a2b 2px 76px),repeating-linear-gradient(0deg,transparent 0 49px,#e8c88b55 50px 52px),linear-gradient(145deg,#31243a,#101a2b);box-shadow:inset 0 30px 65px #f3a8c044}
+#page-after-dark .n3d-back-wall{position:absolute;left:0;right:0;top:0;height:63%;border-bottom:4px solid #e8c88b88;background:linear-gradient(180deg,#1a2037aa,#53324a55);transform:translateZ(-95px)}
+#page-after-dark .n3d-left-wall,#page-after-dark .n3d-right-wall{position:absolute;top:0;bottom:0;width:26%;background:linear-gradient(90deg,#171b30,#57324c88,#172033);border:1px solid #e8c88b55}
+#page-after-dark .n3d-left-wall{left:-13%;transform:rotateY(48deg);transform-origin:right}
+#page-after-dark .n3d-right-wall{right:-13%;transform:rotateY(-48deg);transform-origin:left}
+#page-after-dark .n3d-dj-booth{position:absolute;left:50%;bottom:26%;width:clamp(130px,24vw,230px);height:65px;transform:translateX(-50%) translateZ(30px);display:grid;place-content:center;text-align:center;border:2px solid #e8c88b;background:linear-gradient(135deg,#3b2943,#101c30);box-shadow:0 0 35px #e89cc766;color:#f8dcae;font:17px Georgia,serif;letter-spacing:.18em}
+#page-after-dark .n3d-dj-booth i{margin-top:6px;color:#e99bc0;font:12px Arial}
+#page-after-dark .n3d-pillar{position:absolute;bottom:25%;width:22px;height:55%;border:1px solid #e8c88b99;background:linear-gradient(90deg,#172034,#e8c88b77,#171c31);box-shadow:0 0 25px #e8c88b44}
+#page-after-dark .n3d-pillar-a{left:19%;transform:translateZ(24px)}#page-after-dark .n3d-pillar-b{right:19%;transform:translateZ(24px)}
+#page-after-dark .n3d-lounge-seat{position:absolute;bottom:18%;width:105px;height:42px;border:2px solid #d99ab6;border-radius:12px 12px 5px 5px;background:linear-gradient(#a45c80,#38233d);box-shadow:0 13px 18px #0008;transform:skewY(-5deg) translateZ(45px)}
+#page-after-dark .n3d-seat-a{left:7%}.n3d-seat-b{right:7%;transform:skewY(5deg) translateZ(45px)!important}
+#page-after-dark .n3d-disco{position:absolute;top:13%;left:50%;width:42px;height:42px;border-radius:50%;transform:translateX(-50%) translateZ(60px);background:radial-gradient(circle at 30% 25%,white,#e8c88b 35%,#74627d 70%);box-shadow:0 0 42px #fff1c8}
+#page-after-dark .n3d-dancer{position:absolute;bottom:20%;width:20px;height:54px;border-radius:12px 12px 6px 6px;background:linear-gradient(#f0c2cf 0 20%,#47304e 21%);box-shadow:0 0 18px #ed9fc677;transform:translateZ(70px);animation:n3dMove 1.5s ease-in-out infinite alternate}
+#page-after-dark .n3d-dancer:before{content:"";position:absolute;top:-13px;left:4px;width:13px;height:13px;border-radius:50%;background:#e9c0b5}
+#page-after-dark .n3d-dancer:after{content:"";position:absolute;top:15px;left:-10px;width:39px;height:4px;border-radius:5px;background:#e9c0b5;transform:rotate(-20deg)}
+#page-after-dark .n3d-person-a{left:34%}#page-after-dark .n3d-person-b{right:32%;animation-delay:.4s;transform:scale(.82) translateZ(60px)}#page-after-dark .n3d-person-c{left:15%;animation-delay:.8s;transform:scale(.72) translateZ(30px)}
+@keyframes n3dMove{from{translate:0 0;rotate:-5deg}to{translate:0 -10px;rotate:7deg}}
+#page-after-dark .nocturne-3d-hud{position:absolute;z-index:2;left:12px;right:12px;bottom:10px;display:flex;justify-content:space-between;gap:10px;color:#f0d9bd;font-size:8px;font-weight:900;letter-spacing:.13em;text-shadow:0 2px 5px #000}
+#page-after-dark .nocturne-3d-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:12px 0 7px}
+#page-after-dark .nocturne-3d-controls button{min-height:40px;padding:10px 14px;border:1px solid #e8c88b77;background:#1b2538;color:#f5d9a8;font-size:9px;font-weight:900;letter-spacing:.08em;cursor:pointer}
+#page-after-dark .nocturne-3d-controls button:active{transform:scale(.97);background:#493047}
+#page-after-dark .nocturne-3d-note{margin:8px 0 0;color:#aeb4c1;font-size:10px;line-height:1.5}
+@media(max-width:500px){#page-after-dark .nocturne-3d-heading{align-items:flex-start;flex-direction:column}#page-after-dark .nocturne-3d-controls{display:grid;grid-template-columns:1fr 1fr}#page-after-dark .nocturne-3d-controls button:nth-child(2){grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){#page-after-dark .n3d-dancer{animation:none}#page-after-dark .nocturne-3d-camera{transition:none}}
