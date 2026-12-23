@@ -85,13 +85,35 @@ function build(){
  for(let i=0;i<4;i++){const x=bx-3+i*2;const seat=addMesh(new T.CylinderGeometry(.55,.6,.22,24),mat(0x7a3b69,.3,.25),x,.63,bz+2.1);addMesh(new T.CylinderGeometry(.09,.12,.72,16),gold,x,.28,bz+2.1);addMesh(new T.SphereGeometry(.52,20,12),mat(0x4c294c,.4,.2),x,1.08,bz+2.1);colliders.push({x,z:bz+2.1,rx:.65,rz:.65});}
  // Private lounge pods along the right wall
  for(let i=0;i<3;i++){const z=-8+i*8,x=14;box(3.6,.55,3.3,mat(0x38254b,.3,.35),x,.42,z,true);box(3.5,1.25,.35,mat(0x59345f,.3,.25),x,1.15,z-1.45);box(.35,1.05,2.6,gold,x-1.65,.95,z);box(.35,1.05,2.6,gold,x+1.65,.95,z);point(0xa985ff,1.5,6,x,2.8,z);}
- const privateLoungeSign=sign("PRIVATE LOUNGE","#e9d7ff",11.95,3.75,-7.5,6.8,1.15);privateLoungeSign.rotation.y=-Math.PI/2;
- // Warm, clearly visible lounge lighting and front-facing signage
- point(0xc49aff,3.2,13,11.4,3.1,-7.5);point(0xffb6e7,2.5,11,11.4,3.1,1.5);
- // Side photo alcove and VIP entry markers
- box(4.6,3.6,.25,wall,-16,1.8,-12);const flashLoungeSign=sign("FLASH LOUNGE","#ffd0ed",-15.78,3.55,-10.1,5.4,1.05);flashLoungeSign.rotation.y=Math.PI/2;point(0xff5ec4,3.1,12,-15.1,2.8,-10.1);
- // Brighter lounge furniture accents make both seating areas read clearly from the main floor
- for(const z of [-8,0,8]){box(2.7,.18,2.35,mat(0x9b5a91,.32,.32,0x351334),14,.82,z);box(2.45,.12,1.95,mat(0xd58abf,.38,.24,0x542044),14,1.03,z);point(0xc49aff,1.8,8,12.2,2.4,z);}
+ // PRIVATE LOUNGE: move the marquee to the open, room-facing edge so seating cannot hide it.
+ box(.2,1.95,7.4,mat(0x171126,.2,.72,0x32164a),10.85,3.85,-7.5);
+ box(.28,.09,7.55,gold,10.85,4.84,-7.5);box(.28,.09,7.55,gold,10.85,2.86,-7.5);
+ box(.28,1.95,.09,gold,10.85,3.85,-11.25);box(.28,1.95,.09,gold,10.85,3.85,-3.75);
+ const privateLoungeSign=sign("PRIVATE LOUNGE","#f4dcff",10.68,3.86,-7.5,6.9,1.22);privateLoungeSign.rotation.y=-Math.PI/2;
+ // FLASH LOUNGE: a matching illuminated marquee placed forward of the alcove wall.
+ box(.2,1.85,6.4,mat(0x211126,.2,.72,0x40112e),-13.55,3.65,-10.1);
+ box(.28,.09,6.55,mat(0xffc2e8,.2,.55,0x9a376f),-13.55,4.59,-10.1);box(.28,.09,6.55,mat(0xffc2e8,.2,.55,0x9a376f),-13.55,2.71,-10.1);
+ box(.28,1.85,.09,gold,-13.55,3.65,-13.35);box(.28,1.85,.09,gold,-13.55,3.65,-6.85);
+ const flashLoungeSign=sign("FLASH LOUNGE","#ffe0f3",-13.38,3.66,-10.1,5.9,1.08);flashLoungeSign.rotation.y=Math.PI/2;
+ // Softer, brighter hospitality lighting with a visible pool of light at each lounge entrance.
+ point(0xc49aff,4.8,16,10.1,3.6,-7.5);point(0xffb6e7,4.2,15,-13.1,3.5,-10.1);
+ point(0xb99aff,2.8,10,11.2,1.8,-7.5);point(0xff8fce,2.8,10,-12.6,1.8,-10.1);
+ // Lounge seating: low velvet sofas, luminous cushions, and gold-edged cocktail tables.
+ for(const z of [-8,0,8]){
+  box(2.8,.48,3.15,mat(0x382344,.3,.35,0x28102e),14,.48,z,true);
+  box(2.75,1.18,.42,mat(0x70416e,.34,.22,0x35112d),14,1.08,z-1.34,true);
+  box(.38,.82,2.65,gold,12.62,.8,z,true);box(.38,.82,2.65,gold,15.38,.8,z,true);
+  box(2.2,.16,1.95,mat(0xd58abf,.34,.2,0x57234c),14,1.14,z-.2);
+  const table=addMesh(new T.CylinderGeometry(.62,.68,.12,32),mat(0x211a30,.16,.85),11.25,.72,z);
+  addMesh(new T.CylinderGeometry(.08,.12,.7,16),gold,11.25,.36,z);
+  point(0xd7aaff,1.9,7,12.1,2.2,z);
+ }
+ // Flash Lounge photo alcove gets a welcoming, brighter seating nook.
+ box(2.8,.48,2.6,mat(0x48233f,.3,.3,0x32102c),-16,.48,-10,true);
+ box(2.7,1.12,.4,mat(0x8a3d70,.3,.2,0x4d163c),-16,1.05,-11.1,true);
+ box(.35,.8,2.25,gold,-17.35,.8,-10,true);box(.35,.8,2.25,gold,-14.65,.8,-10,true);
+ box(2.05,.14,1.6,mat(0xe59acb,.35,.18,0x6b2a55),-16,1.12,-10.1);
+ point(0xff80c8,3.8,12,-14.1,2.6,-10);point(0x79eaff,2.6,10,-17.5,2.4,-10);
  // Accent fixtures, ceiling constellations, and warm edge lighting
  for(let i=0;i<24;i++){const a=i*Math.PI*2/24,x=Math.cos(a)*19,z=Math.sin(a)*19;addMesh(new T.SphereGeometry(.11,10,8),new T.MeshBasicMaterial({color:vibeColors[vibe][i%4]}),x,7.8,z);}
  point(0xff5cbd,6.5,28,0,5,11);point(0x56dfff,5.5,26,0,4,1);point(0x9c78ff,4.8,24,12,4,-5);point(0xffd28a,3.8,22,-12,4,8);point(0x8cefff,4.2,24,0,6,-14);
