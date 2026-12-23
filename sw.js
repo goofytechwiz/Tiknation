@@ -3,7 +3,7 @@ const CORE = [
   "./",
   "./index.html",
   "./safety-handbook.html",
-  "./styles.css?v=20261216-bottom-nav-v2",
+  "./styles.css?v=nocturne-v1",
   "./magic-world.css?v=20261223-vip-lounge-v3",
   "./app.js?v=20261220-creator-network-live-v1",
   "./grand-stage-3d.js?v=20261221-dynamic-lights-v2",
