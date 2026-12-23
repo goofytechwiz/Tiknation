@@ -8,7 +8,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./tiknation-icon.svg">
   <link rel="stylesheet" href="./styles.css?v=20261216-bottom-nav-v2">
-  <link rel="stylesheet" href="./magic-world.css?v=20261223-vip-expansion-v1">
+  <link rel="stylesheet" href="./magic-world.css?v=20261223-vip-bright-v2">
   <title>TikNation — A World of Your Own</title>
 </head>
 <body>
@@ -1480,7 +1480,7 @@
  let loadStarted=false;
  function loadVenue(){
   if(loadStarted)return;loadStarted=true;
-  const script=document.createElement("script");script.src="./after-dark-3d.js?v=20261223-vip-expansion-v1";
+  const script=document.createElement("script");script.src="./after-dark-3d.js?v=20261223-vip-bright-v2";
   script.onload=function(){if(typeof window.startVipAfterDark3D!=="function"){if(status)status.textContent="The 3D room could not initialize. Please reload and try again.";return;}const room=document.getElementById("after-dark-room");if(window.__vipAfterDarkPendingStart||(room&&!room.classList.contains("hidden"))){window.__vipAfterDarkPendingStart=false;window.startVipAfterDark3D();}};
   script.onerror=function(){if(status)status.textContent="The venue controls could not load. Check your connection and reload.";};
   document.head.appendChild(script);
