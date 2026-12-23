@@ -25,6 +25,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check app.js
+          node --check after-dark-3d.js
           node --check sw.js
           node --check supabase-config.js
       - name: Validate app shell and PWA essentials
