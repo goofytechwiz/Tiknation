@@ -327,7 +327,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const pink=new THREE.PointLight(0xff5eb8,28,18);pink.position.set(-4,4,-3);scene.add(pink);
   const cyan=new THREE.PointLight(0x54dfff,24,18);cyan.position.set(5,4,-4);scene.add(cyan);
   const gold=mat(0xb99562,.32,.5),dark=mat(0x171a2d),wall=mat(0x27243a),floor=mat(0x25243a,.34,.25),velvet=mat(0x783b61),cream=mat(0xe8c88b,.3,.45);
-  addBox(26,.5,22,0,-.3,0,floor,true);
+  addBox(26,.5,22,0,-.3,0,floor);
   const grid=new THREE.GridHelper(24,24,0x9b7892,0x51415b);grid.position.y=-.02;scene.add(grid);
   // perimeter parapet leaves the skyline open above it
   addBox(26,1.5,.35,0,.45,-11,wall,true);addBox(26,1.5,.35,0,.45,11,wall,true);addBox(.35,1.5,22,-13,.45,0,wall,true);addBox(.35,1.5,22,13,.45,0,wall,true);
