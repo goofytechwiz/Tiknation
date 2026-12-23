@@ -1427,7 +1427,7 @@
  let loadStarted=false;
  function loadVenue(){
   if(loadStarted)return;loadStarted=true;
-  const script=document.createElement("script");script.src="./after-dark-3d.js?v=20261223-entrance-distance-v2";
+  const script=document.createElement("script");script.src="./after-dark-3d.js?v=20261223-entrance-distance-v3";
   script.onload=function(){if(typeof window.startVipAfterDark3D!=="function"){if(status)status.textContent="The 3D room could not initialize. Please reload and try again.";return;}const room=document.getElementById("after-dark-room");if(window.__vipAfterDarkPendingStart||(room&&!room.classList.contains("hidden"))){window.__vipAfterDarkPendingStart=false;window.startVipAfterDark3D();}};
   script.onerror=function(){if(status)status.textContent="The venue controls could not load. Check your connection and reload.";};
   document.head.appendChild(script);
