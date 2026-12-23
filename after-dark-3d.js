@@ -2,10 +2,10 @@
 (function(){
 "use strict";
 const page=document.getElementById("page-after-dark");
-const canvas=document.getElementById("after-dark-canvas");
-const host=document.getElementById("after-dark-world");
+const canvas=document.getElementById("nocturne-3d-canvas");
+const host=document.getElementById("nocturne-3d-viewport");
 const status=document.getElementById("after-dark-walk-status");
-if(!page||!canvas||!host)return;
+if(!page||!canvas||!host){console.error("VIP After Dark: required 3D elements are missing", {page:!!page,canvas:!!canvas,host:!!host});return;}
 if(!window.THREE){
  const say=function(message){if(status)status.textContent=message;const extra=document.getElementById("vip-expansion-status");if(extra)extra.textContent=message;};
  const world=document.getElementById("after-dark-world");
