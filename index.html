@@ -1419,15 +1419,15 @@
 (function(){
  const status=document.getElementById("after-dark-walk-status");
  const sources=[
+  "./vendor/three.min.js?v=0.159.0-local",
   "https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js",
   "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.159.0/three.min.js",
-  "https://unpkg.com/three@0.159.0/build/three.min.js",
-  "https://raw.githubusercontent.com/mrdoob/three.js/r159/build/three.min.js"
+  "https://unpkg.com/three@0.159.0/build/three.min.js"
  ];
  let loadStarted=false;
  function loadVenue(){
   if(loadStarted)return;loadStarted=true;
-  const script=document.createElement("script");script.src="./after-dark-3d.js?v=20261223-engine-fallback-v27";
+  const script=document.createElement("script");script.src="./after-dark-3d.js?v=20261223-self-hosted-engine-v28";
   script.onload=function(){if(typeof window.startVipAfterDark3D!=="function"){if(status)status.textContent="The 3D room could not initialize. Please reload and try again.";return;}const room=document.getElementById("after-dark-room");if(window.__vipAfterDarkPendingStart||(room&&!room.classList.contains("hidden"))){window.__vipAfterDarkPendingStart=false;window.startVipAfterDark3D();}};
   script.onerror=function(){if(status)status.textContent="The venue controls could not load. Check your connection and reload.";};
   document.head.appendChild(script);
