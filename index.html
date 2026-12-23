@@ -1418,17 +1418,28 @@
 /* Independent VIP After Dark loader — deliberately isolated from other worlds. */
 (function(){
  const status=document.getElementById("after-dark-walk-status");
- const sources=["https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js","https://unpkg.com/three@0.159.0/build/three.min.js"];
+ const sources=[
+  "https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.159.0/three.min.js",
+  "https://unpkg.com/three@0.159.0/build/three.min.js",
+  "https://raw.githubusercontent.com/mrdoob/three.js/r159/build/three.min.js"
+ ];
+ let loadStarted=false;
  function loadVenue(){
-  const script=document.createElement("script");script.src="./after-dark-3d.js?v=20261222-secret-vip-room-fix-v26";
+  if(loadStarted)return;loadStarted=true;
+  const script=document.createElement("script");script.src="./after-dark-3d.js?v=20261223-engine-fallback-v27";
   script.onload=function(){if(typeof window.startVipAfterDark3D!=="function"){if(status)status.textContent="The 3D room could not initialize. Please reload and try again.";return;}const room=document.getElementById("after-dark-room");if(window.__vipAfterDarkPendingStart||(room&&!room.classList.contains("hidden"))){window.__vipAfterDarkPendingStart=false;window.startVipAfterDark3D();}};
   script.onerror=function(){if(status)status.textContent="The venue controls could not load. Check your connection and reload.";};
   document.head.appendChild(script);
  }
  function loadThree(i){
   if(window.THREE){loadVenue();return;}
-  if(i>=sources.length){if(status)status.textContent="The 3D engine is unavailable right now. The age gate is still active; please try again when connected.";return;}
-  const script=document.createElement("script");script.src=sources[i];script.onload=function(){window.THREE?loadVenue():loadThree(i+1);};script.onerror=function(){script.remove();loadThree(i+1);};document.head.appendChild(script);
+  if(i>=sources.length){if(status)status.textContent="The 3D engine could not be reached from this browser. The venue is ready to retry when you reload.";return;}
+  const script=document.createElement("script");script.src=sources[i];script.async=true;
+  let settled=false;const timeout=setTimeout(function(){if(settled)return;settled=true;script.remove();loadThree(i+1);},9000);
+  script.onload=function(){if(settled)return;settled=true;clearTimeout(timeout);window.THREE?loadVenue():loadThree(i+1);};
+  script.onerror=function(){if(settled)return;settled=true;clearTimeout(timeout);script.remove();loadThree(i+1);};
+  document.head.appendChild(script);
  }
  loadThree(0);
 })();
