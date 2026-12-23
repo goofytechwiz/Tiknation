@@ -2575,3 +2575,31 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   .bottom-nav .nav-create span{font-size:23px;line-height:23px}
   .bottom-nav .nav-create small{font-size:8px;line-height:9px}
 }
+
+/* VIP After Dark: keep the destination and its 18+ invitation visible independently of the 3D engine. */
+#page-after-dark.active{display:block!important;visibility:visible!important;opacity:1!important;min-height:60vh}
+#page-after-dark .ad-new-shell{display:block!important;visibility:visible!important;opacity:1!important;min-height:60vh;color:#f8edf9}
+#page-after-dark .ad-new-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border:1px solid #ffffff22;border-radius:16px;background:linear-gradient(110deg,#24132f,#14213a);color:#f4c9e8;font-size:11px;font-weight:900;letter-spacing:.12em}
+#page-after-dark .ad-new-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;margin:18px 0;padding:clamp(22px,4vw,42px);border:1px solid #ffffff24;border-radius:26px;background:radial-gradient(circle at 80% 20%,#a7439155,transparent 38%),linear-gradient(125deg,#100f22,#2c1740 55%,#102b3b);box-shadow:0 18px 50px #130d2c33}
+#page-after-dark .ad-new-kicker{color:#ff9ed8;font-size:10px;font-weight:900;letter-spacing:.17em}
+#page-after-dark .ad-new-copy h1{margin:8px 0;font-size:clamp(3rem,10vw,6.8rem);line-height:.8;letter-spacing:-.07em;color:#fff;text-shadow:0 0 32px #ff70c777}
+#page-after-dark .ad-new-copy h1 em{font-style:normal;color:#ff9bd6}
+#page-after-dark .ad-new-lede{max-width:460px;color:#e2d5ee;line-height:1.65}
+#page-after-dark .ad-new-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#page-after-dark .ad-new-pills span{padding:8px 10px;border:1px solid #ffffff25;border-radius:999px;color:#f4d6ef;font-size:9px;font-weight:900;letter-spacing:.08em}
+#page-after-dark .ad-new-art{position:relative;display:grid;place-items:center;min-height:220px;overflow:hidden;border-radius:22px;background:radial-gradient(circle,#ffb6df33 0 8%,transparent 9%),radial-gradient(circle at 50% 50%,#8d54b866,transparent 55%),linear-gradient(145deg,#171a3c,#3d1d4b 55%,#102e42)}
+#page-after-dark .ad-new-moon{display:grid;place-items:center;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff3d2,#ff9ed4 48%,#906be8);box-shadow:0 0 70px #fa9ad899;color:#fff;font-size:44px}
+#page-after-dark .ad-new-art-caption{position:absolute;bottom:18px;color:#f4d7ef;font-size:9px;font-weight:900;letter-spacing:.16em}
+#page-after-dark .ad-new-gate{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;margin:18px 0;padding:22px;border:1px solid #f6b8df66;border-radius:22px;background:linear-gradient(115deg,#29132f,#171c37 58%,#12313b);box-shadow:0 16px 42px #170d2d44;color:#fff}
+#page-after-dark .ad-new-age{display:grid;place-items:center;width:68px;height:68px;border:2px solid #ff9bd6;border-radius:20px;color:#fff;font-size:31px;font-weight:950;box-shadow:0 0 24px #ff70c755}
+#page-after-dark .ad-new-age span{font-size:16px}
+#page-after-dark .ad-new-gate-copy h2{margin:3px 0 7px;color:#fff}
+#page-after-dark .ad-new-gate-copy p{margin:5px 0;color:#e4d8ed;line-height:1.5}
+#page-after-dark .ad-new-gate-copy small{color:#bdb0cc;font-size:10px}
+#page-after-dark #after-dark-enter{padding:14px 18px;border:0;border-radius:13px;background:linear-gradient(110deg,#ff77bd,#8d75e9);color:#fff;font-size:11px;font-weight:950;letter-spacing:.08em;box-shadow:0 8px 24px #e36ab955}
+#page-after-dark .after-dark-room.hidden,#page-after-dark .ad-new-gate.hidden{display:none!important}
+#page-after-dark .ad-new-venue-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 12px;color:#fff}
+#page-after-dark .ad-new-venue-head h2{color:#fff}
+#page-after-dark .after-dark-world{min-height:320px;border:1px solid #ffffff33;border-radius:20px;overflow:hidden;background:#090b18}
+#page-after-dark #after-dark-canvas{display:block;width:100%;height:100%;min-height:320px}
+@media(max-width:650px){#page-after-dark .ad-new-hero{grid-template-columns:1fr}#page-after-dark .ad-new-art{min-height:150px}#page-after-dark .ad-new-gate{grid-template-columns:auto 1fr}#page-after-dark #after-dark-enter{grid-column:1/-1;width:100%}}
