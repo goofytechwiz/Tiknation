@@ -30,11 +30,33 @@ function build(){
  box(4.4,.08,12,mat(0x711c4c,.86,.05),0,-.02,23.5);
  for(const x of [-7.2,7.2]){box(.28,2.8,.28,gold,x,1.05,25.5);point(x<0?0xff61c7:0x63eaff,1.4,7,x,2,25.5);}
  box(42,9,.8,wall,0,4.1,-22.7);box(.8,9,46,wall,-21,4.1,0);box(.8,9,46,wall,21,4.1,0);box(42,.7,46,wall,0,9,0);
- // New grand entrance: twin illuminated portal arches and runway
- for(const x of [-5.8,5.8]){box(.35,6,.55,gold,x,3,17.8);const glow=point(x<0?0xff55bd:0x5deaff,3.2,15,x,3.5,16.8);}
- box(11.9,.35,.65,gold,0,6,17.8);sign("THE GRAND REOPENING","#ffe2f5",0,4.9,17.3,10,1.4);
- const carpet=mat(0x711c4c,.86,.05);box(4.4,.08,10,carpet,0,.02,12.5);
- for(const x of [-2.45,2.45])for(const z of [9,12.5,16]){addMesh(new T.CylinderGeometry(.09,.14,1.1,16),gold,x,.55,z);addMesh(new T.SphereGeometry(.15,16,12),gold,x,1.17,z);point(x<0?0xff61c7:0x63eaff,1.1,5,x,1.2,z);}
+ // Grand VIP entrance: layered illuminated arch, glass wings, and a proper marquee
+ const archPath=new T.CatmullRomCurve3([
+  new T.Vector3(-6.15,.15,17.7),new T.Vector3(-6.15,3.6,17.7),
+  new T.Vector3(-5.75,5.35,17.7),new T.Vector3(-3.9,6.15,17.7),
+  new T.Vector3(0,6.35,17.7),new T.Vector3(3.9,6.15,17.7),
+  new T.Vector3(5.75,5.35,17.7),new T.Vector3(6.15,3.6,17.7),
+  new T.Vector3(6.15,.15,17.7)
+ ]);
+ const archGlow=addMesh(new T.TubeGeometry(archPath,72,.16,12,false),new T.MeshStandardMaterial({color:0xffb6e1,emissive:0xff3eae,emissiveIntensity:1.45,metalness:.55,roughness:.2}),0,0,0);
+ const innerArch=archPath.clone();innerArch.points.forEach(p=>{p.x*=.91;p.y=p.y*.91+.1;});
+ addMesh(new T.TubeGeometry(innerArch,72,.055,8,false),new T.MeshBasicMaterial({color:0x78edff}),0,0,0);
+ for(const x of [-6.35,6.35]){
+  box(.34,5.8,.65,gold,x,2.9,17.8);
+  box(1.1,3.8,.12,glass,x<0?-6.85:6.85,2.1,17.8);
+  point(x<0?0xff55bd:0x5deaff,4.2,17,x,3.5,16.5);
+  for(let y=.7;y<5.3;y+=.72){const jewel=addMesh(new T.SphereGeometry(.075,12,8),new T.MeshBasicMaterial({color:x<0?0xff8bce:0x76efff}),x,y,17.35);jewel.scale.set(1,1.5,1);}
+ }
+ // Wide dark glass marquee makes the venue name readable from the arrival court
+ box(12.5,1.72,.48,mat(0x100e22,.2,.78,0x24133c),0,6.25,17.45);
+ box(12.25,.07,.56,gold,0,7.12,17.42);
+ box(12.25,.07,.56,gold,0,5.38,17.42);
+ sign("VIP AFTER DARK","#ffe2f5",0,6.42,17.17,11.7,1.05);
+ sign("THE NIGHT STARTS HERE","#8cefff",0,5.72,17.16,8.4,.42);
+ const carpet=mat(0x711c4c,.86,.05);box(4.8,.09,11.5,carpet,0,-.005,23.2);
+ box(6.2,.18,1.1,gold,0,.02,17.4);
+ for(const x of [-2.6,2.6])for(const z of [18.8,21.2,23.6,26]){addMesh(new T.CylinderGeometry(.09,.14,1.1,16),gold,x,.55,z);addMesh(new T.SphereGeometry(.15,16,12),gold,x,1.17,z);point(x<0?0xff61c7:0x63eaff,1.1,5,x,1.2,z);}
+ for(const x of [-8.3,8.3]){box(.16,2.8,.16,gold,x,1.4,24.5);addMesh(new T.SphereGeometry(.24,16,12),new T.MeshBasicMaterial({color:x<0?0xff7acb:0x75edff}),x,2.95,24.5);point(x<0?0xff61c7:0x63eaff,2.4,8,x,2.8,24.5);}
  // Architectural light ribs and mezzanine ring
  for(let i=0;i<12;i++){const a=i*Math.PI/6,x=Math.cos(a)*17,z=Math.sin(a)*17;const rib=addMesh(new T.CylinderGeometry(.08,.08,7.8,10),gold,x,4.1,z);rib.rotation.z=Math.sin(a)*.12;rib.rotation.x=Math.cos(a)*.12;}
  const ring=addMesh(new T.TorusGeometry(15.6,.12,10,128),gold,0,6.1,-1.5);ring.rotation.x=Math.PI/2;
