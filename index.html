@@ -243,7 +243,7 @@
 <div class="ad-new-shell">
 <div class="ad-new-top"><span>✦ TIKNATION NIGHTLIFE</span><span>18+ · SEPARATE DESTINATION</span></div>
 <header class="ad-new-hero"><div class="ad-new-copy"><p class="ad-new-kicker">THE GRAND REOPENING · VIP AFTER DARK</p><h1>AFTER<br><em>DARK.</em></h1><p class="ad-new-lede">Step into a new nightlife world: a glowing grand entrance, a mirrored dance floor, the Velvet Bar, and a private lounge.</p><div class="ad-new-pills"><span>THE VELVET BAR</span><span>THE GRAND STAGE</span><span>THE LOUNGE</span></div></div><div class="ad-new-art" aria-hidden="true"><div class="ad-new-orbit orbit-one"></div><div class="ad-new-orbit orbit-two"></div><div class="ad-new-moon">✦</div><div class="ad-new-art-caption">WHERE THE NIGHT COMES ALIVE</div></div></header>
-<section class="ad-new-gate" id="after-dark-gate"><div class="ad-new-age">18<span>+</span></div><div class="ad-new-gate-copy"><p class="ad-new-kicker">YOUR INVITATION</p><h2>Your night starts here.</h2><p>Enter the virtual club, explore the new floor plan, and discover every corner. For adults aged 18 or older.</p><small>Prototype age declaration only — this does not verify identity or age.</small></div><button type="button" id="after-dark-enter">ENTER AFTER DARK <span>↗</span></button></section>
+<section class="ad-new-gate" id="after-dark-gate"><div class="ad-new-age">18<span>+</span></div><div class="ad-new-gate-copy"><p class="ad-new-kicker">ADULT ACCESS CHECK</p><h2>Before the night begins.</h2><p>Enter your date of birth to check whether you meet the 18+ age requirement.</p><label for="after-dark-dob">Date of birth</label><input id="after-dark-dob" type="date" autocomplete="bday" required><small id="after-dark-age-note">You must be 18 or older to enter. Your date is checked in this browser for this session.</small><p id="after-dark-age-error" role="alert" aria-live="assertive"></p></div><div class="ad-new-gate-actions"><button type="button" id="after-dark-enter">VERIFY AGE &amp; ENTER <span>↗</span></button><button type="button" id="after-dark-return" class="ad-new-return">RETURN TO TIKNATION</button></div></section>
 <div class="after-dark-room hidden" id="after-dark-room">
 <div class="ad-new-venue-head"><div><p class="ad-new-kicker">WELCOME TO YOUR NIGHT</p><h2>Welcome to the Grand Reopening.</h2></div><span class="ad-live-dot">NEW CLUB · WALKABLE 3D</span></div>
 <section class="ad-new-world" aria-label="Walkable 3D After Dark venue"><div class="ad-new-world-label"><span>MOVE · JOYSTICK OR WASD</span><span>DRAG TO LOOK</span></div><div id="after-dark-world" class="after-dark-world"><canvas id="after-dark-canvas" aria-label="Explore the After Dark venue in first person"></canvas></div><div class="ad-new-controls"><div class="after-dark-pad-wrap"><div id="after-dark-pad" class="after-dark-pad"><span id="after-dark-knob"></span></div><small>MOVE</small></div><div class="ad-new-action-buttons"><button type="button" id="after-dark-interact">✧ INTERACT</button><button type="button" id="after-dark-sound">♫ AMBIENCE</button></div></div><p id="after-dark-walk-status" class="after-dark-walk-status" role="status" aria-live="polite">Preparing your venue…</p></section>
@@ -251,7 +251,22 @@
 <section class="ad-new-mood"><div><p class="ad-new-kicker">SET THE MOOD</p><h3>What kind of night?</h3></div><div class="after-dark-vibes"><button type="button" data-vip-vibe="velvet" aria-pressed="true">Velvet</button><button type="button" data-vip-vibe="neon" aria-pressed="false">Neon</button><button type="button" data-vip-vibe="starlight" aria-pressed="false">Starlight</button></div><p id="after-dark-status" role="status">Velvet atmosphere selected.</p></section>
 <section class="ad-new-respect"><span>♡</span><div><strong>Good nights begin with respect.</strong><p>Consent, personal space and kindness come first. This is a visual prototype: live streams, real bookings, payments, music licensing and live moderation are not connected.</p></div></section>
 </div><p class="ad-new-footnote">18+ concept destination · prototype age declaration only · no real purchases or live performances are connected.</p></div></section>
-<script>(function(){const enter=document.getElementById("after-dark-enter"),gate=document.getElementById("after-dark-gate"),room=document.getElementById("after-dark-room");if(enter&&gate&&room)enter.addEventListener("click",function(){gate.classList.add("hidden");room.classList.remove("hidden");if(window.startVipAfterDark3D){window.startVipAfterDark3D();}else{window.__vipAfterDarkPendingStart=true;const s=document.getElementById("after-dark-walk-status");if(s)s.textContent="Opening the venue…";}});})();</script>
+<script>
+(function(){
+ const enter=document.getElementById("after-dark-enter"),gate=document.getElementById("after-dark-gate"),room=document.getElementById("after-dark-room"),dob=document.getElementById("after-dark-dob"),error=document.getElementById("after-dark-age-error"),back=document.getElementById("after-dark-return");
+ if(!enter||!gate||!room||!dob)return;
+ const today=new Date();dob.max=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
+ function ageOnToday(value){const birth=new Date(value+"T00:00:00");if(!value||Number.isNaN(birth.getTime())||birth>today)return -1;let age=today.getFullYear()-birth.getFullYear();if(today.getMonth()<birth.getMonth()||(today.getMonth()===birth.getMonth()&&today.getDate()<birth.getDate()))age--;return age;}
+ window.tikNationAfterDarkEnter=function(){
+  let approved=false;try{approved=sessionStorage.getItem("tiknation-after-dark-age-check")==="passed";}catch{}
+  if(!approved){const age=ageOnToday(dob.value);if(age<0){error.textContent="Please enter a valid date of birth.";dob.focus();return;}if(age<18){error.textContent="Access denied. VIP After Dark is only for people aged 18 or older. You cannot enter this destination.";room.classList.add("hidden");gate.classList.remove("hidden");return;}try{sessionStorage.setItem("tiknation-after-dark-age-check","passed");}catch{}}
+  error.textContent="";gate.classList.add("hidden");room.classList.remove("hidden");
+  if(window.startVipAfterDark3D){window.startVipAfterDark3D();}else{window.__vipAfterDarkPendingStart=true;const s=document.getElementById("after-dark-walk-status");if(s)s.textContent="Opening the venue…";}
+ };
+ enter.addEventListener("click",window.tikNationAfterDarkEnter);
+ back?.addEventListener("click",function(){const home=document.querySelector('[data-go="home"]');if(home)home.click();else{document.querySelectorAll("main .page").forEach(p=>p.classList.toggle("active",p.id==="page-home"));document.body.dataset.currentPage="home";window.scrollTo({top:0,behavior:"auto"});}});
+})();
+</script>
 <section class="page" id="page-live">
         <div class="page-intro"><p class="eyebrow">THE MOMENT IS YOURS</p><h1>Enter a <span>Live World.</span></h1><p class="subcopy">Discover the Live Worlds experience as it takes shape. Real broadcasts will appear here when streaming is connected.</p></div>
         <div class="notice"><span>✦</span><div><strong>Live streaming is in preview</strong><p>This lobby is a preview. Real broadcasts will appear here once video streaming is connected and the live safety checks are ready.</p></div></div>
@@ -1427,7 +1442,7 @@
  let loadStarted=false;
  function loadVenue(){
   if(loadStarted)return;loadStarted=true;
-  const script=document.createElement("script");script.src="./after-dark-3d.js?v=20261223-vip-entrance-v5";
+  const script=document.createElement("script");script.src="./after-dark-3d.js?v=20261223-age-gate-v6";
   script.onload=function(){if(typeof window.startVipAfterDark3D!=="function"){if(status)status.textContent="The 3D room could not initialize. Please reload and try again.";return;}const room=document.getElementById("after-dark-room");if(window.__vipAfterDarkPendingStart||(room&&!room.classList.contains("hidden"))){window.__vipAfterDarkPendingStart=false;window.startVipAfterDark3D();}};
   script.onerror=function(){if(status)status.textContent="The venue controls could not load. Check your connection and reload.";};
   document.head.appendChild(script);
