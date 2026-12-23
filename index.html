@@ -8,7 +8,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./tiknation-icon.svg">
   <link rel="stylesheet" href="./styles.css?v=20261216-bottom-nav-v2">
-  <link rel="stylesheet" href="./magic-world.css?v=20261223-grand-reopening-v1">
+  <link rel="stylesheet" href="./magic-world.css?v=20261223-vip-gate-grand-v1">
   <title>TikNation — A World of Your Own</title>
 </head>
 <body>
@@ -243,7 +243,31 @@
 <div class="ad-new-shell">
 <div class="ad-new-top"><span>✦ TIKNATION NIGHTLIFE</span><span>18+ · SEPARATE DESTINATION</span></div>
 <header class="ad-new-hero"><div class="ad-new-copy"><p class="ad-new-kicker">THE GRAND REOPENING · VIP AFTER DARK</p><h1>AFTER<br><em>DARK.</em></h1><p class="ad-new-lede">Step into a new nightlife world: a glowing grand entrance, a mirrored dance floor, the Velvet Bar, and a private lounge.</p><div class="ad-new-pills"><span>THE VELVET BAR</span><span>THE GRAND STAGE</span><span>THE LOUNGE</span></div></div><div class="ad-new-art" aria-hidden="true"><div class="ad-new-orbit orbit-one"></div><div class="ad-new-orbit orbit-two"></div><div class="ad-new-moon">✦</div><div class="ad-new-art-caption">WHERE THE NIGHT COMES ALIVE</div></div></header>
-<section class="ad-new-gate" id="after-dark-gate"><div class="ad-new-age">18<span>+</span></div><div class="ad-new-gate-copy"><p class="ad-new-kicker">ADULT ACCESS CHECK</p><h2>Before the night begins.</h2><p>Enter your date of birth to check whether you meet the 18+ age requirement.</p><label for="after-dark-dob">Date of birth</label><input id="after-dark-dob" type="date" autocomplete="bday" required><small id="after-dark-age-note">You must be 18 or older to enter. Your date is checked in this browser for this session.</small><p id="after-dark-age-error" role="alert" aria-live="assertive"></p></div><div class="ad-new-gate-actions"><button type="button" id="after-dark-enter">VERIFY AGE &amp; ENTER <span>↗</span></button><button type="button" id="after-dark-return" class="ad-new-return">RETURN TO TIKNATION</button></div></section>
+<section class="ad-new-gate ad-gate-grand" id="after-dark-gate" aria-labelledby="after-dark-gate-title">
+  <div class="ad-gate-stage-art" aria-hidden="true">
+    <div class="ad-gate-halo"></div><div class="ad-gate-ring ad-gate-ring-one"></div><div class="ad-gate-ring ad-gate-ring-two"></div>
+    <div class="ad-gate-emblem"><span>✦</span><strong>18<span>+</span></strong><small>AGE REQUIRED</small></div>
+    <div class="ad-gate-star star-one">✧</div><div class="ad-gate-star star-two">✦</div><div class="ad-gate-star star-three">✧</div>
+    <p>THE NIGHT IS YOURS TO DISCOVER</p>
+  </div>
+  <div class="ad-gate-main">
+    <div class="ad-gate-brand"><span class="ad-gate-brand-mark">✦</span><span>VIP <b>AFTER DARK</b></span><i>PRIVATE NIGHTLIFE DESTINATION</i></div>
+    <p class="ad-new-kicker">EXCLUSIVE ENTRY · ADULT ACCESS</p>
+    <h2 id="after-dark-gate-title">Your night <em>starts here.</em></h2>
+    <p class="ad-gate-intro">Before the doors open, we need to check that you meet the age requirement for this destination.</p>
+    <div class="ad-gate-form-panel">
+      <label for="after-dark-dob"><span>✧</span> DATE OF BIRTH</label>
+      <input id="after-dark-dob" type="date" autocomplete="bday" required aria-describedby="after-dark-age-note after-dark-age-error">
+      <small id="after-dark-age-note">You must be 18 or older to enter. Your date is checked in this browser for this session.</small>
+      <p id="after-dark-age-error" role="alert" aria-live="assertive"></p>
+    </div>
+    <div class="ad-new-gate-actions ad-gate-actions-grand">
+      <button type="button" id="after-dark-enter">VERIFY AGE &amp; ENTER THE NIGHT <span>↗</span></button>
+      <button type="button" id="after-dark-return" class="ad-new-return">← RETURN TO TIKNATION</button>
+    </div>
+    <div class="ad-gate-assurance"><span>◈</span><span>18+ ONLY</span><i></i><span>RESPECT FIRST</span><i></i><span>SEPARATE DESTINATION</span></div>
+  </div>
+</section>
 <div class="after-dark-room hidden" id="after-dark-room">
 <div class="ad-new-venue-head"><div><p class="ad-new-kicker">WELCOME TO YOUR NIGHT</p><h2>Welcome to the Grand Reopening.</h2></div><span class="ad-live-dot">NEW CLUB · WALKABLE 3D</span></div>
 <section class="ad-new-world" aria-label="Walkable 3D After Dark venue"><div class="ad-new-world-label"><span>MOVE · JOYSTICK OR WASD</span><span>DRAG TO LOOK</span></div><div id="after-dark-world" class="after-dark-world"><canvas id="after-dark-canvas" aria-label="Explore the After Dark venue in first person"></canvas></div><div class="ad-new-controls"><div class="after-dark-pad-wrap"><div id="after-dark-pad" class="after-dark-pad"><span id="after-dark-knob"></span></div><small>MOVE</small></div><div class="ad-new-action-buttons"><button type="button" id="after-dark-interact">✧ INTERACT</button><button type="button" id="after-dark-sound">♫ AMBIENCE</button></div></div><p id="after-dark-walk-status" class="after-dark-walk-status" role="status" aria-live="polite">Preparing your venue…</p></section>
