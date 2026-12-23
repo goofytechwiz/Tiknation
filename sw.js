@@ -1,4 +1,4 @@
-const CACHE = "tiknation-shell-v235";
+const CACHE = "tiknation-shell-v236";
 const CORE = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const CORE = [
   "./magic-world.css?v=20261223-vip-lounge-v3",
   "./app.js?v=20261220-creator-network-live-v1",
   "./grand-stage-3d.js?v=20261221-dynamic-lights-v2",
+  "./after-dark-3d.js?v=20261223-vip-canvas-bindings-v2",
   "./supabase-config.js",
   "./vendor/supabase.js?v=20261213-global-name-fix",
   "./manifest.json",
