@@ -1480,7 +1480,7 @@
  let loadStarted=false;
  function loadVenue(){
   if(loadStarted)return;loadStarted=true;
-  const script=document.createElement("script");script.src="./after-dark-3d.js?v=20261223-vip-lounges-forward-v1";
+  const script=document.createElement("script");script.src="./after-dark-3d.js?v=20261223-vip-dance-stable-v2";
   script.onload=function(){if(typeof window.startVipAfterDark3D!=="function"){if(status)status.textContent="The 3D room could not initialize. Please reload and try again.";return;}const room=document.getElementById("after-dark-room");if(window.__vipAfterDarkPendingStart||(room&&!room.classList.contains("hidden"))){window.__vipAfterDarkPendingStart=false;window.startVipAfterDark3D();}};
   script.onerror=function(){if(status)status.textContent="The venue controls could not load. Check your connection and reload.";};
   document.head.appendChild(script);
@@ -1505,7 +1505,10 @@ document.addEventListener("click",function(event){
  if(!trigger)return;
  const page=document.getElementById("page-after-dark");
  if(!page)return;
+ event.preventDefault();
+ event.stopImmediatePropagation();
  document.querySelectorAll("main .page").forEach(function(section){section.classList.toggle("active",section===page)});
+ document.querySelectorAll("[data-page]").forEach(function(button){button.classList.remove("active");button.removeAttribute("aria-current")});
  document.body.dataset.currentPage="after-dark";
  window.scrollTo({top:0,behavior:"auto"});
 },true);
