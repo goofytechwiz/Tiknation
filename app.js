@@ -1090,6 +1090,7 @@ function initializeSupabase() {
         creatorPortfolioError = "";
       }
       updateAccountUI();
+      window.refreshTikNationVipAgeGate?.();
       if (document.body.dataset.currentPage === "creator-network") Promise.resolve().then(loadCreatorNetwork);
       if (session?.user) {
         Promise.resolve().then(async () => {
