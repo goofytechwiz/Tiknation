@@ -252,13 +252,14 @@
     </div>
     <div class="nocturne-hero-art" aria-hidden="true"><div class="nocturne-sun"></div><div class="nocturne-city city-back"></div><div class="nocturne-city city-front"></div><div class="nocturne-art-label">AFTER DARK<br><small>THE CITY IS YOURS</small></div></div>
   </header>
-  <section class="nocturne-entry" id="after-dark-gate">
-    <div class="nocturne-entry-mark"><span>✦</span><strong>18<sup>+</sup></strong><small>ADULT ACCESS</small></div>
-    <div class="nocturne-entry-copy"><p class="nocturne-eyebrow">BEFORE THE NIGHT BEGINS</p><h2>May we check your age?</h2><p>VIP After Dark is an adults-only destination. Enter your date of birth to continue.</p>
-      <label for="after-dark-dob">DATE OF BIRTH</label><input id="after-dark-dob" type="date" autocomplete="bday">
-      <small id="after-dark-age-note">You must be 18 or older. This prototype checks your declaration in this browser only; it is not verified age assurance.</small>
+  <section class="nocturne-entry nocturne-verification-locked" id="after-dark-gate">
+    <div class="nocturne-entry-mark"><span>✦</span><strong>18<sup>+</sup></strong><small>VERIFIED ACCESS ONLY</small></div>
+    <div class="nocturne-entry-copy"><p class="nocturne-eyebrow">A SAFER NIGHT STARTS HERE</p><h2>Age verification is required.</h2>
+      <p>VIP After Dark is reserved for adults aged 18 and older. A date-of-birth field or an “I'm 18” button is not proof of age, so we will not use either as permission to enter.</p>
+      <div class="nocturne-verification-status" role="status"><strong>🔒 Entrance temporarily locked</strong><span>Secure third-party age verification has not yet been connected. The venue will remain closed until it can confirm an adult account.</span></div>
       <p id="after-dark-age-error" class="nocturne-error" role="alert" aria-live="assertive"></p>
-      <div class="nocturne-entry-actions"><button type="button" id="after-dark-enter" class="nocturne-primary">ENTER THE NOCTURNE ↗</button><button type="button" id="after-dark-return" class="nocturne-quiet">← BACK TO TIKNATION</button></div>
+      <div class="nocturne-entry-actions"><button type="button" id="after-dark-enter" class="nocturne-primary" disabled aria-disabled="true">VERIFICATION NOT AVAILABLE</button><button type="button" id="after-dark-return" class="nocturne-quiet">← BACK TO TIKNATION</button></div>
+      <small class="nocturne-privacy-note">TikNation will not ask you to upload an identity document into this page. Any future verification must use a vetted provider, transmit only the minimum age-confirmation result, and protect verification data.</small>
     </div>
   </section>
   <div id="after-dark-room" class="nocturne-room hidden">
@@ -290,11 +291,13 @@
 </div>
 <script>
 (function(){
- const $=id=>document.getElementById(id),enter=$("after-dark-enter"),gate=$("after-dark-gate"),room=$("after-dark-room"),dob=$("after-dark-dob"),error=$("after-dark-age-error");
- if(!enter||!gate||!room||!dob)return;
- const today=new Date();dob.max=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
- function age(value){if(!value)return -1;const d=new Date(value+"T00:00:00");if(Number.isNaN(d.getTime())||d>today)return -1;let n=today.getFullYear()-d.getFullYear();if(today.getMonth()<d.getMonth()||(today.getMonth()===d.getMonth()&&today.getDate()<d.getDate()))n--;return n;}
- function enterVenue(){let ok=false;try{ok=sessionStorage.getItem("tiknation-after-dark-age-check")==="passed";}catch(e){}if(!ok){const n=age(dob.value);if(n<0){error.textContent="Please enter a valid date of birth.";dob.focus();return;}if(n<18){error.textContent="Access denied. This destination is for adults aged 18 or older.";return;}try{sessionStorage.setItem("tiknation-after-dark-age-check","passed");}catch(e){}}error.textContent="";gate.classList.add("hidden");room.classList.remove("hidden");window.dispatchEvent(new Event("nocturne:venue-entered"));room.scrollIntoView({behavior:"smooth",block:"start"});}
+ const $=id=>document.getElementById(id),enter=$("after-dark-enter"),gate=$("after-dark-gate"),room=$("after-dark-room"),error=$("after-dark-age-error");
+ if(!enter||!gate||!room)return;
+ // Fail closed: browser storage, a typed birth date, or a button click is never age verification.
+ // Only a future server-validated third-party verification flow may unlock this venue.
+ room.classList.add("hidden");
+ gate.classList.remove("hidden");
+ function enterVenue(){if(error)error.textContent="The secure age-verification service is not connected yet. VIP After Dark remains locked.";return false;}
  enter.addEventListener("click",enterVenue);
  $("after-dark-return")?.addEventListener("click",()=>{const home=document.querySelector('[data-go="home"]');if(home)home.click();else{document.querySelectorAll("main .page").forEach(p=>p.classList.toggle("active",p.id==="page-home"));}});
  let dancing=false;function dance(on){dancing=on;$("nocturne-dance-floor").classList.toggle("is-dancing",on);$("after-dark-sit-dance").textContent=on?"♫ DANCING · STOP":"♫ START DANCING";$("after-dark-walk-status").textContent=on?"Dance floor activated. Enjoy the rhythm!":"Dance paused. Take a breath."; }
