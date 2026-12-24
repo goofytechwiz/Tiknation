@@ -1478,3 +1478,10 @@ dialog{background:linear-gradient(145deg,#fff,#fff6fb 55%,#f0fbff)!important;bor
  #page-after-dark .ad-new-venue-head{margin-top:18px}
  #page-after-dark .ad-new-controls{bottom:18px}
 }
+
+/* VIP After Dark: fail-closed age verification notice */
+.nocturne-verification-locked .nocturne-verification-status{display:grid;gap:.45rem;margin:1rem 0;padding:1rem 1.1rem;border:1px solid rgba(255,190,220,.32);border-radius:16px;background:linear-gradient(135deg,rgba(55,30,65,.88),rgba(20,26,48,.92));color:#fff;}
+.nocturne-verification-locked .nocturne-verification-status strong{color:#ffd4e9;letter-spacing:.04em;}
+.nocturne-verification-locked .nocturne-verification-status span,.nocturne-verification-locked .nocturne-privacy-note{color:rgba(255,255,255,.78);line-height:1.55;}
+.nocturne-verification-locked #after-dark-enter:disabled{opacity:.58;cursor:not-allowed;filter:saturate(.45);}
+.nocturne-verification-locked .nocturne-privacy-note{display:block;margin-top:1rem;max-width:64ch;}
