@@ -2932,3 +2932,104 @@ if(new URLSearchParams(location.search).get("dreamboard")==="1"){go("dreamboard"
  root.querySelectorAll("[data-realm-effect]").forEach(button=>button.addEventListener("click",()=>{const key=button.dataset.realmEffect,on=button.getAttribute("aria-pressed")!=="true";button.setAttribute("aria-pressed",String(on));root.dataset[key]=on?"on":"off";mix.textContent=key.charAt(0).toUpperCase()+key.slice(1)+(on?" enabled.":" softened.");}));
  status.textContent="Ready to explore";root.dataset.sparkles="on";root.dataset.aurora="on";root.dataset.fog="on";root.dataset.lights="on";
 })();
+
+
+/* VIP After Dark — provider-backed 18+ verification */
+(function initVipAgeVerification(){
+  const gate=document.getElementById("after-dark-gate");
+  const room=document.getElementById("after-dark-room");
+  const button=document.getElementById("after-dark-enter");
+  const statusLine=gate?.querySelector(".nocturne-verification-status span");
+  const errorLine=document.getElementById("after-dark-age-error");
+  if(!gate||!room||!button)return;
+  function showLocked(message){
+    room.classList.add("hidden");gate.classList.remove("hidden");
+    if(message&&statusLine)statusLine.textContent=message;
+  }
+  function showVerified(){
+    gate.classList.add("hidden");room.classList.remove("hidden");
+    if(errorLine)errorLine.textContent="";
+    window.dispatchEvent(new CustomEvent("nocturne:venue-entered"));
+  }
+  async function currentSignedInUser(){
+    if(!supabaseClient)return null;
+    try{
+      const result=await supabaseClient.auth.getUser();
+      currentUser=result.data?.user||null;
+      return currentUser;
+    }catch{return null;}
+  }
+  async function refreshGate(){
+    const user=await currentSignedInUser();
+    if(!user){
+      showLocked("Sign in to your TikNation account before starting secure age verification.");
+      button.disabled=false;button.textContent="SIGN IN TO VERIFY AGE";
+      return;
+    }
+    try{
+      const result=await supabaseClient.functions.invoke("tiknation-vip-age-verification",{body:{action:"status"}});
+      if(result.error||!result.data){
+        showLocked("The secure verification service could not be reached. VIP access remains locked.");
+        button.disabled=true;button.textContent="VERIFICATION UNAVAILABLE";return;
+      }
+      if(result.data.verified){showVerified();return;}
+      if(!result.data.provider_ready){
+        showLocked("The secure verification provider still needs to be connected by TikNation. No date-of-birth or self-declaration bypass is available.");
+        button.disabled=true;button.textContent="VERIFICATION SETUP INCOMPLETE";return;
+      }
+      showLocked("Use Yoti's secure verification page. TikNation receives only the provider's 18+ pass/fail result.");
+      button.disabled=false;button.textContent="VERIFY AGE WITH YOTI";
+      if(result.data.status==="failed"&&errorLine)errorLine.textContent="The last verification did not pass. You can start a new verification attempt.";
+    }catch{
+      showLocked("The secure verification service could not be reached. VIP access remains locked.");
+      button.disabled=true;button.textContent="VERIFICATION UNAVAILABLE";
+    }
+  }
+  async function startVerification(){
+    const user=await currentSignedInUser();
+    if(!user){
+      if(errorLine)errorLine.textContent="Please sign in to TikNation before verifying your age.";
+      document.getElementById("auth-open")?.click();return false;
+    }
+    button.disabled=true;button.textContent="CONNECTING TO YOTI…";
+    if(errorLine)errorLine.textContent="";
+    try{
+      const result=await supabaseClient.functions.invoke("tiknation-vip-age-verification",{body:{action:"create"}});
+      if(result.error||!result.data?.sessionUrl){
+        if(errorLine)errorLine.textContent=result.data?.error||"Age verification could not start. Please try again later.";
+        await refreshGate();return false;
+      }
+      window.location.assign(result.data.sessionUrl);return true;
+    }catch{
+      if(errorLine)errorLine.textContent="Age verification could not start. Your VIP access remains locked.";
+      await refreshGate();return false;
+    }
+  }
+  window.tikNationAfterDarkEnter=startVerification;
+  window.refreshTikNationVipAgeGate=refreshGate;
+  async function handleProviderReturn(){
+    const url=new URL(window.location.href);
+    const sessionId=url.searchParams.get("sessionId");
+    const returning=url.searchParams.get("age_verification")==="return";
+    if(!returning)return;
+    url.searchParams.delete("sessionId");url.searchParams.delete("age_verification");
+    window.history.replaceState({},document.title,url.pathname+url.search+url.hash);
+    await accountSdkReady;
+    const user=await currentSignedInUser();
+    if(!user){showLocked("Sign in to the same TikNation account you used before verification. Your VIP access remains locked.");return;}
+    if(!sessionId){await refreshGate();return;}
+    button.disabled=true;button.textContent="CONFIRMING YOUR AGE…";
+    if(statusLine)statusLine.textContent="Checking the verification result securely with the provider.";
+    try{
+      const result=await supabaseClient.functions.invoke("tiknation-vip-age-verification",{body:{action:"complete",session_id:sessionId}});
+      if(result.data?.verified){showVerified();return;}
+      if(errorLine)errorLine.textContent=result.data?.error||"Your result is not ready yet. Please wait a moment and try checking again.";
+      await refreshGate();
+    }catch{
+      if(errorLine)errorLine.textContent="We couldn't confirm the result. VIP access remains locked.";
+      await refreshGate();
+    }
+  }
+  accountSdkReady.then(async()=>{await handleProviderReturn();if(!new URL(window.location.href).searchParams.has("age_verification"))await refreshGate();});
+  window.addEventListener("tiknation:account-ready",refreshGate);
+})();
