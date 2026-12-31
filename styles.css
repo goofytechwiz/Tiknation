@@ -2826,3 +2826,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .ka-academy-bottom-note strong{font:700 15px 'Space Grotesk';color:#302b49}.ka-academy-bottom-note p{font-size:11px;line-height:1.6;color:#69667d}
 @media(max-width:680px){.ka-academy-hero{grid-template-columns:1fr}.ka-academy-hero-art{min-height:190px}.ka-academy-progress{grid-template-columns:1fr}.ka-academy-progress-meter{grid-row:2}.ka-academy-memory-panel{grid-template-columns:1fr}.ka-academy-memory-art{min-height:170px}.ka-academy-community-grid{grid-template-columns:1fr}.ka-academy-community-grid p{min-height:0}}
 @media(max-width:440px){.ka-academy-department-grid,.ka-academy-lesson-grid{grid-template-columns:1fr}.ka-academy-department.community{grid-column:auto}}
+
+.ka-academy-lesson-guide{margin:12px 0 2px;border-top:1px solid #eee8f2;padding-top:10px}
+.ka-academy-lesson-guide summary{cursor:pointer;list-style:none;color:#78619f;font-size:10px;font-weight:900;letter-spacing:.3px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0}
+.ka-academy-lesson-guide summary::-webkit-details-marker{display:none}
+.ka-academy-lesson-guide summary::after{content:"＋";font-size:15px;color:#4c9f97}
+.ka-academy-lesson-guide[open] summary::after{content:"−"}
+.ka-academy-lesson-guide>div{padding:7px 0 3px}
+.ka-academy-lesson-guide h4{font:700 12px 'Space Grotesk';color:#3a3154;margin:12px 0 5px}
+.ka-academy-lesson-guide p,.ka-academy-lesson-guide li{font-size:10px;line-height:1.7;color:#69667d}
+.ka-academy-lesson-guide ol{padding-left:18px}
+.ka-academy-lesson-guide .ka-academy-check{padding:10px;border-radius:10px;background:#f5f0fb;color:#54436e}
+.ka-academy-lesson-guide .ka-academy-check em{font-style:normal}
