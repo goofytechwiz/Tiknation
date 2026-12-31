@@ -256,10 +256,10 @@
     <div class="nocturne-entry-mark"><span>✦</span><strong>18<sup>+</sup></strong><small>VERIFIED ACCESS ONLY</small></div>
     <div class="nocturne-entry-copy"><p class="nocturne-eyebrow">A SAFER NIGHT STARTS HERE</p><h2>Age verification is required.</h2>
       <p>VIP After Dark is reserved for adults aged 18 and older. A date-of-birth field or an “I'm 18” button is not proof of age, so we will not use either as permission to enter.</p>
-      <div class="nocturne-verification-status" role="status"><strong>🔒 Entrance temporarily locked</strong><span>Secure third-party age verification has not yet been connected. The venue will remain closed until it can confirm an adult account.</span></div>
+      <div class="nocturne-verification-status" role="status"><strong>🔒 Entrance temporarily locked</strong><span>Age verification is not connected yet. TikNation will cover the cost only after the platform earns enough revenue to fund it. Members will never be charged, and no personal spending is required.</span></div>
       <p id="after-dark-age-error" class="nocturne-error" role="alert" aria-live="assertive"></p>
-      <div class="nocturne-entry-actions"><button type="button" id="after-dark-enter" class="nocturne-primary">SIGN IN TO VERIFY AGE</button><button type="button" id="after-dark-return" class="nocturne-quiet">← BACK TO TIKNATION</button></div>
-      <small class="nocturne-privacy-note">TikNation will not ask you to upload an identity document into this page. Any future verification must use a vetted provider, transmit only the minimum age-confirmation result, and protect verification data.</small>
+      <div class="nocturne-entry-actions"><button type="button" id="after-dark-enter" class="nocturne-primary" disabled aria-disabled="true">VIP ACCESS COMING SOON</button><button type="button" id="after-dark-return" class="nocturne-quiet">← BACK TO TIKNATION</button></div>
+      <small class="nocturne-privacy-note">TikNation will not ask members to pay for age verification or upload identity documents into this page. Before VIP opens, we will choose a vetted provider, confirm its costs, and protect verification data.</small>
     </div>
   </section>
   <div id="after-dark-room" class="nocturne-room hidden">
@@ -1350,7 +1350,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 
 
 
-<script src="./app.js?v=20261223-yoti-vip-age-v2"></script>
+<script src="./app.js?v=20261230-self-funded-age-gate-v1"></script>
 <script>
 /* Independent sign-in fallback: used only if app.js failed before binding auth. */
 (function () {
