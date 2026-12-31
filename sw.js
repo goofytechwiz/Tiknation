@@ -1,9 +1,9 @@
-const CACHE = "tiknation-shell-v246";
+const CACHE = "tiknation-shell-v247";
 const CORE = [
   "./",
   "./index.html",
   "./safety-handbook.html",
-  "./styles.css?v=nocturne-walkable-3d",
+  "./styles.css?v=20261230-supporter-preview-v1",
   "./magic-world.css?v=20261223-age-verification-lock-v1",
   "./app.js?v=20261230-self-funded-age-gate-v1",
   "./grand-stage-3d.js?v=20261221-dynamic-lights-v2",
