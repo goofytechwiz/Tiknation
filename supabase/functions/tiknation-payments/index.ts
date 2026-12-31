@@ -65,7 +65,7 @@ Deno.serve(async (req: Request) => {
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
   const key = stripeKey();
-  if (!supabaseUrl || !anonKey || !serviceKey || !key) {
+  if (!supabaseUrl || !anonKey || !serviceKey) {
     return json({ error: "TikNation payments are not configured yet. No payment has been taken." }, 503);
   }
 
@@ -148,6 +148,12 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
+    if (body.action === "status") {
+      const priceId = Deno.env.get("STRIPE_SUPPORTER_PRICE_ID") ?? "";
+      const webhookSecret = Deno.env.get("STRIPE_WEBHOOK_SECRET") ?? "";
+      return json({ configured: Boolean(key && priceId.startsWith("price_") && webhookSecret), test_mode: Boolean(key && key.startsWith("sk_test_")), live_mode_enabled: Deno.env.get("STRIPE_LIVE_MODE_ENABLED") === "true" });
+    }
+    if (!key) return json({ error: "TikNation payments are not configured yet. No payment has been taken." }, 503);
     if (body.action === "checkout") {
       const priceId = Deno.env.get("STRIPE_SUPPORTER_PRICE_ID") ?? "";
       if (!priceId.startsWith("price_")) return json({ error: "Supporter checkout is not configured yet. No payment has been taken." }, 503);
