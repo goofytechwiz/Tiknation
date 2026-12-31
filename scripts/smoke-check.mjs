@@ -37,6 +37,8 @@ assert.doesNotMatch(profileStats, /<strong>\s*\d+\s*<\/strong>/, "Profile statis
 
 const app = await readFile(new URL("app.js", root), "utf8");
 const academyRuntime = await readFile(new URL("kaevoryn-academy.js", root), "utf8");
+const academyVideoRuntime = await readFile(new URL("kaevoryn-video.js", root), "utf8");
+const academyCss = await readFile(new URL("kaevoryn-academy.css", root), "utf8");
 assert.doesNotMatch(app, /(?<!\$)\$\([^)]*\)\.forEach/g, "Collection iteration must use the all-matches selector ($$), not the single-element selector ($)");
 assert.doesNotMatch(app, /\[\.\.\.\s*\$\(/g, "Spread iteration must use the all-matches selector ($$), not the single-element selector ($)");
 assert.ok(app.includes('else if (currentUser)') && app.includes('Profile unavailable'), "Signed-in users without a loaded profile must not be shown the demo profile");
@@ -56,6 +58,14 @@ assert.ok(academyRuntime.includes("tiknation-kaevoryn-academy-progress-v1"), "Ac
 assert.ok(academyRuntime.includes('guestKey + ":" + user.id'), "Signed-in Academy progress must be scoped to each account");
 assert.ok(academyRuntime.includes("syncGuestProgress"), "Learners must be able to explicitly transfer guest progress to their account");
 assert.ok(academyRuntime.includes("academy_lesson_progress"), "Academy progress must sync through the secured database");
+assert.ok(academyRuntime.includes("ka-academy-room-open"), "Academy classroom must notify the live video client when a room opens");
+assert.ok(academyVideoRuntime.includes("RTCPeerConnection") && academyVideoRuntime.includes("getUserMedia"), "Academy must provide browser-based live video and microphone access");
+assert.ok(academyVideoRuntime.includes("academy_video_signals") && academyVideoRuntime.includes("Leave video"), "Academy video must use the protected signaling table and provide a leave control");
+assert.ok(academyCss.includes(".ka-video-panel") && html.includes("kaevoryn-video.js"), "Academy live video controls and client script must be included in the app shell");
+const academyVideoMigration = await readFile(new URL("supabase/migrations/20261231232415_academy_video_classroom_signaling.sql", root), "utf8");
+assert.match(academyVideoMigration, /enable row level security/i, "Academy video signaling must enforce row-level security");
+assert.match(academyVideoMigration, /academy_enrollments/i, "Only workshop members may access Academy video signaling");
+assert.match(academyVideoMigration, /supabase_realtime add table/i, "Academy video signaling must be published to Realtime");
 assert.ok(academyRuntime.includes("loadInstructors") && academyRuntime.includes("academy_instructors"), "Academy must display its approved instructor directory");
 assert.ok(academyRuntime.includes("data-ka-leave") && academyRuntime.includes('.from("academy_enrollments").delete()'), "Learners must be able to leave a workshop enrollment.");
 assert.ok(academyRuntime.includes('row.user_id===user?.id?"You":"Participant"') && academyRuntime.includes("textContent=row.body"), "Classroom messages must identify the sender without rendering untrusted HTML");
