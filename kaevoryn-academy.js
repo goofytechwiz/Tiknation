@@ -107,7 +107,7 @@
   async function loadAdmin(){
     const {data:staff,error}=await client.from("academy_staff").select("role").eq("user_id",user.id).maybeSingle();
     if(error)throw error;
-    if(!staff)return;
+    $("#ka-academy-claim-staff")?.classList.toggle("hidden",!!staff);\n    if(!staff)return;
     $("#ka-academy-admin").classList.remove("hidden");
     const {data:apps,error:appError}=await client.from("academy_instructor_applications").select("id,user_id,display_name,expertise,teaching_statement,portfolio_url,status,created_at").eq("status","pending").order("created_at",{ascending:true});
     if(appError)throw appError;
