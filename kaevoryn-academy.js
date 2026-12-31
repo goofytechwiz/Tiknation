@@ -4,7 +4,7 @@
   const $ = (s, root=document) => root.querySelector(s);
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const lessonIds = ["memory","archive","ai","privacy","story","everyday"];
-  const localKey = "tiknation-kaevoryn-academy-progress-v1";
+  const guestKey = "tiknation-kaevoryn-academy-progress-v1";\n  const localKey = () => user ? guestKey + ":" + user.id : guestKey;
   let client = null, user = null, activeWorkshop = null, channel = null, authBound = false;
   const root = () => $("#ka-academy-live");
   const say = (message, error=false) => { const el=$("#ka-academy-live-status"); if(el){el.textContent=message;el.classList.toggle("is-error",error);} };
@@ -12,8 +12,8 @@
     client = client || window.__TIKNATION_SUPABASE_CLIENT || null;
     return client;
   }
-  function readLocal(){try{const v=JSON.parse(localStorage.getItem(localKey)||"[]");return Array.isArray(v)?v.filter(x=>lessonIds.includes(x)):[]}catch{return []}}
-  function writeLocal(v){try{localStorage.setItem(localKey,JSON.stringify([...new Set(v)]));window.TikNationKaevorynAcademyRefresh?.()}catch{}}
+  function readLocal(){try{const v=JSON.parse(localStorage.getItem(localKey())||"[]");return Array.isArray(v)?v.filter(x=>lessonIds.includes(x)):[]}catch{return []}}
+  function writeLocal(v){try{localStorage.setItem(localKey(),JSON.stringify([...new Set(v)]));window.TikNationKaevorynAcademyRefresh?.()}catch{}}
   function requireSignIn(){say("Please sign in to TikNation first. Your free account keeps your Academy progress with you.");$("#auth-open")?.click();return false}
   function renderShell(){
     const host=$(".ka-academy-community");
@@ -116,7 +116,7 @@
     if(appError)throw appError;
     $("#ka-academy-applications").innerHTML=apps?.length?apps.map(a=>`<article class="ka-admin-application"><strong>${escapeHtml(a.display_name)} · ${escapeHtml(a.expertise)}</strong><p>${escapeHtml(a.teaching_statement)}</p>${a.portfolio_url?'<a href="'+escapeHtml(a.portfolio_url)+'" target="_blank" rel="noopener">Portfolio ↗</a>':''}<div><button type="button" data-ka-review="${a.id}" data-status="approved">Approve instructor</button><button type="button" data-ka-review="${a.id}" data-status="declined" class="ka-decline">Decline</button></div></article>`).join(""):"<p>No instructor applications are waiting for review.</p>";
   }
-  async function refresh(){
+  async function syncGuestProgress(){\n    if(!client||!user)return;\n    let guest=[];try{const v=JSON.parse(localStorage.getItem(guestKey)||"[]");guest=Array.isArray(v)?v.filter(x=>lessonIds.includes(x)):[]}catch{}\n    if(!guest.length)return;\n    const {data:lessons,error}=await client.from("academy_lessons").select("id,slug").in("slug",guest);if(error)throw error;\n    const {error:saveError}=await client.from("academy_lesson_progress").upsert((lessons||[]).map(x=>({user_id:user.id,lesson_id:x.id})),{onConflict:"user_id,lesson_id"});if(saveError)throw saveError;\n    localStorage.removeItem(guestKey);await loadProgress();\n  }\n  async function refresh(){
     renderShell();client=getClient();
     if(!client){say("Account services are still loading. Refresh this page if this message remains.",true);return}
     const {data,error}=await client.auth.getSession();if(error)throw error;
@@ -151,7 +151,7 @@
     }
   });
   $("#ka-academy-claim-staff")?.addEventListener("click",async()=>{if(!user){requireSignIn();return}const button=$("#ka-academy-claim-staff");button.disabled=true;try{const {error}=await client.from("academy_staff").insert({user_id:user.id,role:"administrator"});if(error)throw error;await loadAdmin();say("Founder review tools are enabled for this account.");}catch(e){say(e.message||"Founder access could not be enabled. The founder security check may require a fresh MFA sign-in.",true)}finally{button.disabled=false}});
-  $("#ka-cloud-sync")?.addEventListener("click",async()=>{if(!user){requireSignIn();return}try{await loadProgress();say("Your lesson progress is synced.");}catch(e){say(e.message||"Sync failed.",true)}});
+  $("#ka-cloud-sync")?.addEventListener("click",async()=>{if(!user){requireSignIn();return}try{await syncGuestProgress();await loadProgress();say("Your lesson progress is synced.");}catch(e){say(e.message||"Sync failed.",true)}});
   const start=()=>{renderShell();refresh().catch(e=>say(e.message||"Academy services could not load.",true));};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
   const wait=setInterval(()=>{if(getClient()){clearInterval(wait);refresh().catch(e=>say(e.message||"Academy services could not load.",true));}},500);
