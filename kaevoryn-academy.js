@@ -5,7 +5,7 @@
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const lessonIds = ["memory","archive","ai","privacy","story","everyday"];
   const localKey = "tiknation-kaevoryn-academy-progress-v1";
-  let client = null, user = null, activeWorkshop = null, channel = null;
+  let client = null, user = null, activeWorkshop = null, channel = null, authBound = false;
   const root = () => $("#ka-academy-live");
   const say = (message, error=false) => { const el=$("#ka-academy-live-status"); if(el){el.textContent=message;el.classList.toggle("is-error",error);} };
   function getClient(){
@@ -107,7 +107,8 @@
   async function loadAdmin(){
     const {data:staff,error}=await client.from("academy_staff").select("role").eq("user_id",user.id).maybeSingle();
     if(error)throw error;
-    $("#ka-academy-claim-staff")?.classList.toggle("hidden",!!staff);\n    if(!staff)return;
+    $("#ka-academy-claim-staff")?.classList.toggle("hidden",!!staff);
+    if(!staff)return;
     $("#ka-academy-admin").classList.remove("hidden");
     const {data:apps,error:appError}=await client.from("academy_instructor_applications").select("id,user_id,display_name,expertise,teaching_statement,portfolio_url,status,created_at").eq("status","pending").order("created_at",{ascending:true});
     if(appError)throw appError;
@@ -118,7 +119,7 @@
     if(!client){say("Account services are still loading. Refresh this page if this message remains.",true);return}
     const {data,error}=await client.auth.getSession();if(error)throw error;
     user=data.session?.user||null;
-    if(!user){say("Sign in to sync progress, apply to volunteer, join workshops or enter a classroom.");return}
+    if(!user){$("#ka-academy-claim-staff")?.classList.add("hidden");say("Sign in to sync progress, apply to volunteer, join workshops or enter a classroom.");return}
     say("Signed in. Your Academy tools are ready.");
     await Promise.all([loadProgress(),loadApplication(),loadWorkshops(),loadAdmin()]);
   }
@@ -147,7 +148,8 @@
       try{const {error}=await client.from("academy_classroom_messages").insert({workshop_id:activeWorkshop,user_id:user.id,body});if(error)throw error;input.value="";}catch(e){say(e.message||"Message could not be sent.",true)}
     }
   });
-  $("#ka-academy-claim-staff")?.addEventListener("click",async()=>{if(!user){requireSignIn();return}const button=$("#ka-academy-claim-staff");button.disabled=true;try{const {error}=await client.from("academy_staff").insert({user_id:user.id,role:"administrator"});if(error)throw error;await loadAdmin();say("Founder review tools are enabled for this account.");}catch(e){say(e.message||"Founder access could not be enabled. The founder security check may require a fresh MFA sign-in.",true)}finally{button.disabled=false}});\n  $("#ka-cloud-sync")?.addEventListener("click",async()=>{if(!user){requireSignIn();return}try{await loadProgress();say("Your lesson progress is synced.");}catch(e){say(e.message||"Sync failed.",true)}});
+  $("#ka-academy-claim-staff")?.addEventListener("click",async()=>{if(!user){requireSignIn();return}const button=$("#ka-academy-claim-staff");button.disabled=true;try{const {error}=await client.from("academy_staff").insert({user_id:user.id,role:"administrator"});if(error)throw error;await loadAdmin();say("Founder review tools are enabled for this account.");}catch(e){say(e.message||"Founder access could not be enabled. The founder security check may require a fresh MFA sign-in.",true)}finally{button.disabled=false}});
+  $("#ka-cloud-sync")?.addEventListener("click",async()=>{if(!user){requireSignIn();return}try{await loadProgress();say("Your lesson progress is synced.");}catch(e){say(e.message||"Sync failed.",true)}});
   const start=()=>{renderShell();refresh().catch(e=>say(e.message||"Academy services could not load.",true));};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
   const wait=setInterval(()=>{if(getClient()){clearInterval(wait);refresh().catch(e=>say(e.message||"Academy services could not load.",true));}},500);
