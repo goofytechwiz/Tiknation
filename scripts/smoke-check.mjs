@@ -57,7 +57,7 @@ assert.ok(academyRuntime.includes('guestKey + ":" + user.id'), "Signed-in Academ
 assert.ok(academyRuntime.includes("syncGuestProgress"), "Learners must be able to explicitly transfer guest progress to their account");
 assert.ok(academyRuntime.includes("academy_lesson_progress"), "Academy progress must sync through the secured database");
 assert.ok(academyRuntime.includes("loadInstructors") && academyRuntime.includes("academy_instructors"), "Academy must display its approved instructor directory");
-assert.ok(academyRuntime.includes("data-ka-leave") && academyRuntime.includes("academy_enrollments").includes(""), "Learners must be able to leave a workshop enrollment.");
+assert.ok(academyRuntime.includes("data-ka-leave") && academyRuntime.includes('.from("academy_enrollments").delete()'), "Learners must be able to leave a workshop enrollment.");
 assert.ok(academyRuntime.includes('row.user_id===user?.id?"You":"Participant"') && academyRuntime.includes("textContent=row.body"), "Classroom messages must identify the sender without rendering untrusted HTML");
 assert.ok(academyPage.includes("Progress is saved on this device"), "Academy must explain local progress for signed-out learners");
 
