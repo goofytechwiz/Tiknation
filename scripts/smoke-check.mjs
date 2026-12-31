@@ -44,7 +44,9 @@ assert.ok(app.includes('authStateRevision'), "Startup session restoration must g
 assert.ok(app.includes('creatorPortfolioError') && app.includes('"Unavailable"'), "Creator metrics must distinguish unavailable data from real zero counts");
 
 
-const academyPage = html.match(/<section class="page kaevoryn-academy-page" id="page-kaevoryn-academy">[\\s\\S]*?<\\/section>\\s*<section class="page" id="page-safety-academy">/)?.[0] || "";
+const academyStart = html.indexOf('<section class="page kaevoryn-academy-page" id="page-kaevoryn-academy">');
+const academyEnd = html.indexOf('<section class="page" id="page-safety-academy">', academyStart);
+const academyPage = academyStart >= 0 && academyEnd > academyStart ? html.slice(academyStart, academyEnd) : "";
 assert.ok(academyPage.includes("Living Memories") && academyPage.includes("Technology & AI"), "Kaevoryn Academy must include its core learning departments");
 for (const lesson of ["memory","archive","ai","privacy","story","everyday"]) assert.ok(academyPage.includes('data-ka-lesson="'+lesson+'"'), "Academy lesson completion control is missing: "+lesson);
 assert.equal((academyPage.match(/class="ka-academy-lesson-guide"/g)||[]).length, 6, "All six Academy lessons must contain readable lesson material");
