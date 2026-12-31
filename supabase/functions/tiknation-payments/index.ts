@@ -87,12 +87,14 @@ Deno.serve(async (req: Request) => {
         if (!isUuid(userId)) return json({ received: true, ignored: "missing_user_reference" });
         const state = String(object.status ?? "inactive");
         const active = state === "active" || state === "trialing";
+        const storedStatus = active ? "active" : state === "past_due" ? "past_due" :
+          (state === "canceled" || state === "cancelled") ? "cancelled" : "inactive";
         const epoch = (value: unknown) => typeof value === "number" ? new Date(value * 1000).toISOString() : null;
         const { error } = await admin.from("membership_entitlements").upsert({
           user_id: userId,
-          tier: active ? "supporter" : "community",
-          status: state,
-          source: "stripe",
+          tier: active ? "supporter" : "free",
+          status: storedStatus,
+          source: "processor",
           provider_name: "stripe",
           provider_customer_ref: typeof object.customer === "string" ? object.customer : null,
           provider_subscription_ref: typeof object.id === "string" ? object.id : null,
@@ -104,7 +106,7 @@ Deno.serve(async (req: Request) => {
       }
 
       if (event.type === "invoice.paid" || event.type === "refund.created") {
-        const isRefund = event.type === "charge.refunded";
+        const isRefund = event.type === "refund.created";
         const amount = Number(isRefund ? object.amount : object.amount_paid);
         const currency = String(object.currency ?? "usd").toUpperCase();
         if (Number.isSafeInteger(amount) && amount > 0 && /^[A-Z]{3}$/.test(currency)) {
