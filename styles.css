@@ -2774,3 +2774,55 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .supporter-payment-actions [hidden]{display:none!important}
 .supporter-payment-actions p{flex-basis:100%;margin:0;text-align:center;color:#756b80;font-size:12px;line-height:1.5}
 #membership-manage{padding:10px 14px;border:1px solid #d9cde8;border-radius:12px;background:#fff;color:#59476e;font-weight:800}
+
+/* Kaevoryn Academy */
+.kaevoryn-academy-page{--ka-ink:#292344}
+.ka-academy-hero{display:grid;grid-template-columns:1.2fr .8fr;overflow:hidden;border-radius:29px;background:linear-gradient(120deg,#30264f,#68518d 56%,#328d89);color:#fff;box-shadow:0 20px 45px #44336530}
+.ka-academy-hero-copy{padding:clamp(24px,4vw,42px);align-self:center}
+.ka-academy-hero-copy .eyebrow{color:#f8d9a2}
+.ka-academy-hero h1{font:800 clamp(36px,6vw,58px)/1 'Space Grotesk';letter-spacing:-2px;margin:0 0 14px}
+.ka-academy-hero h1 span{color:#ffd48b}
+.ka-academy-hero-copy>p:not(.eyebrow){font-size:14px;line-height:1.75;color:#f1eafa;max-width:580px}
+.ka-academy-tags{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.ka-academy-tags span{padding:8px 10px;border:1px solid #ffffff4a;background:#ffffff18;border-radius:999px;font-size:9px;font-weight:900;letter-spacing:.7px}
+.ka-academy-promise{font-size:11px!important;font-weight:800;color:#ffe4ae!important}
+.ka-academy-hero-art{min-height:290px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 48%,#fff3c5 0 3%,#f7bd78 4% 12%,#ad86ce 13% 27%,transparent 28%),radial-gradient(circle at 50% 50%,#ffffff20,transparent 65%),linear-gradient(145deg,#5fcab8,#4d568b)}
+.ka-academy-orbit{position:absolute;width:230px;height:230px;border:1px solid #fff9;border-radius:50%;box-shadow:0 0 0 18px #ffffff12,0 0 0 42px #ffffff0c}
+.ka-academy-crystal{font-size:64px;color:#fff4bd;text-shadow:0 0 28px #fff}
+.ka-academy-star{position:absolute;color:#fff;font-size:25px}.ka-academy-star.star-a{top:18%;right:20%}.ka-academy-star.star-b{bottom:19%;left:18%}
+.ka-academy-art-label{position:absolute;bottom:14%;right:12%;font:700 9px/1.5 'Space Grotesk';letter-spacing:1.8px;text-align:right;color:#fff}
+.ka-academy-progress{margin:18px 0 32px;padding:20px 22px;border-radius:20px;background:#fff;border:1px solid #eee6f2;display:grid;grid-template-columns:1fr minmax(120px,220px);gap:15px;align-items:center}
+.ka-academy-progress h2,.ka-academy-heading h2{font:700 clamp(22px,3vw,30px) 'Space Grotesk';letter-spacing:-.8px;margin:0;color:#302b49}
+.ka-academy-progress p:not(.eyebrow){font-size:11px;color:#77758d;margin:7px 0 0}
+.ka-academy-progress-meter{height:11px;border-radius:99px;background:#eeeaf5;overflow:hidden}.ka-academy-progress-meter span{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#ed7595,#a68ae9,#58cbbb);transition:width .25s}
+.ka-academy-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 0 16px}.ka-academy-heading>span{font-size:35px;color:#d49a67}
+.ka-academy-heading h2 span{color:#a477bd}.ka-academy-heading>div>p:not(.eyebrow){font-size:11px;color:#77758d;margin:7px 0 0}
+.ka-academy-department-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.ka-academy-department{padding:19px;border-radius:19px;background:#fff;border:1px solid #eee7f2;box-shadow:0 8px 22px #65527d0c}
+.ka-academy-department>span{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#f5edff;font-size:22px}
+.ka-academy-department h3{font:700 16px 'Space Grotesk';margin:13px 0 7px;color:#302b49}
+.ka-academy-department p{font-size:11px;line-height:1.65;color:#74728a;min-height:54px;margin:0 0 12px}
+.ka-academy-department small,.ka-academy-lesson span{font-size:8px;letter-spacing:1.2px;font-weight:900;color:#987bb7}
+.ka-academy-department.memory{background:linear-gradient(145deg,#fff7ed,#fff 70%)}.ka-academy-department.tech{background:linear-gradient(145deg,#f0f0ff,#fff 70%)}.ka-academy-department.safety{background:linear-gradient(145deg,#eafff8,#fff 70%)}.ka-academy-department.creator{background:linear-gradient(145deg,#fff0f5,#fff 70%)}.ka-academy-department.community{grid-column:1/-1;background:linear-gradient(145deg,#f5f0ff,#fff 70%)}
+.ka-academy-featured,.ka-academy-lessons,.ka-academy-community{margin-top:36px}
+.ka-academy-memory-panel{display:grid;grid-template-columns:.7fr 1.3fr;overflow:hidden;border-radius:22px;background:linear-gradient(115deg,#fff2e8,#f3efff 60%,#e9fff8);border:1px solid #fff}
+.ka-academy-memory-art{min-height:240px;position:relative;display:grid;place-items:center;align-content:center;gap:12px;background:radial-gradient(circle at 50% 45%,#fff5ce 0 6%,#eebd89 7% 16%,#b28bd2 17% 33%,transparent 34%),linear-gradient(145deg,#4d3f70,#5aaea4);color:#fff}
+.ka-academy-memory-art>span{position:absolute;top:15%;right:20%;font-size:30px}.ka-academy-memory-art strong{font:800 18px/1.25 'Space Grotesk';letter-spacing:2px;text-align:center;text-shadow:0 2px 10px #40325a}.ka-academy-memory-art i{font-style:normal;font-size:22px}
+.ka-academy-memory-copy{padding:22px}.ka-academy-memory-copy h3{font:700 19px 'Space Grotesk';margin:0 0 10px;color:#302b49}
+.ka-academy-memory-copy ul{padding-left:18px;margin:0;color:#5e5b72;font-size:11px;line-height:1.8}
+.ka-academy-ethics{padding:11px 13px;border-radius:12px;background:#fff9e9;color:#775c37;font-size:10px;line-height:1.55;font-weight:700}
+.ka-academy-lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ka-academy-lesson{display:flex;flex-direction:column;justify-content:space-between;gap:15px;padding:17px;border:1px solid #eee7f2;border-radius:17px;background:#fff}
+.ka-academy-lesson h3{font:700 15px 'Space Grotesk';margin:8px 0;color:#302b49}
+.ka-academy-lesson p{font-size:11px;line-height:1.6;color:#74728a;margin:0}
+.ka-academy-lesson button,.ka-academy-bottom-note button{align-self:flex-start;border:0;border-radius:999px;padding:10px 13px;background:linear-gradient(100deg,#8068b5,#4eaaa0);color:#fff;font-size:10px;font-weight:900}
+.ka-academy-lesson button.is-complete{background:#e4f8ef;color:#247b61}
+.ka-academy-local-note{font-size:10px;color:#77758d;margin:13px 0}
+.ka-academy-community-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ka-academy-community-grid article{padding:18px;border-radius:17px;background:#fff;border:1px solid #eee7f2}
+.ka-academy-community-grid article>span{font-size:25px}.ka-academy-community-grid h3{font:700 14px 'Space Grotesk';margin:10px 0 6px;color:#302b49}
+.ka-academy-community-grid p{font-size:10px;line-height:1.6;color:#74728a;min-height:64px;margin:0 0 10px}.ka-academy-community-grid small{font-size:9px;font-weight:800;color:#9679b6}
+.ka-academy-bottom-note{margin-top:14px;padding:18px;border-radius:18px;background:linear-gradient(110deg,#fff0e7,#f0eaff 55%,#e9fff7)}
+.ka-academy-bottom-note strong{font:700 15px 'Space Grotesk';color:#302b49}.ka-academy-bottom-note p{font-size:11px;line-height:1.6;color:#69667d}
+@media(max-width:680px){.ka-academy-hero{grid-template-columns:1fr}.ka-academy-hero-art{min-height:190px}.ka-academy-progress{grid-template-columns:1fr}.ka-academy-progress-meter{grid-row:2}.ka-academy-memory-panel{grid-template-columns:1fr}.ka-academy-memory-art{min-height:170px}.ka-academy-community-grid{grid-template-columns:1fr}.ka-academy-community-grid p{min-height:0}}
+@media(max-width:440px){.ka-academy-department-grid,.ka-academy-lesson-grid{grid-template-columns:1fr}.ka-academy-department.community{grid-column:auto}}
