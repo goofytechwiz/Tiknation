@@ -2769,3 +2769,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .supporter-preview-note{margin:18px 0 0;padding:13px 15px;border:1px solid #e6dced;border-radius:14px;background:#ffffffa8;color:#6a6074;font-size:11px;line-height:1.6}
 .supporter-preview-note strong{color:#40344f}
 @media(max-width:760px){.supporter-tier-grid{grid-template-columns:1fr}.supporter-tier-copy{min-height:0}.supporter-preview-heading{gap:10px}.supporter-preview-star{flex-basis:44px;width:44px;height:44px;border-radius:15px;font-size:23px}}
+
+.supporter-payment-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0 8px}
+.supporter-payment-actions [hidden]{display:none!important}
+.supporter-payment-actions p{flex-basis:100%;margin:0;text-align:center;color:#756b80;font-size:12px;line-height:1.5}
+#membership-manage{padding:10px 14px;border:1px solid #d9cde8;border-radius:12px;background:#fff;color:#59476e;font-weight:800}
