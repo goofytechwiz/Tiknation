@@ -103,9 +103,9 @@ Deno.serve(async (req: Request) => {
         if (error) throw new Error("Could not update membership entitlement.");
       }
 
-      if (event.type === "invoice.paid" || event.type === "charge.refunded") {
+      if (event.type === "invoice.paid" || event.type === "refund.created") {
         const isRefund = event.type === "charge.refunded";
-        const amount = Number(isRefund ? object.amount_refunded : object.amount_paid);
+        const amount = Number(isRefund ? object.amount : object.amount_paid);
         const currency = String(object.currency ?? "usd").toUpperCase();
         if (Number.isSafeInteger(amount) && amount > 0 && /^[A-Z]{3}$/.test(currency)) {
           const metadata = object.metadata ?? object.subscription_details?.metadata ?? {};
