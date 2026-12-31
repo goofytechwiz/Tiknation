@@ -105,7 +105,7 @@
     if(error)throw error;
     if(!workshop)throw new Error("That workshop is no longer available.");
     if(!enrollment&&workshop.instructor_id!==user.id)throw new Error("Join this workshop before entering its classroom.");
-    activeWorkshop=id;
+    activeWorkshop=id;\n    window.dispatchEvent(new CustomEvent("ka-academy-room-open",{detail:{workshopId:id}}));
     $("#ka-classroom-empty").classList.add("hidden");$("#ka-classroom").classList.remove("hidden");
     await loadMessages();
     if(channel)await client.removeChannel(channel);
