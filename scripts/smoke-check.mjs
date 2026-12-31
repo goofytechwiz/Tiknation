@@ -109,6 +109,11 @@ assert.ok(app.includes('closest("[data-quiz-answer]")') && app.includes("quiz-co
 assert.ok(html.includes('id="safety-volunteer-review-list"'), "Founder Lock Room must include the private volunteer review queue");
 assert.ok(app.includes('tiknation_founder_list_safety_volunteer_applications') && app.includes('tiknation_founder_review_safety_volunteer_application'), "Founder review UI must call the protected review RPCs");
 
+assert.ok(!html.includes("membership-billing.js"), "The public app must not load a payment or subscription frontend");
+assert.ok(!html.includes('id="supporter-checkout"') && !html.includes('id="membership-manage"'), "The public app must not expose checkout or paid membership controls");
+assert.ok(html.includes("A community,") && html.includes("not a business."), "The homepage must clearly present TikNation as a free community");
+assert.ok(!html.includes("Join Supporter") && !html.includes("$4.99/month"), "Paid supporter offers must not appear in the public app");
+
 const requiredIds = [
   "main-content",
   "connection-status",
