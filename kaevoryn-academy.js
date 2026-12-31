@@ -51,7 +51,7 @@
       const missing=cloudOnly.filter(x=>!completedIds.has(x.id));
       if(missing.length) await client.from("academy_lesson_progress").upsert(missing.map(x=>({user_id:user.id,lesson_id:x.id})),{onConflict:"user_id,lesson_id"});
     }
-    $("#ka-cloud-progress-copy").textContent=merged.length+" of 6 lessons completed. Your progress is linked to your TikNation account.";
+    $("#ka-cloud-progress-copy").textContent=merged.length+" of 6 lessons completed. Your progress is linked to your TikNation account.";\n    const progressCopy=$("#ka-academy-progress-text");if(progressCopy)progressCopy.textContent=merged.length+" / 6 lessons completed · Synced to your TikNation account.";\n    const localNote=$("#ka-academy-status");if(localNote)localNote.textContent="Your progress is linked to your account. Sign in on another device to continue learning.";
   }
   async function syncLesson(id, completed){
     if(!client||!user)return;
