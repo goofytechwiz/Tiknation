@@ -143,7 +143,7 @@
   }
   document.addEventListener("click",async event=>{
     const lesson=event.target.closest?.("[data-ka-lesson]");
-    if(lesson){const id=lesson.dataset.kaLesson;setTimeout(()=>{const done=readLocal().includes(id);syncLesson(id,done).catch(e=>say(e.message||"Progress could not sync.",true))},0);return}
+    if(lesson){const id=lesson.dataset.kaLesson,done=readLocal(),completed=!done.includes(id);writeLocal(completed?[...done,id]:done.filter(x=>x!==id));const status=$("#ka-academy-status");if(status)status.textContent=completed?"Lesson marked complete. Well done!":"Lesson marked incomplete.";if(user)syncLesson(id,completed).catch(e=>say(e.message||"Progress could not sync.",true));else say("Your progress is saved on this device. Sign in to sync it across devices.");return}
     const enroll=event.target.closest?.("[data-ka-enroll]");
     if(enroll){if(!user){requireSignIn();return}enroll.disabled=true;try{const {error}=await client.from("academy_enrollments").insert({workshop_id:enroll.dataset.kaEnroll,student_id:user.id});if(error)throw error;await loadWorkshops();say("You're enrolled. Open the classroom when you're ready.");}catch(e){say(e.message||"We couldn't enroll you.",true);enroll.disabled=false}return}
     const room=event.target.closest?.("[data-ka-room]");
