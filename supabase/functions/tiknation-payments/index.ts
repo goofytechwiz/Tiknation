@@ -151,7 +151,16 @@ Deno.serve(async (req: Request) => {
     if (body.action === "status") {
       const priceId = Deno.env.get("STRIPE_SUPPORTER_PRICE_ID") ?? "";
       const webhookSecret = Deno.env.get("STRIPE_WEBHOOK_SECRET") ?? "";
-      return json({ configured: Boolean(key && priceId.startsWith("price_") && webhookSecret), test_mode: Boolean(key && key.startsWith("sk_test_")), live_mode_enabled: Deno.env.get("STRIPE_LIVE_MODE_ENABLED") === "true" });
+      const { data: membership, error: membershipError } = await admin.from("membership_entitlements")
+        .select("status,provider_customer_ref,provider_name").eq("user_id", user.id).maybeSingle();
+      if (membershipError) throw new Error("Could not read membership status.");
+      return json({
+        configured: Boolean(key && priceId.startsWith("price_") && webhookSecret),
+        test_mode: Boolean(key && key.startsWith("sk_test_")),
+        live_mode_enabled: Deno.env.get("STRIPE_LIVE_MODE_ENABLED") === "true",
+        has_billing_profile: membership?.provider_name === "stripe" && typeof membership?.provider_customer_ref === "string" && membership.provider_customer_ref.startsWith("cus_"),
+        membership_active: Boolean(membership && ["active","trialing"].includes(String(membership.status))),
+      });
     }
     if (!key) return json({ error: "TikNation payments are not configured yet. No payment has been taken." }, 503);
     if (body.action === "checkout") {
