@@ -505,6 +505,30 @@ function initSafetyAcademy(){
 
 initSafetyAcademy();
 
+
+/* Kaevoryn Academy: free, device-local lesson progress for the first learning path. */
+(()=>{
+ const key="tiknation-kaevoryn-academy-progress-v1";
+ const lessonIds=["memory","archive","ai","privacy","story","everyday"];
+ const read=()=>{try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value.filter(id=>lessonIds.includes(id)):[]}catch{return []}};
+ const save=items=>{try{localStorage.setItem(key,JSON.stringify(items))}catch{}};
+ function render(){
+  const done=read(),fill=$("#ka-academy-progress-fill"),bar=$("#ka-academy-progress"),copy=$("#ka-academy-progress-text");
+  if(fill)fill.style.width=(done.length/lessonIds.length*100)+"%";
+  if(bar)bar.setAttribute("aria-valuenow",String(done.length));
+  if(copy)copy.textContent=done.length+" / "+lessonIds.length+" lessons completed · Progress is saved on this device.";
+  $("[data-ka-lesson]").forEach(button=>{const complete=done.includes(button.dataset.kaLesson);button.classList.toggle("is-complete",complete);button.textContent=complete?"✓ Completed":"Mark complete";button.setAttribute("aria-pressed",String(complete))});
+ }
+ document.addEventListener("click",event=>{
+  const button=event.target.closest?.("[data-ka-lesson]");if(!button)return;
+  const id=button.dataset.kaLesson,done=read();
+  save(done.includes(id)?done.filter(item=>item!==id):[...done,id]);render();
+  const status=$("#ka-academy-status");if(status)status.textContent=read().includes(id)?"Lesson marked complete. Well done!":"Lesson marked incomplete.";
+ });
+ window.TikNationKaevorynAcademyRefresh=render;
+ render();
+})();
+
 function go(page){const target=document.getElementById(`page-${page}`);if(!target)return;document.body.dataset.currentPage=page;$$(".page").forEach(p=>p.classList.toggle("active",p===target));$$("[data-page]").forEach(button=>{const active=button.dataset.page===page;button.classList.toggle("active",active);if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current")});$("#main-content")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});if(page==="safety-academy"){renderSafetyAcademyProgress();resetSafetyQuiz();resetSafetyChallenge()}if(page==="dreamboard"){loadDreamboard()}if(page==="profile"){loadCreatorPortfolio()}if(page==="discover"){recordAdventureEvent("discover") }if(page==="creator-network"){loadCreatorNetwork()}if(page==="settings"){loadVerificationPanel();window.TikNationVerificationAcademyRefresh?.();window.TikNationFounderLockRoomRefresh?.()}}
 $$("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
 document.addEventListener("click",event=>{
