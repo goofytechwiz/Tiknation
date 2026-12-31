@@ -517,7 +517,7 @@ initSafetyAcademy();
   if(fill)fill.style.width=(done.length/lessonIds.length*100)+"%";
   if(bar)bar.setAttribute("aria-valuenow",String(done.length));
   if(copy)copy.textContent=done.length+" / "+lessonIds.length+" lessons completed · Progress is saved on this device.";
-  $("[data-ka-lesson]").forEach(button=>{const complete=done.includes(button.dataset.kaLesson);button.classList.toggle("is-complete",complete);button.textContent=complete?"✓ Completed":"Mark complete";button.setAttribute("aria-pressed",String(complete))});
+  $$("[data-ka-lesson]").forEach(button=>{const complete=done.includes(button.dataset.kaLesson);button.classList.toggle("is-complete",complete);button.textContent=complete?"✓ Completed":"Mark complete";button.setAttribute("aria-pressed",String(complete))});
  }
  document.addEventListener("click",event=>{
   const button=event.target.closest?.("[data-ka-lesson]");if(!button)return;
