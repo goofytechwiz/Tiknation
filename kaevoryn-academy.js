@@ -114,7 +114,7 @@
   function appendMessage(row){
     const list=$("#ka-classroom-messages");if(!list||!row)return;
     if(list.querySelector('[data-message-id="'+row.id+'"]'))return;
-    const el=document.createElement("p");el.dataset.messageId=row.id;el.textContent=row.body;list.appendChild(el);list.scrollTop=list.scrollHeight;
+    const el=document.createElement("p");el.dataset.messageId=row.id;const author=document.createElement("strong");author.textContent=row.user_id===user?.id?"You":"Participant";const body=document.createElement("span");body.textContent=row.body;const time=document.createElement("small");time.textContent=new Date(row.created_at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});el.append(author,body,time);list.appendChild(el);list.scrollTop=list.scrollHeight;
   }
   async function loadMessages(){
     const {data,error}=await client.from("academy_classroom_messages").select("id,body,created_at,user_id").eq("workshop_id",activeWorkshop).order("created_at",{ascending:true}).limit(100);
