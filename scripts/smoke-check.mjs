@@ -113,7 +113,7 @@ assert.ok(!html.includes("membership-billing.js"), "The public app must not load
 assert.ok(!html.includes('id="supporter-checkout"') && !html.includes('id="membership-manage"'), "The public app must not expose checkout or paid membership controls");
 assert.ok(html.includes("A community,") && html.includes("not a business."), "The homepage must clearly present TikNation as a free community");
 assert.ok(!html.includes("Join Supporter") && !html.includes("$4.99/month"), "Paid supporter offers must not appear in the public app");
-assert.ok(html.includes("VIP After Dark is a separate 18+ destination and is not open yet") && html.includes("VIP After Dark · Not open yet"), "VIP After Dark must not be advertised as open before access and content protections are complete");
+assert.ok(html.includes("VIP After Dark is a separate 18+ destination and is not open yet") && html.includes("Preview VIP After Dark · Access locked") && html.includes('data-go="after-dark"'), "VIP After Dark preview must be reachable while secure entry remains locked");
 
 const requiredIds = [
   "main-content",
