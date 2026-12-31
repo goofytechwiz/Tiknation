@@ -161,7 +161,12 @@
               <ul><li>Optional creator contributions</li><li>Clear creator-support receipts</li><li>Transparent platform fees</li></ul><span class="supporter-tier-status">Not available yet · no charge</span>
             </article>
           </div>
-          <p class="supporter-preview-note"><strong>No checkout is active.</strong> No prices, subscriptions, or payments are being collected. Any future paid option will be optional, clearly priced, and launched only after fees and protections are reviewed. Age verification will never be sold to members.</p>
+          <div class="supporter-payment-actions" aria-live="polite">
+            <button type="button" id="supporter-checkout" class="primary-button" hidden disabled>Join Supporter</button>
+            <button type="button" id="membership-manage" class="text-button" hidden disabled>Manage membership / cancel</button>
+            <p id="membership-payment-status" role="status">Sign in to check membership options. No payments are active.</p>
+          </div>
+          <p class="supporter-preview-note"><strong>No checkout is active yet.</strong> No prices or subscriptions are being collected. Checkout will appear only after TikNation's payment provider, price and secure webhook are configured. Age verification will never be sold to members.</p>
         </section>
       </section>
       
@@ -1371,7 +1376,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 
 
 
-<script src="./app.js?v=20261230-self-funded-age-gate-v1"></script>
+<script src="./app.js?v=20261230-stripe-membership-v1"></script>
 <script>
 /* Independent sign-in fallback: used only if app.js failed before binding auth. */
 (function () {
