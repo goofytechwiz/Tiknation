@@ -97,7 +97,7 @@
     const {data:mine,error:mineError}=await client.from("academy_enrollments").select("workshop_id").eq("student_id",user.id);
     if(mineError)throw mineError;
     const joined=new Set((mine||[]).map(x=>x.workshop_id));
-    host.innerHTML=rows?.length?rows.map(w=>`<article class="ka-workshop-item"><div><strong>${escapeHtml(w.title)}</strong><p>${escapeHtml(w.description)}</p><small>${escapeHtml(dateLabel(w.starts_at))} · ${w.duration_minutes} min</small></div><div class="ka-workshop-actions">${joined.has(w.id)?'<span class="ka-joined">Enrolled ✓</span>':'<button type="button" data-ka-enroll="${w.id}">Join free</button>'}<button type="button" data-ka-room="${w.id}">Open classroom</button></div></article>`).join(""):"<p>No workshops are scheduled yet. Check back soon.</p>";
+    host.innerHTML=rows?.length?rows.map(w=>`<article class="ka-workshop-item"><div><strong>${escapeHtml(w.title)}</strong><p>${escapeHtml(w.description)}</p><small>${escapeHtml(dateLabel(w.starts_at))} · ${w.duration_minutes} min</small></div><div class="ka-workshop-actions">${joined.has(w.id)?'<span class="ka-joined">Enrolled ✓</span><button type="button" data-ka-leave="${w.id}">Leave workshop</button>':'<button type="button" data-ka-enroll="${w.id}">Join free</button>'}<button type="button" data-ka-room="${w.id}">Open classroom</button></div></article>`).join(""):"<p>No workshops are scheduled yet. Check back soon.</p>";
   }
   async function openClassroom(id){
     const {data:enrollment}=await client.from("academy_enrollments").select("id").eq("workshop_id",id).eq("student_id",user.id).maybeSingle();
@@ -154,6 +154,8 @@
     if(lesson){const id=lesson.dataset.kaLesson,done=readLocal(),completed=!done.includes(id);writeLocal(completed?[...done,id]:done.filter(x=>x!==id));const status=$("#ka-academy-status");if(status)status.textContent=completed?"Lesson marked complete. Well done!":"Lesson marked incomplete.";if(user)syncLesson(id,completed).catch(e=>say(e.message||"Progress could not sync.",true));else say("Your progress is saved on this device. Sign in to sync it across devices.");return}
     const enroll=event.target.closest?.("[data-ka-enroll]");
     if(enroll){if(!user){requireSignIn();return}enroll.disabled=true;try{const {error}=await client.from("academy_enrollments").insert({workshop_id:enroll.dataset.kaEnroll,student_id:user.id});if(error)throw error;await loadWorkshops();say("You're enrolled. Open the classroom when you're ready.");}catch(e){say(e.message||"We couldn't enroll you.",true);enroll.disabled=false}return}
+    const leave=event.target.closest?.("[data-ka-leave]");
+    if(leave){leave.disabled=true;try{const {error}=await client.from("academy_enrollments").delete().eq("workshop_id",leave.dataset.kaLeave).eq("student_id",user.id);if(error)throw error;await loadWorkshops();say("You have left the workshop.");}catch(e){say(e.message||"Enrollment could not be updated.",true);leave.disabled=false}return}
     const room=event.target.closest?.("[data-ka-room]");
     if(room){if(!user){requireSignIn();return}try{await openClassroom(room.dataset.kaRoom);say("Classroom opened. Be kind and protect your privacy.");}catch(e){say(e.message||"Classroom could not open.",true)}return}
     const review=event.target.closest?.("[data-ka-review]");
