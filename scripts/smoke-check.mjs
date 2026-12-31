@@ -56,6 +56,7 @@ assert.ok(academyRuntime.includes("tiknation-kaevoryn-academy-progress-v1"), "Ac
 assert.ok(academyRuntime.includes('guestKey + ":" + user.id'), "Signed-in Academy progress must be scoped to each account");
 assert.ok(academyRuntime.includes("syncGuestProgress"), "Learners must be able to explicitly transfer guest progress to their account");
 assert.ok(academyRuntime.includes("academy_lesson_progress"), "Academy progress must sync through the secured database");
+assert.ok(academyRuntime.includes("loadInstructors") && academyRuntime.includes("academy_instructors"), "Academy must display its approved instructor directory");
 assert.ok(academyPage.includes("Progress is saved on this device"), "Academy must explain local progress for signed-out learners");
 
 const privacyMigration = await readFile(new URL("supabase/migrations/20261214213000_remove_legacy_public_follow_read_policy.sql", root), "utf8");
