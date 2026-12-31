@@ -2,3 +2,5 @@
 .ka-academy-claim{margin:0 0 18px;padding:12px 16px;border:1px solid #d8c99a;border-radius:12px;background:#fff9e9;color:#624b16;font-weight:750;cursor:pointer}.ka-academy-claim:disabled{opacity:.6;cursor:wait}
 
 .ka-instructor-directory{grid-column:1/-1}.ka-instructor-directory>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ka-instructor-item{padding:12px;border:1px solid #e5dff0;border-radius:12px;background:#fff;display:grid;gap:5px}.ka-instructor-item span{font-size:13px;color:#675d78}.ka-instructor-item p{font-size:13px;color:#675d78;line-height:1.45}@media(max-width:700px){.ka-instructor-directory>div{grid-template-columns:1fr}}
+
+.ka-classroom-messages p{display:grid;gap:4px}.ka-classroom-messages p strong{font-size:12px;color:#57418d}.ka-classroom-messages p span{overflow-wrap:anywhere}.ka-classroom-messages p small{font-size:10px;color:#81758f;text-align:right}
