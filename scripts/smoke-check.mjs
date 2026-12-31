@@ -43,6 +43,15 @@ assert.ok(app.includes('currentProfile.id === currentUser.id'), "Authenticated p
 assert.ok(app.includes('authStateRevision'), "Startup session restoration must guard against stale auth events");
 assert.ok(app.includes('creatorPortfolioError') && app.includes('"Unavailable"'), "Creator metrics must distinguish unavailable data from real zero counts");
 
+
+const academyPage = html.match(/<section class="page kaevoryn-academy-page" id="page-kaevoryn-academy">[\\s\\S]*?<\\/section>\\s*<section class="page" id="page-safety-academy">/)?.[0] || "";
+assert.ok(academyPage.includes("Living Memories") && academyPage.includes("Technology & AI"), "Kaevoryn Academy must include its core learning departments");
+for (const lesson of ["memory","archive","ai","privacy","story","everyday"]) assert.ok(academyPage.includes('data-ka-lesson="'+lesson+'"'), "Academy lesson completion control is missing: "+lesson);
+assert.equal((academyPage.match(/class="ka-academy-lesson-guide"/g)||[]).length, 6, "All six Academy lessons must contain readable lesson material");
+assert.ok(academyPage.includes("AI-generated") && academyPage.includes("permission"), "Academy lessons must explain AI disclosure and permission");
+assert.ok(app.includes("tiknation-kaevoryn-academy-progress-v1"), "Academy progress must be saved locally and device-scoped");
+assert.ok(academyPage.includes("Progress is saved on this device"), "Academy must disclose that progress is device-local, not account-synced");
+
 const privacyMigration = await readFile(new URL("supabase/migrations/20261214213000_remove_legacy_public_follow_read_policy.sql", root), "utf8");
 assert.match(privacyMigration, /drop policy if exists "Enable read access for all users" on public\.follows/i, "Follow privacy migration must remove the legacy unconditional public-read policy");
 
