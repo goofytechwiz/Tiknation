@@ -1023,7 +1023,7 @@ import { VRButton } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/js
     <form id="auth-form" class="account-form tik-auth-card" novalidate>
       <div class="tik-auth-brand"><span class="tik-auth-mark">t</span><span>Tik<span>Nation</span></span><button type="button" class="tik-auth-close" id="auth-close" aria-label="Close sign in">✕</button></div>
       <div class="tik-auth-heading"><p class="eyebrow">✦ YOUR CREATIVE UNIVERSE ✦</p><h2 id="auth-title">Welcome back</h2><p class="auth-intro" id="auth-intro">Sign in to share creations and make your profile yours.</p></div>
-      <div id="signup-fields" class="hidden tik-auth-extra"><label for="auth-username">Username</label><input id="auth-username" maxlength="24" autocomplete="username" placeholder="Choose a username"><label for="auth-display-name">Display name</label><input id="auth-display-name" maxlength="60" placeholder="Your name"></div>
+      <div id="signup-fields" class="hidden tik-auth-extra"><label for="auth-username">Username</label><input id="auth-username" maxlength="24" autocomplete="username" placeholder="Choose a username"><label for="auth-display-name">Display name</label><input id="auth-display-name" maxlength="60" placeholder="Your name"><label for="auth-date-of-birth">Date of birth (private)</label><input id="auth-date-of-birth" type="date" autocomplete="bday" required><label for="auth-beta-invite">Beta invitation code</label><input id="auth-beta-invite" maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Paste your invitation code" required><small class="tik-auth-extra-note">TikNation is invite-only during beta. Accounts are available from age 13.</small></div>
       <label class="tik-auth-label" for="auth-email">Email address</label><input class="tik-auth-input" id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com">
       <label class="tik-auth-label" for="auth-password">Password</label><input class="tik-auth-input" id="auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="Enter your password">
       <button class="primary-button auth-submit tik-auth-submit" id="auth-submit" type="submit"><span>Sign in to TikNation</span><span aria-hidden="true">↗</span></button>
@@ -1509,7 +1509,7 @@ import { VRButton } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/js
 
 
 
-<script src="./app.js?v=20270101-vip-age-copy-fix"></script>
+<script src="./app.js?v=20270101-beta-signup-v294"></script>
 <script>
 /* Independent sign-in fallback: used only if app.js failed before binding auth. */
 (function () {
@@ -1543,7 +1543,17 @@ import { VRButton } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/js
         const username = document.getElementById("auth-username").value.trim();
         const display_name = document.getElementById("auth-display-name").value.trim() || username;
         if (!/^[A-Za-z0-9_.]{3,24}$/.test(username)) throw new Error("Choose a username with 3–24 letters, numbers, dots, or underscores.");
-        const result = await client.auth.signUp({ email, password, options: { data: { username, display_name } } });
+        const date_of_birth = document.getElementById("auth-date-of-birth").value;
+        const beta_invite_code = document.getElementById("auth-beta-invite").value.trim();
+        if (!date_of_birth) throw new Error("Enter your date of birth to confirm age eligibility.");
+        const birthDate = new Date(date_of_birth + "T00:00:00");
+        const minimumBirthDate = new Date();
+        minimumBirthDate.setHours(0, 0, 0, 0);
+        minimumBirthDate.setFullYear(minimumBirthDate.getFullYear() - 13);
+        if (!Number.isFinite(birthDate.getTime()) || birthDate > minimumBirthDate) throw new Error("TikNation accounts are available from age 13.");
+        const normalizedInvite = beta_invite_code.replace(/[^A-Za-z0-9]/g, "");
+        if (normalizedInvite.length < 24 || normalizedInvite.length > 64) throw new Error("Enter the valid beta invitation code you received.");
+        const result = await client.auth.signUp({ email, password, options: { data: { username, display_name, date_of_birth, beta_invite_code } } });
         if (result.error) throw result.error;
         if (!result.data.session) {
           message.textContent = "Check your email for the confirmation link. After confirming, come back and sign in.";

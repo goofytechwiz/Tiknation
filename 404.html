@@ -378,7 +378,7 @@
     <form id="auth-form" class="account-form">
       <div class="dialog-head"><div><p class="eyebrow">YOUR CREATIVE UNIVERSE</p><h2 id="auth-title">Welcome back</h2></div><button type="button" class="close-button" id="auth-close" aria-label="Close">✕</button></div>
       <p class="auth-intro" id="auth-intro">Sign in to share creations and make your profile yours.</p>
-      <div id="signup-fields" class="hidden"><label for="auth-username">Username</label><input id="auth-username" maxlength="24" autocomplete="username" placeholder="Choose a username"><label for="auth-display-name">Display name</label><input id="auth-display-name" maxlength="60" placeholder="Your name"></div>
+      <div id="signup-fields" class="hidden"><label for="auth-username">Username</label><input id="auth-username" maxlength="24" autocomplete="username" placeholder="Choose a username"><label for="auth-display-name">Display name</label><input id="auth-display-name" maxlength="60" placeholder="Your name"><label for="auth-date-of-birth">Date of birth (private)</label><input id="auth-date-of-birth" type="date" autocomplete="bday" required><label for="auth-beta-invite">Beta invitation code</label><input id="auth-beta-invite" maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Paste your invitation code" required><small class="tik-auth-extra-note">TikNation is invite-only during beta. Accounts are available from age 13.</small></div>
       <label for="auth-email">Email address</label><input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com">
       <label for="auth-password">Password</label><input id="auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters">
       <button class="primary-button auth-submit" id="auth-submit" type="submit">Sign in ↗</button>
@@ -500,7 +500,7 @@
   <div class="toast" id="toast" role="status"></div>
   <script src="./supabase-config.js"></script>
   <script src="./vendor/supabase.js?v=20261213-global-name-fix"></script>
-  <script src="./app.js?v=20261214-auth-session-guard-v3"></script>
+  <script src="./app.js?v=20270101-beta-signup-v294"></script>
 <script>
 /* Keep the header sign-in entry point working even if an earlier app module fails. */
 (function () {

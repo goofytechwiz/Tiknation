@@ -36,6 +36,9 @@ const profileStats = html.match(/<div class="stats"[^>]*>[\s\S]*?<\/div>/)?.[0] 
 assert.doesNotMatch(profileStats, /<strong>\s*\d+\s*<\/strong>/, "Profile statistics must not contain fabricated hardcoded numbers");
 
 const app = await readFile(new URL("app.js", root), "utf8");
+assert.ok(html.includes('id="auth-date-of-birth"') && html.includes('id="auth-beta-invite"'), "Signup must collect the private age-eligibility date and beta invitation code");
+assert.ok(app.includes("date_of_birth") && app.includes("beta_invite_code"), "Signup must send the required age and invitation metadata to Supabase");
+assert.ok(html.includes("invite-only during beta") && app.includes("invite-only during beta"), "Signup must explain the invite-only beta requirements");
 const academyRuntime = await readFile(new URL("kaevoryn-academy.js", root), "utf8");
 const academyVideoRuntime = await readFile(new URL("kaevoryn-video.js", root), "utf8");
 const academyCss = await readFile(new URL("kaevoryn-academy.css", root), "utf8");
@@ -75,6 +78,12 @@ assert.ok(academyRuntime.includes("loadInstructors") && academyRuntime.includes(
 assert.ok(academyRuntime.includes("data-ka-leave") && academyRuntime.includes('.from("academy_enrollments").delete()'), "Learners must be able to leave a workshop enrollment.");
 assert.ok(academyRuntime.includes('row.user_id===user?.id?"You":"Participant"') && academyRuntime.includes("textContent=row.body"), "Classroom messages must identify the sender without rendering untrusted HTML");
 assert.ok(academyPage.includes("Progress is saved on this device"), "Academy must explain local progress for signed-out learners");
+
+const liveChatMigration = await readFile(new URL("supabase/migrations/20270101235024_tighten_live_chat_visibility.sql", root), "utf8");
+assert.match(liveChatMigration, /Viewers read filtered LIVE chat/, "LIVE chat must use one privacy-filtered read policy");
+assert.match(liveChatMigration, /private\.is_blocked_with_user/, "LIVE chat must hide messages from blocked accounts");
+assert.match(liveChatMigration, /tiknation_comment_passes_hidden_words/, "LIVE chat must enforce viewer hidden-word preferences");
+assert.match(liveChatMigration, /s\.status = 'live'/, "LIVE chat must be limited to active broadcasts");
 
 const privacyMigration = await readFile(new URL("supabase/migrations/20261214213000_remove_legacy_public_follow_read_policy.sql", root), "utf8");
 assert.match(privacyMigration, /drop policy if exists "Enable read access for all users" on public\.follows/i, "Follow privacy migration must remove the legacy unconditional public-read policy");

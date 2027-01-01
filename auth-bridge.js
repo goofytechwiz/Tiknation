@@ -32,7 +32,7 @@
     mode = next;
     const signup = mode === "signup";
     $("#auth-title").textContent = signup ? "Create your account" : "Welcome back";
-    $("#auth-intro").textContent = signup ? "Join TikNation and start building your creative space." : "Sign in to share creations and make your profile yours.";
+    $("#auth-intro").textContent = signup ? "TikNation is invite-only during beta. Enter your invitation code and date of birth to create an account (13+)." : "Sign in to share creations and make your profile yours.";
     $("#signup-fields").classList.toggle("hidden", !signup);
     $("#auth-submit").textContent = signup ? "Create account ↗" : "Sign in ↗";
     $("#auth-switch-copy").textContent = signup ? "Already part of TikNation?" : "New to TikNation?";
@@ -65,7 +65,17 @@
         const username = $("#auth-username").value.trim();
         const display_name = $("#auth-display-name").value.trim() || username;
         if (!/^[A-Za-z0-9_.]{3,24}$/.test(username)) throw new Error("Choose a username with 3–24 letters, numbers, dots, or underscores.");
-        result = await sb.auth.signUp({ email, password, options: { data: { username, display_name } } });
+        const date_of_birth = $("#auth-date-of-birth").value;
+        const beta_invite_code = $("#auth-beta-invite").value.trim();
+        if (!date_of_birth) throw new Error("Enter your date of birth to confirm age eligibility.");
+        const birthDate = new Date(date_of_birth + "T00:00:00");
+        const minimumBirthDate = new Date();
+        minimumBirthDate.setHours(0, 0, 0, 0);
+        minimumBirthDate.setFullYear(minimumBirthDate.getFullYear() - 13);
+        if (!Number.isFinite(birthDate.getTime()) || birthDate > minimumBirthDate) throw new Error("TikNation accounts are available from age 13.");
+        const normalizedInvite = beta_invite_code.replace(/[^A-Za-z0-9]/g, "");
+        if (normalizedInvite.length < 24 || normalizedInvite.length > 64) throw new Error("Enter the valid beta invitation code you received.");
+        result = await sb.auth.signUp({ email, password, options: { data: { username, display_name, date_of_birth, beta_invite_code } } });
         if (result.error) throw result.error;
         if (!result.data.session) {
           message("Check your email for the confirmation link. After confirming, come back and sign in.");
