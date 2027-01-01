@@ -101,3 +101,8 @@
 .nocturne-vr-entry{position:static!important;left:auto!important;bottom:auto!important;transform:none!important;display:inline-flex!important;align-items:center;justify-content:center;min-height:38px;padding:9px 14px!important;border:1px solid rgba(226,181,208,.55)!important;border-radius:24px!important;background:#241b32!important;color:#fff!important;font:800 10px/1.2 Arial,sans-serif!important;letter-spacing:.08em!important;cursor:pointer!important;white-space:nowrap!important}
 .nocturne-world-frame-bottom{justify-content:flex-start}
 @media(max-width:620px){.nocturne-world-frame-bottom{gap:8px}.nocturne-world-frame-bottom>span{width:100%;line-height:1.6}.nocturne-vr-entry{min-height:36px}.nocturne-3d-viewport{height:66vh;min-height:360px}}
+
+/* Midnight District comfort and VR interaction controls. */
+.nocturne-world-frame-bottom button{min-height:36px;padding:8px 11px;border:1px solid rgba(218,190,225,.34);border-radius:22px;background:rgba(35,29,48,.92);color:#f5e9f4;font:800 10px/1.2 Arial,sans-serif;letter-spacing:.06em;cursor:pointer}
+.nocturne-world-frame-bottom button[aria-pressed="true"]{border-color:#8fdde3;background:#17343d;color:#d8fbff}
+@media(max-width:620px){.nocturne-world-frame-bottom button{font-size:9px;padding:8px 9px}}
