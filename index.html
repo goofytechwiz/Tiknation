@@ -433,6 +433,23 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   // Gallery wall and frames
   addBox(8,3,.35,0,2.2,-10.7,wall,true);
   for(let i=0;i<4;i++){addBox(1.15,1.35,.12,-3.1+i*2.05,2.2,-10.45,gold);addBox(.94,1.12,.04,-3.1+i*2.05,2.2,-10.35,mat([0x70456c,0x31546a,0x8a5265,0x4a527c][i]));}
+
+  // Destination dressing: warm lounge lighting, bar stools, gallery spotlights and stage details.
+  const loungeRug=new THREE.Mesh(new THREE.CircleGeometry(2.1,48),new THREE.MeshStandardMaterial({color:0x56324f,roughness:.9}));
+  loungeRug.rotation.x=-Math.PI/2;loungeRug.scale.set(1.4,.8,1);loungeRug.position.set(-8,.018,-4);scene.add(loungeRug);
+  for(const x of [-10.1,-7.9]){const stand=new THREE.Mesh(new THREE.CylinderGeometry(.045,.065,1.55,10),gold);stand.position.set(x,.78,-4);scene.add(stand);const shade=new THREE.Mesh(new THREE.ConeGeometry(.34,.3,20,1,true),cream);shade.position.set(x,1.62,-4);scene.add(shade);const glow=new THREE.PointLight(0xffc98c,5,4);glow.position.set(x,1.5,-4);scene.add(glow);}
+  for(const x of [6.35,7.85,9.35]){const stool=new THREE.Group();stool.position.set(x,0,-4.55);scene.add(stool);const stem=new THREE.Mesh(new THREE.CylinderGeometry(.055,.075,.72,12),gold);stem.position.y=.38;stool.add(stem);const foot=new THREE.Mesh(new THREE.TorusGeometry(.22,.035,8,24),gold);foot.rotation.x=Math.PI/2;foot.position.y=.22;stool.add(foot);const seat=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.13,20),velvet);seat.position.y=.78;stool.add(seat);}
+  for(let i=0;i<3;i++){addBox(4.6,.09,.32,8,2.15+i*.48,-6.55,gold);for(let j=0;j<6;j++){const bottle=new THREE.Mesh(new THREE.CylinderGeometry(.075,.09,.34,10),mat([0x67c9c1,0xd37cae,0xe6c98b][(i+j)%3]));bottle.position.set(6.1+j*.72,2.38+i*.48,-6.45);scene.add(bottle);}}
+  const barGlow=new THREE.PointLight(0x55d9e8,11,8);barGlow.position.set(8,2.8,-6.3);scene.add(barGlow);
+  for(let i=0;i<4;i++){const x=-3.1+i*2.05;const spot=new THREE.SpotLight(0xffd9a6,16,5,.48,.7,1);spot.position.set(x,4.15,-9.1);spot.target.position.set(x,2.2,-10.3);scene.add(spot);scene.add(spot.target);const glow=new THREE.PointLight([0xd58ac8,0x69c9df,0xe8bd79,0x9d9df0][i],2.8,2.4);glow.position.set(x,2.2,-10);scene.add(glow);}
+  const plinth=addBox(1.5,.85,1.1,0,.425,-7.5,dark,true);const sculpture=new THREE.Mesh(new THREE.OctahedronGeometry(.52,1),new THREE.MeshStandardMaterial({color:0xe7c58e,metalness:.82,roughness:.18,emissive:0x4a2740,emissiveIntensity:.6}));sculpture.position.set(0,1.45,-7.5);scene.add(sculpture);
+  for(const x of [-5.2,5.2]){addBox(.72,2.4,.72,x,1.2,-5.6,dark,true);for(let y=0;y<3;y++){const cone=new THREE.Mesh(new THREE.CircleGeometry(.19,24),new THREE.MeshStandardMaterial({color:0x171827,emissive:0x7d3c88,emissiveIntensity:.45}));cone.position.set(x,.62+y*.62,-5.22);scene.add(cone);}}
+  const stageHalo=new THREE.Mesh(new THREE.TorusGeometry(2.25,.045,10,64),new THREE.MeshStandardMaterial({color:0xd5a5ef,emissive:0x8a4aaf,emissiveIntensity:1.3,metalness:.5}));stageHalo.position.set(0,4.55,-1);scene.add(stageHalo);
+  function addWorldSign(title,subtitle,x,y,z,width){const c=document.createElement("canvas");c.width=768;c.height=192;const g=c.getContext("2d");g.fillStyle="rgba(12,15,30,.82)";g.strokeStyle="rgba(232,200,139,.9)";g.lineWidth=5;g.beginPath();g.roundRect(8,8,752,176,26);g.fill();g.stroke();g.textAlign="center";g.fillStyle="#f7dfb5";g.font="700 54px Georgia";g.fillText(title.toUpperCase(),384,91);g.fillStyle="#d7c8e5";g.font="22px Arial";g.fillText(subtitle.toUpperCase(),384,137);const tex=new THREE.CanvasTexture(c);const panel=new THREE.Mesh(new THREE.PlaneGeometry(width,width*.25),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}));panel.position.set(x,y,z);scene.add(panel);}
+  addWorldSign("Skyline Lounge","Slow the moment",-8,2.55,-1.82,3.1);
+  addWorldSign("Moonlight Bar","Zero-proof refreshments",8,2.65,-5.22,3.2);
+  addWorldSign("Night Gallery","Creator spotlights",0,3.75,-10.42,3.5);
+  addWorldSign("The Grand Floor","Music · movement · midnight",0,2.1,-6.22,3.7);
   // Warm illuminated promenade strips connect every destination without separate room loads.
   const pathMat=new THREE.MeshStandardMaterial({color:0x8e6598,emissive:0x6b2c78,emissiveIntensity:.72,roughness:.35,metalness:.35});
   const pathSegments=[[0,5,0,1.15,9.8,.08],[-3.6,1.2,7.2,.09,1.15,.08],[-7.2,-1.4,5.8,.09,1.15,.08],[0,-4.8,1.15,7.4,.08,0],[4.4,-4.8,7.4,.08,1.15,0],[0,-8.9,1.15,3.8,.08,0]];
@@ -473,9 +490,9 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   }
   const walkRoutes=[
    [[-5.8,1.8],[-8.6,4.8],[-7.2,8.2],[-2.5,9.3],[2.8,8.4],[6.8,5.2],[7.2,1.2],[4.2,-.2]],
-   [[6.2,1.4],[9.5,3.2],[10.5,7.1],[7.4,10.2],[2.5,10.6],[-1.2,8.7],[-2.8,5.1]],
-   [[-7.1,-3.2],[-10.5,-5.8],[-10.8,-10.8],[-6.4,-13.1],[-1.2,-12.2],[2.6,-9.1],[1.8,-5.2]],
-   [[4.8,-4.8],[8.5,-7.2],[9.2,-11.5],[5.6,-14.1],[1.2,-13.6],[-2.6,-10.7],[-3.6,-6.8]],
+   [[6.2,1.4],[9.5,3.2],[10.5,7.1],[7.4,9.2],[2.5,9.4],[-1.2,8.7],[-2.8,5.1]],
+   [[-7.1,-3.2],[-10.5,-5.8],[-10.8,-8.8],[-6.4,-9.2],[-1.2,-9.1],[2.6,-8.8],[1.8,-5.2]],
+   [[4.8,-4.8],[8.5,-7.2],[9.2,-9.1],[5.6,-9.4],[1.2,-9.2],[-2.6,-8.7],[-3.6,-6.8]],
    [[-2.2,4.5],[-5.2,7.5],[-8.8,6.4],[-9.5,2.2],[-6.3,-1.2],[-2.1,-2.8],[1.4,.1]],
    [[2.2,5.1],[5.8,7.8],[8.8,6.2],[9.4,2.5],[6.1,-.8],[2.4,-1.8],[-1.2,1.2]]
   ];
