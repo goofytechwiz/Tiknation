@@ -62,6 +62,9 @@ assert.ok(academyRuntime.includes("ka-academy-room-open"), "Academy classroom mu
 assert.ok(academyVideoRuntime.includes("RTCPeerConnection") && academyVideoRuntime.includes("getUserMedia"), "Academy must provide browser-based live video and microphone access");
 assert.ok(academyVideoRuntime.includes("academy_video_signals") && academyVideoRuntime.includes("Leave video"), "Academy video must use the protected signaling table and provide a leave control");
 assert.ok(academyRuntime.includes("optional live video when your browser and network support it") && !academyRuntime.includes("video calls are not included yet"), "Academy workshop copy must accurately describe optional live video");
+assert.ok(academyRuntime.includes("No workshops have been published yet.") && academyRuntime.includes("data-ka-scroll-instructor"), "Academy must explain why learners cannot join when no workshops exist and offer the volunteer path");
+assert.ok(academyRuntime.includes("enrolled||isInstructor?`<button type=\"button\" data-ka-room="), "Only enrolled learners and workshop instructors should see the classroom entry control");
+assert.ok(academyCss.includes(".ka-workshop-empty") && html.includes("kaevoryn-academy.js?v=20270101-workshop-join-v1") && sw.includes("kaevoryn-academy.js?v=20270101-workshop-join-v1"), "Academy empty-state styling and runtime cache versions must be present and aligned");
 assert.ok(html.includes("kaevoryn-academy.js?v=20261231-live-video-v2") && sw.includes("kaevoryn-academy.js?v=20261231-live-video-v2"), "Academy runtime cache versions must stay aligned across the app shell and service worker");
 assert.ok(academyCss.includes(".ka-video-panel") && html.includes("kaevoryn-video.js"), "Academy live video controls and client script must be included in the app shell");
 const academyVideoMigration = await readFile(new URL("supabase/migrations/20261231232415_academy_video_classroom_signaling.sql", root), "utf8");
