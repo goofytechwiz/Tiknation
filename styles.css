@@ -2838,3 +2838,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .ka-academy-lesson-guide ol{padding-left:18px}
 .ka-academy-lesson-guide .ka-academy-check{padding:10px;border-radius:10px;background:#f5f0fb;color:#54436e}
 .ka-academy-lesson-guide .ka-academy-check em{font-style:normal}
+
+
+/* ACCESSIBILITY · stronger contrast and clearer controls on small screens */
+:root{--muted:#565a70}
+.subcopy,.section-subtitle,.post-body p,.post-actions,.feed-mode-status{color:#50546a}
+.eyebrow{color:#705b9d}
+.text-button{color:#b83d60}
+.quick-links button{color:#393650}
+.post-actions span{color:#51465f}
+.post-actions span:first-child{color:#b63c62}
+.chip{color:#514d68}
+.notice p,.live-person small,.live-card-body p{color:#55576c}
+.ka-academy-progress p:not(.eyebrow),.ka-academy-heading>div>p:not(.eyebrow),.ka-academy-department p,.ka-academy-lesson p,.ka-academy-local-note,.ka-academy-community-grid p,.ka-academy-bottom-note p{color:#514e65}
+.ka-academy-department small,.ka-academy-lesson span,.ka-academy-community-grid small{color:#70518f}
+.ka-academy-lesson-guide summary{color:#5b427e}
+.ka-academy-lesson-guide p,.ka-academy-lesson-guide li{color:#514e65}
+.ka-academy-lesson-guide .ka-academy-check{color:#403354}
+button:not(.primary-button):not(.auth-button):focus-visible,a:focus-visible{outline:3px solid #5c48a8;outline-offset:3px}
+button:disabled{opacity:.72;cursor:not-allowed}
+@media(max-width:600px){
+  .section-subtitle,.subcopy{font-size:13px}
+  .post-body p{font-size:14px}
+  .ka-academy-department p,.ka-academy-lesson p,.ka-academy-community-grid p{font-size:12px}
+  .ka-academy-local-note,.ka-academy-lesson-guide p,.ka-academy-lesson-guide li{font-size:11px}
+  .ka-academy-lesson button,.ka-academy-bottom-note button{font-size:11px;min-height:42px}
+  .text-button{font-size:12px}
+}
