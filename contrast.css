@@ -87,3 +87,130 @@
  #main-content .text-button{font-size:13px}
  #main-content .quick-links button{font-size:13px;min-height:50px}
 }
+
+
+/* COMPLETE ACCESSIBILITY PASS — all navigation, dialogs and remaining pages. */
+:root{color-scheme:light;--muted:#41495a}
+body{color:#20283a}
+.topbar .brand{color:#20283a}
+.topbar .top-utility button,
+.topbar .top-primary-actions button{font-weight:700}
+#main-content .daily-spark-note,
+#main-content .adventure-footnote,
+#main-content .dreamboard-footnote,
+#main-content .explore-worlds-footnote,
+#main-content .creator-network-privacy-note,
+#main-content .my-world-field-hint,
+#main-content .my-world-preview-note,
+#main-content .profile-customizer-hint,
+#main-content .academy-certificate-note,
+#main-content .academy-certificate-subtitle,
+#main-content .academy-video-note,
+#main-content .privacy-note,
+#main-content .verification-privacy-note,
+#main-content .settings-footnote,
+#main-content .settings-group-copy,
+#main-content .settings-save-status,
+#main-content .profile-about-meta,
+#main-content .profile-banner-style-label,
+#main-content .portfolio-count,
+#main-content .idea-vault-note,
+#main-content .creator-network-country,
+#main-content .creator-network-form-status,
+#main-content .creator-network-admin-status,
+#main-content .academy-status,
+#main-content .setting-status,
+#main-content .nation-caption,
+#main-content .supporter-tier-label,
+#main-content .supporter-tier-status{color:#394255}
+#main-content .section-subtitle,
+#main-content .page-intro p,
+#main-content .empty-state p,
+#main-content .card-description,
+#main-content .field-help,
+#main-content .form-help,
+#main-content .helper-text,
+#main-content .muted,
+#main-content .meta,
+#main-content .caption{color:#41495a}
+#main-content .eyebrow{color:#59436f}
+#main-content .text-button,
+#main-content a:not(.brand):not(.nav-item):not(.nav-create){text-decoration-thickness:1px;text-underline-offset:2px}
+#main-content label{color:#30384a}
+#main-content input,
+#main-content textarea,
+#main-content select,
+.search-panel input,
+.account-form input,
+.account-form textarea,
+.account-form select{color:#20283a}
+#main-content input::placeholder,
+#main-content textarea::placeholder,
+.search-panel input::placeholder,
+.account-form input::placeholder,
+.account-form textarea::placeholder{color:#626b7a;opacity:1}
+#main-content button:disabled{opacity:.72}
+.bottom-nav .nav-item{color:#dce3ec}
+.bottom-nav .nav-item.active{color:#172033}
+.bottom-nav .nav-create{color:#fff}
+.app-update-status{color:#172033}
+.app-update-status button{color:#172033;font-weight:800}
+.connection-status{color:#172033}
+.search-panel button{color:#fff}
+dialog{color:#20283a}
+dialog p,dialog small,dialog .muted{color:#41495a}
+dialog label{color:#30384a}
+dialog input,dialog textarea,dialog select{color:#20283a}
+dialog input::placeholder,dialog textarea::placeholder{color:#626b7a;opacity:1}
+#main-content button,
+#main-content a,
+#main-content input,
+#main-content textarea,
+#main-content select,
+.topbar button,
+.bottom-nav button,
+dialog button{touch-action:manipulation}
+#main-content button,
+#main-content .nav-item,
+#main-content .nav-create{min-height:40px}
+#main-content input,
+#main-content textarea,
+#main-content select{min-height:42px}
+#main-content img,
+#main-content video{max-width:100%}
+#main-content > *,
+#main-content .page > *,
+#main-content [class*="grid"] > *,
+#main-content [class*="card"]{min-width:0}
+#main-content p,
+#main-content small,
+#main-content label,
+#main-content button,
+#main-content a{overflow-wrap:anywhere}
+@media(max-width:600px){
+ html{scroll-padding-top:74px}
+ #main-content{font-size:15px}
+ #main-content p{line-height:1.55}
+ #main-content small{font-size:12px;line-height:1.45}
+ #main-content label{font-size:13px}
+ #main-content input,
+ #main-content textarea,
+ #main-content select,
+ dialog input,
+ dialog textarea,
+ dialog select{font-size:16px}
+ #main-content button{min-height:42px}
+ .topbar{padding-left:12px;padding-right:12px}
+ .topbar .top-primary-actions{gap:6px}
+ .topbar .icon-button,.topbar .notification-open{min-width:40px;min-height:40px}
+ .bottom-nav{padding-left:5px;padding-right:5px}
+ .bottom-nav .nav-item{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+@media(forced-colors:active){
+ button,a,input,textarea,select{forced-color-adjust:auto}
+ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid Highlight}
+}
