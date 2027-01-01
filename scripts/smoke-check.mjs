@@ -146,13 +146,14 @@ assert.ok(!html.includes("membership-billing.js"), "The public app must not load
 assert.ok(!html.includes('id="supporter-checkout"') && !html.includes('id="membership-manage"'), "The public app must not expose checkout or paid membership controls");
 assert.ok(html.includes("A community,") && html.includes("not a business."), "The homepage must clearly present TikNation as a free community");
 assert.ok(!html.includes("Join Supporter") && !html.includes("$4.99/month"), "Paid supporter offers must not appear in the public app");
-assert.ok(html.includes('id="page-after-dark"') && html.includes('id="nocturne-3d-canvas"') && html.includes("Grand Floor") && html.includes("Skyline Lounge") && html.includes("Night Gallery") && html.includes("ACCESS TEMPORARILY LOCKED"), "The Nocturne must provide one connected public world preview while private 18+ entry remains locked");
+assert.ok(html.includes('id="page-after-dark"') && html.includes('id="nocturne-3d-canvas"') && html.includes("MIDNIGHT DISTRICT") && html.includes("Grand Floor") && html.includes("Skyline Lounge") && html.includes("Night Gallery"), "The Midnight District must provide one connected public world preview");
 assert.ok(html.includes("privacy-respecting age-assurance provider") && html.includes("free to members") && html.includes('id="after-dark-enter" disabled'), "VIP age assurance must remain free to members and fail closed until a vetted provider is ready");
 assert.ok(html.includes("Continuous illuminated promenade") && html.includes("Clear walking lanes skirt the dance floor"), "Nocturne destinations must share illuminated physical walking routes");
 assert.ok(html.includes('type:"dance"') && html.includes('CHANGE LIGHTS · E') && html.includes('nocturne:set-mood'), "Grand Floor must provide an interactive lighting mood change");
 assert.ok(html.includes('type:"elevator"') && html.includes('elevatorAtTop?6.18-4.5*eased'), "Nocturne lift must support the return journey from the upper terrace");
 assert.ok(html.includes('data-nocturne-preview-destination="Skyline Lounge"') && html.includes('data-nocturne-preview-destination="Moonlight Bar"') && html.includes('data-nocturne-preview-destination="Night Gallery"') && html.includes('data-nocturne-preview-destination="Sky Deck Lift"'), "Every Nocturne destination must remain reachable from the public preview shortcuts");
-assert.ok(html.includes("VIP After Dark is a separate 18+ destination and is not open yet") && html.includes("Preview VIP After Dark · Access locked") && html.includes('data-go="after-dark"'), "VIP After Dark preview must be reachable while secure entry remains locked");
+assert.ok(app.includes('launchParams.has("midnight-district")') && app.includes('go("after-dark")'), "The Midnight District preview link must open the district directly");
+assert.ok(!html.includes("VIP After Dark is a separate 18+ destination"), "Retired VIP After Dark promotion must not return");
 
 const requiredIds = [
   "main-content",
