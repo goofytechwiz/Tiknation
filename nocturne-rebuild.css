@@ -96,3 +96,8 @@
 .home-nocturne-invite>button:hover{background:rgba(224,186,232,.22)}
 @media(max-width:600px){.home-nocturne-invite{gap:11px;min-height:94px;margin:14px 0 19px;padding:12px;border-radius:15px}.home-nocturne-art{flex-basis:54px;width:54px;height:54px}.home-nocturne-moon{font-size:34px}.home-nocturne-art i{width:40px;height:40px}.home-nocturne-art b{font-size:11px;right:0;top:0}.home-nocturne-kicker{font-size:7px;letter-spacing:.11em}.home-nocturne-copy h2{font-size:20px}.home-nocturne-copy p{font-size:9px}.home-nocturne-invite>button{padding:9px 10px;font-size:8px;white-space:nowrap}}
 @media(max-width:370px){.home-nocturne-invite{gap:8px;padding:10px}.home-nocturne-art{flex-basis:44px;width:44px;height:44px}.home-nocturne-moon{font-size:29px}.home-nocturne-art i{width:34px;height:34px}.home-nocturne-copy h2{font-size:18px}.home-nocturne-copy p{font-size:8px}.home-nocturne-invite>button{padding:8px;font-size:7px}}
+
+/* Compact walk-first Midnight District and its browser-supported WebXR entry. */
+.nocturne-vr-entry{position:static!important;left:auto!important;bottom:auto!important;transform:none!important;display:inline-flex!important;align-items:center;justify-content:center;min-height:38px;padding:9px 14px!important;border:1px solid rgba(226,181,208,.55)!important;border-radius:24px!important;background:#241b32!important;color:#fff!important;font:800 10px/1.2 Arial,sans-serif!important;letter-spacing:.08em!important;cursor:pointer!important;white-space:nowrap!important}
+.nocturne-world-frame-bottom{justify-content:flex-start}
+@media(max-width:620px){.nocturne-world-frame-bottom{gap:8px}.nocturne-world-frame-bottom>span{width:100%;line-height:1.6}.nocturne-vr-entry{min-height:36px}.nocturne-3d-viewport{height:66vh;min-height:360px}}
