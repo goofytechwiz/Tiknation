@@ -2895,7 +2895,9 @@ function initCreatorNetwork(){
 }
 initCreatorNetwork();
 
-if(new URLSearchParams(location.search).get("dreamboard")==="1"){go("dreamboard")}
+const launchParams=new URLSearchParams(location.search);
+if(launchParams.get("dreamboard")==="1"){go("dreamboard")}
+else if(launchParams.has("midnight-district")){go("after-dark")}
 
 /* Wonderverse interactive instruments */
 (()=>{
