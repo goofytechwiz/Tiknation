@@ -109,3 +109,7 @@
 
 /* Subtle atmosphere enhancements: keep controls compact and legible. */
 .nocturne-world-frame-bottom button:focus-visible,.nocturne-vr-entry:focus-visible{outline:2px solid #9ce8ec;outline-offset:3px}
+
+/* Sound preference control and compact mobile HUD spacing. */
+#nocturne-3d-sound[aria-pressed="false"]{border-color:rgba(255,255,255,.2);color:#b7afbd;background:rgba(12,13,22,.88)}
+@media(max-width:620px){.nocturne-interact-hud{bottom:122px;width:calc(100% - 22px);font-size:10px}.nocturne-joystick{width:82px;height:82px;left:12px;bottom:12px}.nocturne-look-hint{right:12px;bottom:18px;max-width:42%;text-align:right;line-height:1.5}}
