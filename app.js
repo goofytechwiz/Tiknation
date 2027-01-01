@@ -2948,11 +2948,11 @@ if(new URLSearchParams(location.search).get("dreamboard")==="1"){go("dreamboard"
   // Fail closed until TikNation can fund and configure a vetted age-assurance provider.
   room.classList.add("hidden");
   gate.classList.remove("hidden");
-  if(statusLine)statusLine.textContent="Age verification is not connected yet. TikNation will cover the cost only after the platform earns enough revenue to fund it. Members will never be charged, and no personal spending is required.";
+  if(statusLine)statusLine.textContent="Secure age verification is not connected yet. The entrance will remain locked until TikNation can provide a vetted, privacy-respecting option at no cost to members.";
   button.disabled=true;
   button.textContent="VIP ACCESS COMING SOON";
   button.setAttribute("aria-disabled","true");
-  button.title="VIP access will open after TikNation can fund secure age verification.";
+  button.title="VIP access will open only after a vetted, privacy-respecting age-verification option is available at no cost to members.";
 
   window.tikNationAfterDarkEnter=()=>false;
   window.refreshTikNationVipAgeGate=()=>{
