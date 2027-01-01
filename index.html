@@ -322,7 +322,6 @@
     </section>
       <p class="nocturne-preview-footnote">Prototype note: movement, lighting, animated visitors and room layout are being tested here. Real accounts, chat, bookings, drinks, events and adult access are not enabled.</p>
     </section>
-  </section>
   <section class="nocturne-entry nocturne-verification-locked" id="after-dark-gate">
     <div class="nocturne-entry-mark"><span>✦</span><strong>18<sup>+</sup></strong><small>VERIFIED ACCESS ONLY</small></div>
     <div class="nocturne-entry-copy"><p class="nocturne-eyebrow">A SAFER NIGHT STARTS HERE</p><h2>Age verification is required.</h2>
@@ -422,7 +421,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
    discoBeams.push({light,target,beam,pool,phase:i*Math.PI*2/3,color:beamColors[i]});
   }
   window.addEventListener("nocturne:set-mood",e=>{const mood=e.detail?.mood||"velvet";const presets={velvet:{bg:0x11172a,hemi:0xb9c7ff,pink:0xff5eb8,cyan:0x54dfff,pinkPower:28,cyanPower:24,glow:0x39143e},neon:{bg:0x071b2b,hemi:0x83caff,pink:0xff36b8,cyan:0x20f4ff,pinkPower:42,cyanPower:40,glow:0x073c59},starlight:{bg:0x171a36,hemi:0xd9e4ff,pink:0xb69aff,cyan:0x8bdcff,pinkPower:13,cyanPower:16,glow:0x29245b}};const p=presets[mood]||presets.velvet;scene.background.set(p.bg);scene.fog.color.set(p.bg);hemi.color.set(p.hemi);pink.color.set(p.pink);cyan.color.set(p.cyan);pink.intensity=p.pinkPower;cyan.intensity=p.cyanPower;dance.material.emissive.set(p.glow);discoLight.color.set(p.pink);});
-  window.addEventListener("nocturne:travel-to",e=>{const place=e.detail?.place;const spots={"Skyline Lounge":{x:-7.2,z:-1.2,yaw:-Math.PI/2},"Moonlight Bar":{x:7.2,z:-1.8,yaw:Math.PI/2},"Night Gallery":{x:0,z:-7.6,yaw:0}};const spot=spots[place];if(!spot)return;camera.position.set(spot.x,1.68,spot.z);yaw=spot.yaw;pitch=0;moveX=moveY=0;joyPointer=null;if(knob)knob.style.transform="translate(-50%,-50%)";status.textContent=place.toUpperCase();direction.textContent="YOU ARE HERE · KEEP EXPLORING";});
+  window.addEventListener("nocturne:travel-to",e=>{const place=e.detail?.place;const spots={"Skyline Lounge":{x:-7.2,z:-1.2,yaw:-Math.PI/2},"Moonlight Bar":{x:7.2,z:-1.8,yaw:Math.PI/2},"Night Gallery":{x:0,z:-7.6,yaw:0},"Grand Floor":{x:0,z:5.5,yaw:0}};const spot=spots[place];if(!spot)return;camera.position.set(spot.x,1.68,spot.z);yaw=spot.yaw;pitch=0;moveX=moveY=0;joyPointer=null;if(knob)knob.style.transform="translate(-50%,-50%)";status.textContent=place.toUpperCase();direction.textContent="YOU ARE HERE · KEEP EXPLORING";});
   // Lounge on the left
   addBox(5,.5,4,-8,.25,-4,mat(0x39263b),true);
   for(const z of [-5.4,-2.6]){addBox(3,.8,1.1,-9,.65,z,velvet,true);addBox(3,.12,1.15,-9,1.1,z,mat(0x9b5777));}
