@@ -379,7 +379,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
  const canvas=document.getElementById("nocturne-3d-canvas"),viewport=document.getElementById("nocturne-3d-viewport");
  if(!canvas||!viewport)return;
  const status=document.getElementById("nocturne-3d-location"),direction=document.getElementById("nocturne-3d-direction"),stick=document.getElementById("nocturne-joystick"),knob=document.getElementById("nocturne-joystick-knob");
- let renderer,scene,camera,ready=false,active=false,raf=0,yaw=0,pitch=0,moveX=0,moveY=0,dragging=false,lastX=0,lastY=0,joyPointer=null,keys={};
+ let renderer,scene,camera,ready=false,active=false,walkPreviewActive=false,raf=0,yaw=0,pitch=0,moveX=0,moveY=0,dragging=false,lastX=0,lastY=0,joyPointer=null,keys={};
  const clock=new THREE.Clock(),colliders=[];
  const mat=(color,roughness=.65,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
  const addBox=(w,h,d,x,y,z,material,collide=false)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);if(collide)colliders.push({x,z,rx:w/2,rz:d/2});return m;};
@@ -491,8 +491,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
    camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;const x=camera.position.x,z=camera.position.z;status.textContent=z<-5&&x>4?"MOONLIGHT BAR":z<-5&&x<-4?"SKYLINE LOUNGE":z<-8?"NIGHT GALLERY":Math.abs(x)<5&&z<3?"THE GRAND FLOOR":"ROOFTOP TERRACE";direction.textContent=moving?"EXPLORING":"DRAG TO LOOK AROUND";renderer.render(scene,camera);}
   frame();
  }
- window.addEventListener("nocturne:venue-entered",()=>{build();active=true;clock.getDelta();});
- document.addEventListener("visibilitychange",()=>{active=!document.hidden&&!!document.getElementById("after-dark-room")&&!document.getElementById("after-dark-room").classList.contains("hidden");});
+ window.addEventListener("nocturne:venue-entered",()=>{build();walkPreviewActive=true;active=!document.hidden;clock.getDelta();});
+ document.addEventListener("visibilitychange",()=>{active=!document.hidden&&(walkPreviewActive||(!!document.getElementById("after-dark-room")&&!document.getElementById("after-dark-room").classList.contains("hidden")));});
 })();
 </script>
 </section>
