@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="./tiknation-icon.svg">
   <link rel="stylesheet" href="./styles.css?v=20270101-contrast-v2">
   <link rel="stylesheet" href="./magic-world.css?v=20261223-vip-lounge-v3">
-  <link rel="stylesheet" href="./nocturne-rebuild.css?v=20270101-v284">
+  <link rel="stylesheet" href="./nocturne-rebuild.css?v=20270101-v285">
   <title>TikNation — A World of Your Own</title>
   <link rel="stylesheet" href="./kaevoryn-academy.css?v=20261231-live-video-v1">
   <link rel="stylesheet" href="./contrast.css?v=20270101-accessibility-v4">
@@ -284,8 +284,17 @@
     <header class="nocturne-new-nav">
       <a class="nocturne-wordmark" href="#" aria-label="TikNation home"><span>✦</span> TIKNATION <i>AFTER HOURS</i></a>
       <span class="nocturne-nav-status"><b></b> THE NOCTURNE · 18+ CONCEPT</span>
-      <button type="button" class="nocturne-back-home" id="after-dark-return">← TIKNATION</button>
+      <div class="nocturne-nav-actions"><button type="button" class="nocturne-vip-info" id="nocturne-vip-info" aria-haspopup="dialog" aria-controls="nocturne-vip-dialog">VIP 18+</button><button type="button" class="nocturne-back-home" id="after-dark-return">← TIKNATION</button></div>
     </header>
+    <dialog class="nocturne-vip-dialog" id="nocturne-vip-dialog" aria-labelledby="nocturne-vip-title">
+      <button type="button" class="nocturne-vip-close" id="nocturne-vip-close" aria-label="Close access information">×</button>
+      <p class="nocturne-new-kicker">THE PRIVATE VENUE · 18+</p>
+      <h2 id="nocturne-vip-title">The night has another door.</h2>
+      <p>VIP After Dark is intended for adults aged 18 and older. The private entrance is still locked while we prepare secure, privacy-respecting age assurance and member safety protections.</p>
+      <div class="nocturne-vip-lock"><b>🔒 PRIVATE ACCESS TEMPORARILY LOCKED</b><span>No date-of-birth form, self-attestation checkbox or hidden link will be treated as age verification.</span></div>
+      <p class="nocturne-vip-footnote">Age assurance must be handled by a vetted provider, be privacy-conscious and remain free to members. This public walkthrough does not unlock adult features.</p>
+      <button type="button" class="nocturne-vip-done" id="nocturne-vip-done">BACK TO THE ROOFTOP</button>
+    </dialog>
 
     <section class="nocturne-new-hero" aria-labelledby="nocturne-new-title">
       <div class="nocturne-hero-grid"></div><div class="nocturne-hero-orb"></div>
@@ -366,6 +375,12 @@
 <script>
 (function(){
  const $=id=>document.getElementById(id),enter=$("after-dark-enter"),gate=$("after-dark-gate"),room=$("after-dark-room"),error=$("after-dark-age-error");
+ const vipDialog=$("nocturne-vip-dialog");
+ $("nocturne-vip-info")?.addEventListener("click",()=>vipDialog?.showModal());
+ const closeVip=()=>vipDialog?.close();
+ $("nocturne-vip-close")?.addEventListener("click",closeVip);
+ $("nocturne-vip-done")?.addEventListener("click",closeVip);
+ vipDialog?.addEventListener("click",event=>{if(event.target===vipDialog)closeVip();});
  if(!enter||!gate||!room)return;
  room.classList.add("hidden");gate.classList.remove("hidden");
  function enterVenue(){if(error)error.textContent="Secure age assurance is not connected yet. The private entrance remains locked.";return false;}
