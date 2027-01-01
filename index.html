@@ -507,7 +507,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   addBox(.035,2.05,.035,8.91,1.18,8.4,liftGlow);addBox(.035,2.05,.035,11.09,1.18,8.4,liftGlow);
   addBox(.52,.72,.12,11.58,1.25,8.35,liftFrame);addBox(.28,.12,.035,11.58,1.43,8.27,mat(0x83e6f0,.2,.25));
   const callButton=new THREE.Mesh(new THREE.CircleGeometry(.075,20),new THREE.MeshStandardMaterial({color:0x8ff4e9,emissive:0x37cdbb,emissiveIntensity:2}));callButton.position.set(11.58,1.12,8.265);scene.add(callButton);
-  addWorldSign("Sky Deck Lift","Rooftop elevator",-10,3.05,8.35,2.6);
+  addWorldSign("Sky Deck Lift","Rooftop elevator",10,3.05,8.35,2.6);
   const liftLight=new THREE.PointLight(0x70dbe8,7,5);liftLight.position.set(10,2.5,7.9);scene.add(liftLight);
   // Main rooftop entrance arch.
   addBox(3,.3,.3,0,3.3,9,cream);addBox(.3,3,.3,-1.5,1.8,9,cream);addBox(.3,3,.3,1.5,1.8,9,cream);
