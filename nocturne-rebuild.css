@@ -78,3 +78,21 @@
 
 
 #page-after-dark .nocturne-nav-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+
+
+/* v289 — compact Nocturne invitation on the TikNation home page */
+.home-nocturne-invite{position:relative;display:flex;align-items:center;gap:18px;min-height:112px;margin:18px 0 24px;padding:17px 22px;overflow:hidden;border:1px solid rgba(204,164,220,.28);border-radius:18px;background:radial-gradient(ellipse at 8% 50%,rgba(112,65,139,.28),transparent 42%),linear-gradient(110deg,#151326,#21152b 55%,#101a2b);box-shadow:0 12px 34px rgba(22,12,36,.13)}
+.home-nocturne-art{position:relative;flex:0 0 76px;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(192,139,220,.22),rgba(30,22,48,.15) 65%);border:1px solid rgba(225,193,232,.25);box-shadow:0 0 28px rgba(181,113,211,.16)}
+.home-nocturne-moon{font-size:44px;line-height:1;color:#e6c8ed;text-shadow:0 0 18px rgba(221,176,255,.55)}
+.home-nocturne-art i{position:absolute;width:56px;height:56px;border:1px solid rgba(224,187,235,.35);border-radius:50%;transform:rotateX(65deg)}
+.home-nocturne-art b{position:absolute;right:2px;top:3px;color:#f2d6a9;font-size:15px}
+.home-nocturne-copy{min-width:0;flex:1;color:#f5edf8}
+.home-nocturne-kicker{display:block;margin-bottom:5px;color:#d4addc;font-size:8px;font-weight:800;letter-spacing:.16em}
+.home-nocturne-copy h2{margin:0 0 4px;font-size:clamp(20px,3vw,27px);line-height:1.1;color:#fff}
+.home-nocturne-copy h2 em{font-style:normal;color:#d9b6e8}
+.home-nocturne-copy p{margin:0;color:#c2b5ca;font-size:11px;line-height:1.5}
+.home-nocturne-invite>button{flex:0 0 auto;border:1px solid rgba(231,202,237,.42);border-radius:999px;background:rgba(224,186,232,.12);color:#fff;padding:11px 15px;font-size:10px;font-weight:800;letter-spacing:.03em;cursor:pointer}
+.home-nocturne-invite>button span{margin-left:7px;color:#e8c6ef}
+.home-nocturne-invite>button:hover{background:rgba(224,186,232,.22)}
+@media(max-width:600px){.home-nocturne-invite{gap:11px;min-height:94px;margin:14px 0 19px;padding:12px;border-radius:15px}.home-nocturne-art{flex-basis:54px;width:54px;height:54px}.home-nocturne-moon{font-size:34px}.home-nocturne-art i{width:40px;height:40px}.home-nocturne-art b{font-size:11px;right:0;top:0}.home-nocturne-kicker{font-size:7px;letter-spacing:.11em}.home-nocturne-copy h2{font-size:20px}.home-nocturne-copy p{font-size:9px}.home-nocturne-invite>button{padding:9px 10px;font-size:8px;white-space:nowrap}}
+@media(max-width:370px){.home-nocturne-invite{gap:8px;padding:10px}.home-nocturne-art{flex-basis:44px;width:44px;height:44px}.home-nocturne-moon{font-size:29px}.home-nocturne-art i{width:34px;height:34px}.home-nocturne-copy h2{font-size:18px}.home-nocturne-copy p{font-size:8px}.home-nocturne-invite>button{padding:8px;font-size:7px}}
