@@ -33,3 +33,45 @@
 .nocturne-legacy-hooks{display:none!important}
 @media(max-width:760px){.nocturne-new-nav{height:64px}.nocturne-nav-status{display:none}.nocturne-new-hero{grid-template-columns:1fr;padding:48px 0 75px;min-height:auto}.nocturne-hero-side{height:230px;margin-top:10px}.nocturne-hero-disc{width:180px;height:180px}.nocturne-hero-ring.ring-a{width:300px;height:90px}.nocturne-hero-ring.ring-b{width:320px;height:110px}.nocturne-hero-bottom{gap:10px;font-size:7px}.nocturne-world-intro{grid-template-columns:1fr;gap:14px;padding-top:46px}.nocturne-destination-rail{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:44px}.nocturne-destination-rail button{border-bottom:1px solid rgba(255,255,255,.12)}.nocturne-destination-rail button:nth-child(2n){border-right:0}.nocturne-destination-rail button:last-child{grid-column:span 2;border-bottom:0}.nocturne-stage-heading{align-items:flex-start;flex-direction:column}.nocturne-3d-viewport{min-height:460px;height:64vh}.nocturne-joystick{width:80px;height:80px;left:12px;bottom:12px}.nocturne-interact-hud{bottom:110px;left:4%;transform:none;width:92%;font-size:10px}.nocturne-look-hint{right:10px;bottom:15px;font-size:7px}.nocturne-destination-details{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:45px}.nocturne-destination-details article:last-child{grid-column:span 2}.nocturne-access-panel{grid-template-columns:1fr;padding:22px;gap:22px}.nocturne-access-symbol{width:130px;height:130px}.nocturne-access-symbol b{font-size:44px}.nocturne-new-footer{flex-wrap:wrap}.nocturne-new-footer small{width:100%;margin:0}.nocturne-world-frame{padding:6px}.nocturne-world-frame-bottom{font-size:7px}}
 @media(max-width:380px){.nocturne-wordmark{font-size:10px}.nocturne-wordmark i{display:none}.nocturne-destination-details{grid-template-columns:1fr}.nocturne-destination-details article:last-child{grid-column:auto}.nocturne-interact-hud{font-size:9px}.nocturne-interact-hud button{padding:8px}}
+
+
+/* v284 — Nocturne single-screen control room: no long-page scrolling */
+#page-after-dark.active{height:calc(100dvh - 68px);min-height:0;overflow:hidden}
+#page-after-dark .nocturne-new-shell{height:100%;min-height:0;max-width:none;margin:0;padding:0 12px 8px;display:flex;flex-direction:column;overflow:hidden}
+#page-after-dark .nocturne-new-nav{height:52px;min-height:52px;flex:0 0 52px}
+#page-after-dark .nocturne-new-hero,
+#page-after-dark .nocturne-world-intro,
+#page-after-dark .nocturne-destination-details,
+#page-after-dark .nocturne-access-panel,
+#page-after-dark .nocturne-new-footer{display:none}
+#page-after-dark .nocturne-destination-rail{order:1;flex:0 0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:8px 0;gap:0}
+#page-after-dark .nocturne-destination-rail button{min-width:0;min-height:55px;padding:8px 5px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+#page-after-dark .nocturne-destination-rail button span{margin:0;font-size:8px}
+#page-after-dark .nocturne-destination-rail button b{font-size:clamp(7px,.8vw,10px);letter-spacing:.04em}
+#page-after-dark .nocturne-destination-rail button small{display:none}
+#page-after-dark .nocturne-world-stage{order:2;flex:1 1 auto;min-height:0;padding:0;display:flex;flex-direction:column}
+#page-after-dark .nocturne-stage-heading{display:none}
+#page-after-dark .nocturne-world-frame{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:5px}
+#page-after-dark .nocturne-world-frame-top{flex:0 0 auto;padding:5px 6px}
+#page-after-dark .nocturne-3d-viewport{height:auto;min-height:0;flex:1 1 auto}
+#page-after-dark .nocturne-world-frame-bottom{flex:0 0 auto;padding:6px}
+#page-after-dark .nocturne-world-note{display:none}
+#page-after-dark .nocturne-interact-hud{bottom:10px}
+#page-after-dark .nocturne-joystick{left:12px;bottom:12px;width:78px;height:78px}
+#page-after-dark .nocturne-joystick-knob{width:32px;height:32px}
+#page-after-dark .nocturne-look-hint{right:10px;bottom:10px}
+@media(max-width:760px){
+  #page-after-dark.active{height:calc(100dvh - 60px)}
+  #page-after-dark .nocturne-new-shell{padding:0 7px 6px}
+  #page-after-dark .nocturne-new-nav{height:44px;min-height:44px;flex-basis:44px}
+  #page-after-dark .nocturne-wordmark{font-size:9px}
+  #page-after-dark .nocturne-wordmark span{font-size:15px}
+  #page-after-dark .nocturne-back-home{padding:7px 10px;font-size:8px}
+  #page-after-dark .nocturne-destination-rail{margin:6px 0;grid-template-columns:repeat(5,minmax(0,1fr))}
+  #page-after-dark .nocturne-destination-rail button{min-height:48px;padding:5px 2px}
+  #page-after-dark .nocturne-destination-rail button b{font-size:7px;line-height:1.2}
+  #page-after-dark .nocturne-3d-hud span{font-size:7px;padding:6px}
+  #page-after-dark .nocturne-world-frame-bottom{font-size:7px;gap:5px}
+  #page-after-dark .nocturne-world-frame-bottom button{padding:6px;font-size:7px}
+  #page-after-dark .nocturne-joystick{width:70px;height:70px}
+}
