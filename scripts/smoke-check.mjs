@@ -36,6 +36,9 @@ const profileStats = html.match(/<div class="stats"[^>]*>[\s\S]*?<\/div>/)?.[0] 
 assert.doesNotMatch(profileStats, /<strong>\s*\d+\s*<\/strong>/, "Profile statistics must not contain fabricated hardcoded numbers");
 
 const app = await readFile(new URL("app.js", root), "utf8");
+const paymentRuntime = await readFile(new URL("supabase/functions/tiknation-payments/index.ts", root), "utf8");
+assert.ok(paymentRuntime.includes("Payment processing is disabled") && !paymentRuntime.includes("STRIPE_SECRET_KEY"), "TikNation payment processing must remain explicitly disabled");
+
 assert.ok(html.includes('id="auth-date-of-birth"') && html.includes('id="auth-beta-invite"'), "Signup must collect the private age-eligibility date and beta invitation code");
 assert.ok(app.includes("date_of_birth") && app.includes("beta_invite_code"), "Signup must send the required age and invitation metadata to Supabase");
 assert.ok(html.includes("invite-only during beta") && app.includes("invite-only during beta"), "Signup must explain the invite-only beta requirements");
