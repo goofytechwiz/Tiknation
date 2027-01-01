@@ -151,7 +151,9 @@ assert.ok(html.includes("privacy-respecting age-assurance provider") && html.inc
 assert.ok(html.includes("Continuous illuminated promenade") && html.includes("Clear walking lanes skirt the dance floor"), "Nocturne destinations must share illuminated physical walking routes");
 assert.ok(html.includes('type:"dance"') && html.includes('CHANGE LIGHTS · E') && html.includes('nocturne:set-mood'), "Grand Floor must provide an interactive lighting mood change");
 assert.ok(html.includes('type:"elevator"') && html.includes('elevatorAtTop?6.18-4.5*eased'), "Nocturne lift must support the return journey from the upper terrace");
-assert.ok(html.includes('data-nocturne-preview-destination="Skyline Lounge"') && html.includes('data-nocturne-preview-destination="Moonlight Bar"') && html.includes('data-nocturne-preview-destination="Night Gallery"') && html.includes('data-nocturne-preview-destination="Sky Deck Lift"'), "Every Nocturne destination must remain reachable from the public preview shortcuts");
+assert.ok(!html.includes('class="nocturne-destination-rail"') && html.includes("const walkRoutes=[") && html.includes('type:"bar"') && html.includes('type:"gallery"') && html.includes('type:"elevator"') && html.includes('Skyline Lounge') && html.includes('Moonlight Bar') && html.includes('Night Gallery') && html.includes('Sky Deck Lift'), "Midnight District destinations must remain physically discoverable in the walk-first world without a destination shortcut rail");
+assert.ok(html.includes("startDistrictAmbience") && html.includes("AudioContext") && html.includes("moteGeometry"), "Midnight District must provide user-initiated ambient sound and atmospheric light motes");
+assert.ok(html.includes("Moonlit Citrus") && html.includes("Living Memories"), "Moonlight Bar and Night Gallery must provide interactive preview experiences");
 assert.ok(app.includes('launchParams.has("midnight-district")') && app.includes('go("after-dark")'), "The Midnight District preview link must open the district directly");
 assert.ok(!html.includes("VIP After Dark is a separate 18+ destination"), "Retired VIP After Dark promotion must not return");
 
