@@ -1,0 +1,89 @@
+/* TikNation readability layer — loaded after every theme and feature stylesheet. */
+:root{--muted:#41495a}
+#main-content .eyebrow{color:#55416f}
+#main-content .section-subtitle,
+#main-content .subcopy,
+#main-content .post-body p,
+#main-content .post-actions,
+#main-content .live-person small,
+#main-content .live-card-body p,
+#main-content .notice p,
+#main-content .create-option small,
+#main-content .community-info p,
+#main-content .profile-head p,
+#main-content .profile-bio,
+#main-content .stats span,
+#main-content .empty-state,
+#main-content .setting-row p,
+#main-content .settings-note,
+#main-content .settings-action{color:#343b4c}
+#main-content .text-button{color:#a52e49}
+#main-content .quick-links button{color:#182333}
+#main-content .quick-links button span{color:#d9ff45}
+#main-content .chip{color:#263242}
+#main-content .feed-mode-status{color:#343b4c}
+#page-home .hero-copy p{color:#34384b}
+#page-home .hero-copy .eyebrow{color:#59436f}
+#page-home #faith-trust-dust{color:#563d79}
+#page-home .explore-worlds-heading p,
+#page-home .portal-copy p,
+#page-home .home-entertainment-invite p,
+#page-home .explore-worlds-footnote{color:#343b4c}
+#page-home .portal-copy .portal-kicker{color:#59436f}
+#main-content .creator-tip p,
+#main-content .community-footer p,
+#main-content .welcome-row .subcopy,
+#main-content .page-intro .subcopy{color:#e4e8ee}
+#main-content .creator-tip span,
+#main-content .community-footer strong{color:#d9ff45}
+#main-content .nav-item,
+#main-content .nav-create{color:#d4dbe4}
+#main-content .nav-item.active{color:#111a27}
+#main-content .nav-create{color:#fff}
+#main-content .settings-footnote{color:#59436f}
+#main-content .ka-academy-progress p:not(.eyebrow),
+#main-content .ka-academy-heading>div>p:not(.eyebrow),
+#main-content .ka-academy-department p,
+#main-content .ka-academy-lesson p,
+#main-content .ka-academy-local-note,
+#main-content .ka-academy-community-grid p,
+#main-content .ka-academy-bottom-note p,
+#main-content .ka-academy-lesson-guide p,
+#main-content .ka-academy-lesson-guide li,
+#main-content .ka-academy-live-card>p,
+#main-content .ka-academy-small-status,
+#main-content .ka-academy-live-footnote,
+#main-content .ka-workshop-item p,
+#main-content .ka-admin-application p,
+#main-content .ka-instructor-item span,
+#main-content .ka-instructor-item p,
+#main-content .ka-video-heading p,
+#main-content .ka-video-note{color:#343b4c}
+#main-content .ka-academy-department small,
+#main-content .ka-academy-lesson span,
+#main-content .ka-academy-community-grid small,
+#main-content .ka-academy-lesson-guide summary{color:#594078}
+#main-content .ka-academy-hero-copy>p:not(.eyebrow),
+#main-content .ka-academy-hero-copy .ka-academy-promise{color:#fff1d7}
+#main-content .ka-academy-memory-copy ul{color:#40394f}
+#main-content .ka-academy-ethics{color:#634918}
+#main-content .ka-academy-live-status,
+#main-content .ka-video-status{color:#343044}
+#main-content .ka-workshop-empty{color:#343044}
+#main-content .ka-workshop-empty strong{color:#211a31}
+#main-content button:focus-visible,
+#main-content a:focus-visible,
+#main-content input:focus-visible,
+#main-content textarea:focus-visible,
+#main-content select:focus-visible{outline:3px solid #4b368c;outline-offset:3px}
+@media(max-width:600px){
+ #main-content .section-subtitle,
+ #main-content .subcopy,
+ #main-content .live-card-body p,
+ #main-content .community-info p,
+ #main-content .setting-row p,
+ #main-content .settings-note{font-size:13px;line-height:1.55}
+ #main-content .post-body p{font-size:14px;line-height:1.6}
+ #main-content .text-button{font-size:13px}
+ #main-content .quick-links button{font-size:13px;min-height:50px}
+}
