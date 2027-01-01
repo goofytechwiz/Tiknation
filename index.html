@@ -299,6 +299,29 @@
       <article class="nocturne-preview-scene preview-gallery"><div class="preview-scene-art" aria-hidden="true"><span class="preview-gallery-orbit"></span><span class="preview-gallery-star">✦</span><span class="preview-scene-word">NIGHT GALLERY</span></div><div class="preview-scene-copy"><span>03 · CREATOR SPOTLIGHTS</span><h3>Night Gallery</h3><p>A future showcase for original art, themed nights and community creativity.</p></div></article>
     </div>
     <p class="nocturne-preview-footnote">✧ This preview is open to everyone. The 18+ venue itself remains locked until privacy-respecting age assurance and safety protections are ready.</p>
+    <section class="nocturne-walk-preview" aria-label="All-ages architectural walkthrough preview">
+      <div class="nocturne-preview-heading"><div><p class="nocturne-eyebrow">EXPLORE THE SPACE</p><h2>One connected world. No room-to-room loading.</h2><p>Try the walkable architectural prototype. This is an all-ages environment preview only; the 18+ venue and its social features remain locked.</p></div><span class="nocturne-preview-lock">✦ WORLD TEST</span></div>
+      <div class="nocturne-preview-route-controls" aria-label="Walkable world destinations">
+        <button type="button" id="nocturne-preview-start">✦ START EXPLORING</button>
+        <button type="button" data-nocturne-preview-destination="Skyline Lounge">SKYLINE LOUNGE</button>
+        <button type="button" data-nocturne-preview-destination="Moonlight Bar">MOONLIGHT BAR</button>
+        <button type="button" data-nocturne-preview-destination="Night Gallery">NIGHT GALLERY</button>
+        <button type="button" data-nocturne-preview-destination="Grand Floor">GRAND FLOOR</button>
+      </div>
+      <p class="nocturne-3d-note">Walk with the joystick or W A S D. Drag to look around. Use the destination shortcuts to jump to a part of the connected layout.</p>
+          <section class="nocturne-3d-section" aria-label="Walkable 3D rooftop nightclub">
+      <div class="nocturne-3d-heading"><div><p class="nocturne-eyebrow">STEP INSIDE THE WORLD</p><h3>Walk the rooftop in 3D</h3><p>Explore the dance floor, Skyline Lounge, Moonlight Bar and Night Gallery.</p></div><span class="nocturne-3d-live">✦ WALKABLE WORLD</span></div>
+      <div class="nocturne-3d-viewport nocturne-walk-viewport" id="nocturne-3d-viewport">
+        <canvas id="nocturne-3d-canvas" aria-label="Interactive 3D rooftop. Use the joystick to walk and drag to look around."></canvas>
+        <div class="nocturne-3d-hud"><span id="nocturne-3d-location">ROOFTOP · GRAND FLOOR</span><span id="nocturne-3d-direction">READY TO EXPLORE</span></div>
+        <div class="nocturne-joystick" id="nocturne-joystick" aria-label="Movement joystick"><div class="nocturne-joystick-knob" id="nocturne-joystick-knob"></div></div>
+        <div class="nocturne-look-hint">DRAG TO LOOK · MOVE WITH JOYSTICK</div>
+      </div>
+      <div class="nocturne-3d-controls"><button type="button" id="nocturne-3d-reset">↺ RESET POSITION</button><button type="button" id="nocturne-3d-fullscreen">⛶ FULLSCREEN</button></div>
+      <p class="nocturne-3d-note" id="nocturne-3d-note">Use the on-screen joystick to walk. Drag across the scene to turn your view. On a computer, use W A S D or the arrow keys and drag to look.</p>
+    </section>
+      <p class="nocturne-preview-footnote">Prototype note: movement, lighting, animated visitors and room layout are being tested here. Real accounts, chat, bookings, drinks, events and adult access are not enabled.</p>
+    </section>
   </section>
   <section class="nocturne-entry nocturne-verification-locked" id="after-dark-gate">
     <div class="nocturne-entry-mark"><span>✦</span><strong>18<sup>+</sup></strong><small>VERIFIED ACCESS ONLY</small></div>
@@ -312,17 +335,7 @@
   </section>
   <div id="after-dark-room" class="nocturne-room hidden">
     <div class="nocturne-welcome"><div><p class="nocturne-eyebrow">WELCOME TO THE ROOFTOP</p><h2>Your night. Your atmosphere.</h2></div><span class="nocturne-open-label"><i></i> VENUE PREVIEW OPEN</span></div>
-    <section class="nocturne-3d-section" aria-label="Walkable 3D rooftop nightclub">
-      <div class="nocturne-3d-heading"><div><p class="nocturne-eyebrow">STEP INSIDE THE WORLD</p><h3>Walk the rooftop in 3D</h3><p>Explore the dance floor, Skyline Lounge, Moonlight Bar and Night Gallery.</p></div><span class="nocturne-3d-live">✦ WALKABLE WORLD</span></div>
-      <div class="nocturne-3d-viewport nocturne-walk-viewport" id="nocturne-3d-viewport">
-        <canvas id="nocturne-3d-canvas" aria-label="Interactive 3D rooftop. Use the joystick to walk and drag to look around."></canvas>
-        <div class="nocturne-3d-hud"><span id="nocturne-3d-location">ROOFTOP · GRAND FLOOR</span><span id="nocturne-3d-direction">READY TO EXPLORE</span></div>
-        <div class="nocturne-joystick" id="nocturne-joystick" aria-label="Movement joystick"><div class="nocturne-joystick-knob" id="nocturne-joystick-knob"></div></div>
-        <div class="nocturne-look-hint">DRAG TO LOOK · MOVE WITH JOYSTICK</div>
-      </div>
-      <div class="nocturne-3d-controls"><button type="button" id="nocturne-3d-reset">↺ RESET POSITION</button><button type="button" id="nocturne-3d-fullscreen">⛶ FULLSCREEN</button></div>
-      <p class="nocturne-3d-note" id="nocturne-3d-note">Use the on-screen joystick to walk. Drag across the scene to turn your view. On a computer, use W A S D or the arrow keys and drag to look.</p>
-    </section>
+
     <section class="nocturne-floor" id="nocturne-dance-floor">
       <div class="nocturne-floor-sky"><span class="nocturne-star star-a">✦</span><span class="nocturne-star star-b">✧</span><span class="nocturne-star star-c">✦</span><div class="nocturne-discoball">✧</div><div class="nocturne-floor-sign">THE GRAND FLOOR<small>LET THE NIGHT MOVE YOU</small></div></div>
       <div class="nocturne-floor-deck"><div class="nocturne-dancer" id="nocturne-dancer"><span>✦</span></div><div class="nocturne-floor-controls"><button type="button" id="after-dark-sit-dance" class="nocturne-primary">♫ START DANCING</button><button type="button" id="nocturne-stop-dance" class="nocturne-secondary">PAUSE</button><span id="after-dark-walk-status" role="status" aria-live="polite">The dance floor is yours.</span></div></div>
@@ -348,6 +361,9 @@
  function enterVenue(){if(error)error.textContent="The secure age-verification service is not connected yet. VIP After Dark remains locked.";return false;}
  enter.addEventListener("click",enterVenue);
  $("after-dark-return")?.addEventListener("click",()=>{const home=document.querySelector('[data-go="home"]');if(home)home.click();else{document.querySelectorAll("main .page").forEach(p=>p.classList.toggle("active",p.id==="page-home"));}});
+ const previewStart=$("nocturne-preview-start");
+ previewStart?.addEventListener("click",()=>{window.dispatchEvent(new CustomEvent("nocturne:venue-entered"));previewStart.textContent="✓ WALKTHROUGH ACTIVE";document.getElementById("nocturne-3d-viewport")?.scrollIntoView({behavior:"smooth",block:"center"});});
+ document.querySelectorAll("[data-nocturne-preview-destination]").forEach(b=>b.addEventListener("click",()=>{window.dispatchEvent(new CustomEvent("nocturne:venue-entered"));window.dispatchEvent(new CustomEvent("nocturne:travel-to",{detail:{place:b.dataset.nocturnePreviewDestination}}));document.getElementById("nocturne-3d-viewport")?.scrollIntoView({behavior:"smooth",block:"center"});}));
  let dancing=false;function dance(on){dancing=on;$("nocturne-dance-floor").classList.toggle("is-dancing",on);$("after-dark-sit-dance").textContent=on?"♫ DANCING · STOP":"♫ START DANCING";$("after-dark-walk-status").textContent=on?"Dance floor activated. Enjoy the rhythm!":"Dance paused. Take a breath."; }
  $("after-dark-sit-dance").addEventListener("click",()=>dance(!dancing));$("nocturne-stop-dance").addEventListener("click",()=>dance(false));
  document.querySelectorAll("[data-vip-vibe]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-vip-vibe]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));room.dataset.mood=b.dataset.vipVibe;$("after-dark-status").textContent=b.dataset.vipVibe.charAt(0).toUpperCase()+b.dataset.vipVibe.slice(1)+" atmosphere selected.";window.dispatchEvent(new CustomEvent("nocturne:set-mood",{detail:{mood:b.dataset.vipVibe}}));}));
