@@ -1,11 +1,11 @@
-const CACHE = "tiknation-shell-v266";
+const CACHE = "tiknation-shell-v267";
 const CORE = [
   "./",
   "./index.html",
   "./safety-handbook.html",
   "./styles.css?v=20261231-kaevoryn-academy-v1",
   "./kaevoryn-academy.css?v=20261231-live-video-v1",
-  "./kaevoryn-academy.js?v=20261231-live-video-v1",
+  "./kaevoryn-academy.js?v=20261231-live-video-v2",
   "./kaevoryn-video.js?v=20261231-video-v1",
   "./magic-world.css?v=20261223-age-verification-lock-v1",
   "./app.js?v=20261231-kaevoryn-academy-v1",
