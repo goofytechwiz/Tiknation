@@ -317,12 +317,7 @@
 </section>
 <script>
 (function(){
- const $=id=>document.getElementById(id),room=$("after-dark-room");
- $("after-dark-return")?.addEventListener("click",()=>{const home=document.querySelector('[data-go="home"]');if(home)home.click();else{document.querySelectorAll("main .page").forEach(p=>p.classList.toggle("active",p.id==="page-home"));}});
- const start=$("nocturne-preview-start");
- start?.addEventListener("click",()=>{window.dispatchEvent(new CustomEvent("nocturne:venue-entered"));start.textContent="✓ WALKTHROUGH ACTIVE";$("nocturne-3d-viewport")?.scrollIntoView({behavior:"smooth",block:"center"});});
- document.querySelectorAll("[data-nocturne-preview-destination]").forEach(button=>button.addEventListener("click",()=>{window.dispatchEvent(new CustomEvent("nocturne:venue-entered"));window.dispatchEvent(new CustomEvent("nocturne:travel-to",{detail:{place:button.dataset.nocturnePreviewDestination}}));$("nocturne-3d-viewport")?.scrollIntoView({behavior:"smooth",block:"center"});}));
- window.tikNationAfterDarkEnter=enterVenue;
+ document.getElementById("after-dark-return")?.addEventListener("click",()=>{const home=document.querySelector('[data-go="home"]');if(home)home.click();else{document.querySelectorAll("main .page").forEach(p=>p.classList.toggle("active",p.id==="page-home"));}});
 })();
 </script>
 <script type="module">
@@ -339,7 +334,7 @@ import { VRButton } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/js
  function build(){
   if(ready)return;ready=true;
   renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setClearColor(0x11172a);renderer.xr.enabled=true;
-  const vrEntry=VRButton.createButton(renderer);vrEntry.className="nocturne-vr-entry";vrEntry.setAttribute("aria-label","Enter Midnight District in a supported VR headset");document.querySelector(".nocturne-world-frame-bottom")?.appendChild(vrEntry);
+  const vrEntry=VRButton.createButton(renderer);vrEntry.className="nocturne-vr-entry";vrEntry.setAttribute("aria-label","Enter Midnight District in a supported VR headset");vrEntry.style.position="static";vrEntry.style.left="auto";vrEntry.style.bottom="auto";vrEntry.style.transform="none";document.querySelector(".nocturne-world-frame-bottom")?.appendChild(vrEntry);
   scene=new THREE.Scene();scene.background=new THREE.Color(0x11172a);scene.fog=new THREE.Fog(0x11172a,24,58);
   camera=new THREE.PerspectiveCamera(72,1,.1,100);camera.position.set(0,1.68,7);
   const hemi=new THREE.HemisphereLight(0xb9c7ff,0x241528,2.0);scene.add(hemi);
