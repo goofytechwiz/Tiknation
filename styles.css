@@ -2893,3 +2893,14 @@ button:disabled{opacity:.72;cursor:not-allowed}
 #page-after-dark .nocturne-preview-footnote{margin:16px 0 0;color:#e1d4c2;font-size:11px;line-height:1.55}
 @media(max-width:700px){#page-after-dark .nocturne-preview-heading{align-items:flex-start;flex-direction:column}#page-after-dark .nocturne-preview-scenes{grid-template-columns:1fr}#page-after-dark .preview-scene-art{min-height:145px}}
 @media(prefers-reduced-motion:reduce){#page-after-dark .nocturne-preview-scene *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* Connected Nocturne architecture walkthrough — public prototype only. */
+#page-after-dark .nocturne-walk-preview{margin:26px 0 34px;padding:clamp(16px,3vw,28px);border:1px solid #e8c88b66;background:linear-gradient(145deg,#101a2b,#171b30 62%,#21182b);box-shadow:0 20px 54px #0005}
+#page-after-dark .nocturne-preview-route-controls{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 10px}
+#page-after-dark .nocturne-preview-route-controls button{min-height:42px;padding:10px 14px;border:1px solid #e8c88b88;background:#18283a;color:#f8e8cf;font-size:10px;font-weight:800;letter-spacing:.09em;cursor:pointer}
+#page-after-dark .nocturne-preview-route-controls button:first-child{background:linear-gradient(120deg,#87613d,#573e67);border-color:#f1d29c;color:#fff}
+#page-after-dark .nocturne-walk-preview .nocturne-3d-section{margin:14px 0 0}
+#page-after-dark .nocturne-walk-preview .nocturne-3d-viewport{min-height:420px}
+#page-after-dark .nocturne-walk-preview .nocturne-3d-note{color:#d8d5df}
+@media(max-width:600px){#page-after-dark .nocturne-walk-preview .nocturne-3d-viewport{min-height:390px}#page-after-dark .nocturne-preview-route-controls button{flex:1 1 calc(50% - 9px)}}
