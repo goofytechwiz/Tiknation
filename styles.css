@@ -2865,3 +2865,31 @@ button:disabled{opacity:.72;cursor:not-allowed}
   .ka-academy-lesson button,.ka-academy-bottom-note button{font-size:11px;min-height:42px}
   .text-button{font-size:12px}
 }
+
+/* VIP After Dark public preview: atmospheric concept cards stay visible while the 18+ venue remains locked. */
+#page-after-dark .nocturne-public-preview{margin:0 0 30px;padding:clamp(18px,3vw,30px);border:1px solid #e8c88b55;background:linear-gradient(145deg,#121d30,#1e192b 65%,#10232c);box-shadow:0 18px 48px #0005}
+#page-after-dark .nocturne-preview-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}
+#page-after-dark .nocturne-preview-heading h2{max-width:650px;margin:0;color:#fff2df;font:400 clamp(25px,4vw,39px)/1.12 Georgia,serif}
+#page-after-dark .nocturne-preview-heading p:not(.nocturne-eyebrow){max-width:620px;margin:10px 0 0;color:#d1d2d9;line-height:1.6}
+#page-after-dark .nocturne-preview-lock{flex:0 0 auto;padding:9px 12px;border:1px solid #e8c88b88;color:#f2d7a8;font-size:9px;font-weight:900;letter-spacing:.12em}
+#page-after-dark .nocturne-preview-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#page-after-dark .nocturne-preview-scene{min-width:0;overflow:hidden;border:1px solid #ffffff20;background:#0b1422}
+#page-after-dark .preview-scene-art{position:relative;display:grid;place-items:center;min-height:170px;overflow:hidden}
+#page-after-dark .preview-scene-word{position:absolute;z-index:3;bottom:13px;left:14px;color:#fff4e4;font-size:10px;font-weight:900;letter-spacing:.16em;text-shadow:0 2px 12px #000}
+#page-after-dark .preview-grand-floor .preview-scene-art{background:radial-gradient(ellipse at 50% 120%,#ff4f9c88,transparent 48%),linear-gradient(145deg,#17213d,#452346 55%,#101a2d)}
+#page-after-dark .preview-discoball{position:absolute;top:25px;left:50%;width:58px;height:58px;display:grid;place-items:center;transform:translateX(-50%);border:1px solid #fff1c9;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#a9d9e7 25%,#65517f 60%,#1b2942);box-shadow:0 0 34px #e8c88b99;color:#fff;font-size:26px}
+#page-after-dark .preview-beam{position:absolute;top:60px;width:4px;height:130px;transform-origin:top;background:linear-gradient(#f6d99a88,transparent);filter:blur(2px)}
+#page-after-dark .preview-beam.beam-one{left:28%;transform:rotate(24deg)}#page-after-dark .preview-beam.beam-two{right:28%;transform:rotate(-24deg)}
+#page-after-dark .preview-skyline .preview-scene-art{background:linear-gradient(180deg,#152541,#6b4565 60%,#151b2b)}
+#page-after-dark .preview-moon{position:absolute;top:24px;right:25%;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#fff0c7,#dba4b4);box-shadow:0 0 34px #f1d1b788}
+#page-after-dark .preview-skyline-buildings{position:absolute;inset:auto 0 0;height:62%;background:repeating-linear-gradient(90deg,#0b1425 0 22px,#1c2b43 22px 42px,#0b1425 42px 56px);clip-path:polygon(0 38%,10% 38%,10% 10%,20% 10%,20% 52%,32% 52%,32% 0,43% 0,43% 35%,55% 35%,55% 15%,67% 15%,67% 48%,80% 48%,80% 8%,91% 8%,91% 34%,100% 34%,100% 100%,0 100%)}
+#page-after-dark .preview-gallery .preview-scene-art{background:radial-gradient(ellipse at center,#47305f,#151b32 65%,#0c1424)}
+#page-after-dark .preview-gallery-orbit{width:105px;height:105px;border:1px solid #d9b9ff99;border-radius:50%;transform:rotate(-28deg) scaleY(.45);box-shadow:0 0 30px #bd8dff66}
+#page-after-dark .preview-gallery-star{position:absolute;color:#f6dba9;font-size:42px;text-shadow:0 0 24px #e8c88b}
+#page-after-dark .preview-scene-copy{padding:14px}
+#page-after-dark .preview-scene-copy>span{color:#e8c88b;font-size:8px;font-weight:900;letter-spacing:.14em}
+#page-after-dark .preview-scene-copy h3{margin:7px 0;color:#fff2df;font:400 22px Georgia,serif}
+#page-after-dark .preview-scene-copy p{margin:0;color:#cdd0d9;font-size:12px;line-height:1.55}
+#page-after-dark .nocturne-preview-footnote{margin:16px 0 0;color:#e1d4c2;font-size:11px;line-height:1.55}
+@media(max-width:700px){#page-after-dark .nocturne-preview-heading{align-items:flex-start;flex-direction:column}#page-after-dark .nocturne-preview-scenes{grid-template-columns:1fr}#page-after-dark .preview-scene-art{min-height:145px}}
+@media(prefers-reduced-motion:reduce){#page-after-dark .nocturne-preview-scene *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
