@@ -2904,3 +2904,11 @@ button:disabled{opacity:.72;cursor:not-allowed}
 #page-after-dark .nocturne-walk-preview .nocturne-3d-viewport{min-height:420px}
 #page-after-dark .nocturne-walk-preview .nocturne-3d-note{color:#d8d5df}
 @media(max-width:600px){#page-after-dark .nocturne-walk-preview .nocturne-3d-viewport{min-height:390px}#page-after-dark .nocturne-preview-route-controls button{flex:1 1 calc(50% - 9px)}}
+
+
+/* Nocturne connected-world interaction HUD */
+.nocturne-interact-hud{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:12px;width:min(92%,620px);padding:10px 12px;border:1px solid rgba(232,200,139,.42);border-radius:14px;background:rgba(12,13,27,.84);backdrop-filter:blur(12px);color:#f8e9d5;box-shadow:0 12px 36px rgba(0,0,0,.28)}
+.nocturne-interact-hud span{font-size:12px;line-height:1.4;flex:1}
+.nocturne-interact-hud button{border:1px solid rgba(236,190,130,.7);border-radius:999px;padding:10px 15px;background:linear-gradient(135deg,#9b5b89,#58406f);color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+.nocturne-interact-hud button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:560px){.nocturne-interact-hud{bottom:12px;gap:8px;padding:8px}.nocturne-interact-hud span{font-size:10px}.nocturne-interact-hud button{font-size:9px;padding:9px 10px}}
