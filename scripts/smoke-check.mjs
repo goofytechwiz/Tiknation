@@ -146,8 +146,8 @@ assert.ok(!html.includes("membership-billing.js"), "The public app must not load
 assert.ok(!html.includes('id="supporter-checkout"') && !html.includes('id="membership-manage"'), "The public app must not expose checkout or paid membership controls");
 assert.ok(html.includes("A community,") && html.includes("not a business."), "The homepage must clearly present TikNation as a free community");
 assert.ok(!html.includes("Join Supporter") && !html.includes("$4.99/month"), "Paid supporter offers must not appear in the public app");
-assert.ok(html.includes('id="nocturne-public-preview"') && html.includes("The Grand Floor") && html.includes("Skyline Lounge") && html.includes("Night Gallery") && html.includes("ACCESS LOCKED"), "VIP After Dark must show a public concept preview while its 18+ entry remains locked");
-assert.ok(html.includes("privacy-respecting option at no cost to members"), "VIP age assurance must remain free to members and fail closed until a vetted provider is ready");
+assert.ok(html.includes('id="page-after-dark"') && html.includes('id="nocturne-3d-canvas"') && html.includes("Grand Floor") && html.includes("Skyline Lounge") && html.includes("Night Gallery") && html.includes("ACCESS TEMPORARILY LOCKED"), "The Nocturne must provide one connected public world preview while private 18+ entry remains locked");
+assert.ok(html.includes("privacy-respecting age-assurance provider") && html.includes("free to members") && html.includes('id="after-dark-enter" disabled'), "VIP age assurance must remain free to members and fail closed until a vetted provider is ready");
 assert.ok(html.includes("VIP After Dark is a separate 18+ destination and is not open yet") && html.includes("Preview VIP After Dark · Access locked") && html.includes('data-go="after-dark"'), "VIP After Dark preview must be reachable while secure entry remains locked");
 
 const requiredIds = [
