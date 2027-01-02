@@ -1,4 +1,4 @@
-const CACHE = "tiknation-shell-v295";
+const CACHE = "tiknation-shell-v296";
 const CORE = [
   "./",
   "./index.html",
@@ -10,6 +10,8 @@ const CORE = [
   "./kaevoryn-video.js?v=20261231-video-v1",
   "./magic-world.css?v=20261223-age-verification-lock-v1",
   "./nocturne-rebuild.css?v=20270101-v293",
+  "./entertainment-world.css?v=20270102-v1",
+  "./grand-stage-3d.js?v=20270102-entertainment-world-v1",
   "./app.js?v=20270101-live-eligibility-v295",
   "./grand-stage-3d.js?v=20261221-dynamic-lights-v2",
   "./after-dark-3d.js?v=20261223-vip-canvas-bindings-v2",
@@ -60,7 +62,7 @@ self.addEventListener("fetch", event => {
     path.endsWith("/tiknation");
   const isAppScript = path.endsWith("/app.js") || path.endsWith("/holovision.js") ||
     path.endsWith("/supabase-config.js");
-  const isStylesheet = path.endsWith("/styles.css") || path.endsWith("/magic-world.css") || path.endsWith("/nocturne-rebuild.css");
+  const isStylesheet = path.endsWith("/styles.css") || path.endsWith("/magic-world.css") || path.endsWith("/nocturne-rebuild.css") || path.endsWith("/entertainment-world.css");
 
   // Prefer the newest deployed app shell, while keeping the last good copy offline.
   if (isStylesheet || isHtml || isAppScript) {
