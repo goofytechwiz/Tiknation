@@ -74,6 +74,8 @@
     for(const side of [-1,1]){const portalMat=material(0x18263d,.3,.35,{emissive:side<0?0x155b83:0x71335f,emissiveIntensity:.5});box(.22,5.8,.22,portalMat,side*17.58,3.05,-29.1);box(.22,5.8,.22,portalMat,side*17.58,3.05,-25.7);const label=makeText("BACKSTAGE",side<0?0x8cecff:0xffa4dc);label.position.set(side*17.35,5.6,-27.35);label.rotation.y=side<0?Math.PI/2:-Math.PI/2;scene.add(label);for(let z=-34;z<=-20;z+=3.5){const guide=box(5.8,.035,.12,material(0xffffff,.35,.1,{emissive:side<0?0x36bfff:0xff65c3,emissiveIntensity:1.5}),side*21.6,.105,z);guide.castShadow=false;}}
     for(const side of [-1,1]){
       box(8,.2,24,wingMat,side*21.6,-.02,-27);box(.5,8,24,wall,side*25.7,4,-27);box(8,8,.5,wall,side*21.6,4,-39);
+      // Seal the corridor from the public foyer; the only walk-in is through its side doorway from the stage deck.
+      box(8,8,.5,wall,side*21.6,4,-14.5);addCollider(side*21.6,-14.5,8,.65);
       box(.5,8,5,wall,side*17.55,4,-36.5);box(.5,8,5,wall,side*17.55,4,-16.5);
       for(const z of [-35,-28,-21]){const c=side<0?0x65dfff:0xff80cf;const practical=box(.12,.7,.12,material(0xffffff,.25,.1,{emissive:c,emissiveIntensity:2}),side*24.9,3.8,z);practical.castShadow=false;sideGlow(side*23.8,z,c,2.6,14);}
     }
