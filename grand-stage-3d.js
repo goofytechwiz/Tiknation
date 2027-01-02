@@ -98,8 +98,8 @@
       box(.32,5.8,.38,frameMat,def.x-6.1,2.9,def.z+5.25);
       box(.32,5.8,.38,frameMat,def.x+6.1,2.9,def.z+5.25);
       box(12.5,.34,.42,frameMat,def.x,5.75,def.z+5.25);
-      const sign=makeText(def.name,0xffffff);sign.scale.set(5.4,1.15,1);sign.position.set(def.x,6.9,def.z+5.05);scene.add(sign);
-      const sub=makeText(def.sub,def.color);sub.scale.set(3.2,.58,1);sub.position.set(def.x,5.95,def.z+5.02);scene.add(sub);
+      const sign=makeText(def.name,0xffffff);sign.scale.set(3.1,1.0,1);sign.position.set(def.x,6.9,def.z+5.05);scene.add(sign);
+      const sub=makeText(def.sub,def.color);sub.scale.set(2.15,.48,1);sub.position.set(def.x,5.95,def.z+5.02);scene.add(sub);
       // A distinct focal point for every space, visible from the shared plaza.
       const deckMat=material(def.accent,.28,.42,{emissive:def.accent,emissiveIntensity:.42});
       box(7,.55,3.2,deckMat,def.x,.42,def.z-2.1);
