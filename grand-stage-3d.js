@@ -156,7 +156,7 @@
   function start(){if(active)return;active=true;clock.start();resize();animate();}
   function stop(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;}
   function teleport(where){if(where==="entrance"){camera.position.set(0,1.72,14.5);yaw=0;}else if(where==="stage"){camera.position.set(0,2.92,-18);yaw=0;}else if(where==="backstage"){camera.position.set(-20,1.72,-28);yaw=0;}else if(where==="concert"){camera.position.set(-16,1.72,60);yaw=0;}else if(where==="talent"){camera.position.set(0,1.72,103);yaw=0;}else if(where==="dance"){camera.position.set(16,1.72,60);yaw=0;}else if(where==="games"){camera.position.set(-16,1.72,91);yaw=0;}else if(where==="backstage-world"){camera.position.set(16,1.72,91);yaw=0;}pitch=0;camera.rotation.set(pitch,yaw,0,"YXZ");}
-  // Keyboard and mouse-look.
+  const enterButton=document.getElementById("grand-stage-enter");if(enterButton)enterButton.addEventListener("click",activateNearby);\n  // Keyboard and mouse-look.
   function activateNearby(){const zone=destinationZones.find(item=>Math.hypot(camera.position.x-item.x,camera.position.z-item.z)<item.radius);if(!zone){if(status)status.textContent="Walk closer to a glowing venue entrance to activate its experience.";return;}zone.activatedUntil=Date.now()+6500;if(status)status.textContent=zone.name+" experience activated! Enjoy the moment.";}\n  window.addEventListener("keydown",e=>{if(!active)return;if(e.code==="KeyE")activateNearby();keys[e.code]=true;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();});
   window.addEventListener("keyup",e=>{keys[e.code]=false;});
   canvas.addEventListener("click",()=>{if(!matchMedia("(pointer:coarse)").matches&&canvas.requestPointerLock)canvas.requestPointerLock();});
