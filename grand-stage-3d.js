@@ -58,8 +58,8 @@
     const ledMat=new THREE.MeshStandardMaterial({color:0x526da9,emissive:0x294eae,emissiveIntensity:1.55,roughness:.2,metalness:.08});
     ledSurface=ledMat;
     box(23.7,8.2,.16,ledMat,0,6.55,-27.82);
-    const ledTitle=makeText("TIKNATION",0xffffff);ledTitle.scale.set(4.4,3.5,1);ledTitle.position.set(0,6.9,-27.68);scene.add(ledTitle);
-    const ledSubtitle=makeText("THE WORLD IS YOURS",0xbafff0);ledSubtitle.scale.set(1.6,.9,1);ledSubtitle.position.set(0,4.6,-27.67);scene.add(ledSubtitle);
+    const ledTitle=makeText("THE SHOW",0xffffff);ledTitle.scale.set(4.4,3.5,1);ledTitle.position.set(0,6.9,-27.68);scene.add(ledTitle);
+    const ledSubtitle=makeText("MUSIC • MAGIC • PLAY",0xbafff0);ledSubtitle.scale.set(1.6,.9,1);ledSubtitle.position.set(0,4.6,-27.67);scene.add(ledSubtitle);
     box(24.6,.14,.22,gold,0,10.72,-27.65);box(24.6,.14,.22,gold,0,2.36,-27.65);box(.14,8.3,.22,gold,-12.3,6.55,-27.65);box(.14,8.3,.22,gold,12.3,6.55,-27.65);
     for(const [x,c] of [[-11,0x48cfff],[-6,0x9b83ff],[0,0xff82cb],[6,0x7dffe1],[11,0xffc56e]]){const wash=new THREE.PointLight(c,9,32);wash.position.set(x,5.8,-18.5);scene.add(wash);movingWashes.push({light:wash,x,phase:(x+11)*.17});}
     // Three fine overhead trusses, not a heavy ceiling of bars.
