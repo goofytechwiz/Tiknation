@@ -11,6 +11,7 @@
   let renderer,scene,camera,clock,raf=0,active=false,dragging=false,lastX=0,lastY=0,yaw=0,pitch=0;
   let move={x:0,y:0},keys={},lookPointer=null;
   const colliders=[];
+  const destinationZones=[];
   const sweepLights=[];
   const movingWashes=[];
   let ledSurface=null;
@@ -35,7 +36,7 @@
     const gold=material(0xe5c98f,.28,.62,{emissive:0x6b4b20,emissiveIntensity:.25}),chrome=material(0x8499bd,.28,.72);
     const sideGlow=(x,z,color,power=4,range=20)=>{const l=new THREE.PointLight(color,power,range);l.position.set(x,4.2,z);scene.add(l);};
     // Tall hall walls with architectural light ribs.
-    box(1,13,76,wall,-27,6.1,-9);box(1,13,76,wall,27,6.1,-9);box(54,13,1,wall,0,6.1,29);box(54,13,1,dark,0,6.1,-47);
+    box(1,13,76,wall,-27,6.1,-9);box(1,13,76,wall,27,6.1,-9);box(21.5,13,1,wall,-16.25,6.1,29);box(21.5,13,1,wall,16.25,6.1,29);box(11,3.2,1,dark,0,11.5,29);box(54,13,1,dark,0,6.1,-47);
     for(const side of [-1,1]){
       for(let z=-39;z<=21;z+=10){box(.18,9,.24,material(0x7c86b7,.35,.35,{emissive:0x343c86,emissiveIntensity:.55}),side*26.35,4.8,z);sideGlow(side*24.8,z,side<0?0x6d9dff:0xd47bff,2,13);}
       box(7,.32,42,material(0x30364b,.55,.25),side*22,5.2,-9);box(7,.08,42,gold,side*22,5.4,-9);
@@ -77,23 +78,84 @@
     for(let z=-7;z<=21;z+=9)for(const side of [-1,1]){const l=new THREE.PointLight(side<0?0x73bfff:0xd18cff,1.7,14);l.position.set(side*23,6.5,z);scene.add(l);}
     const exitMat=material(0x173d35,.4,.1,{emissive:0x1b8a70,emissiveIntensity:.65});box(3.5,1.1,.15,exitMat,0,8.7,27.4);
     const exitText=makeText("EXIT",0x9dffe0);exitText.position.set(0,8.7,27.25);scene.add(exitText);
+    // The rear doors open into a connected entertainment district with five walk-up venues.
+    box(54,.38,88,material(0x252d43,.38,.22),0,-.24,72);
+    const plazaGrid=new THREE.GridHelper(54,54,0x6573a9,0x35405f);plazaGrid.position.set(0,-.025,72);plazaGrid.material.transparent=true;plazaGrid.material.opacity=.16;scene.add(plazaGrid);
+    box(1,12,88,wall,-27,5.8,72);box(1,12,88,wall,27,5.8,72);box(54,12,1,wall,0,5.8,116);
+    const zoneDefs=[
+      {id:"concert",name:"CONCERT ARENA",sub:"LIVE MUSIC • BIG MOMENTS",x:-16,z:48,color:0x53dfff,accent:0x176b9b,type:"concert"},
+      {id:"talent",name:"TALENT THEATER",sub:"YOUR MOMENT • YOUR STAGE",x:0,z:91,color:0xff91d6,accent:0x873c85,type:"talent"},
+      {id:"dance",name:"DANCE PAVILION",sub:"MOVE WITH THE LIGHT",x:16,z:48,color:0x8dffd7,accent:0x197c69,type:"dance"},
+      {id:"games",name:"GAME SHOW STUDIO",sub:"PLAY • CHEER • COMPETE",x:-16,z:79,color:0xffcf7a,accent:0x9b6325,type:"games"},
+      {id:"backstage",name:"BACKSTAGE WORLD",sub:"BEHIND EVERY BIG SHOW",x:16,z:79,color:0xc3a8ff,accent:0x59439a,type:"backstage"}
+    ];
+    function addDestination(def){
+      const glow=new THREE.Color(def.color);
+      const floorMat=material(def.accent,.38,.3,{emissive:def.accent,emissiveIntensity:.12});
+      box(13,.34,11,floorMat,def.x,-.02,def.z);
+      // Open-sided portal arch and illuminated sign: visitors can walk straight into each venue.
+      const frameMat=material(def.color,.28,.48,{emissive:def.color,emissiveIntensity:.8});
+      box(.32,5.8,.38,frameMat,def.x-6.1,2.9,def.z+5.25);
+      box(.32,5.8,.38,frameMat,def.x+6.1,2.9,def.z+5.25);
+      box(12.5,.34,.42,frameMat,def.x,5.75,def.z+5.25);
+      const sign=makeText(def.name,0xffffff);sign.scale.set(5.4,1.15,1);sign.position.set(def.x,6.9,def.z+5.05);scene.add(sign);
+      const sub=makeText(def.sub,def.color);sub.scale.set(3.2,.58,1);sub.position.set(def.x,5.95,def.z+5.02);scene.add(sub);
+      // A distinct focal point for every space, visible from the shared plaza.
+      const deckMat=material(def.accent,.28,.42,{emissive:def.accent,emissiveIntensity:.42});
+      box(7,.55,3.2,deckMat,def.x,.42,def.z-2.1);
+      box(7,.12,.12,frameMat,def.x,1.0,def.z-.48);
+      for(const side of [-1,1]){
+        const pillar=box(.28,4.5,.28,frameMat,def.x+side*5.3,2.25,def.z-1.5);
+        pillar.castShadow=false;
+        const lamp=new THREE.PointLight(def.color,4.5,17);lamp.position.set(def.x+side*4.7,4,def.z-1.5);scene.add(lamp);
+      }
+      if(def.type==="concert"){
+        // Speaker stacks and a broad concert screen.
+        for(const side of [-1,1]){box(1.15,3.8,.9,dark,def.x+side*4.1,2.1,def.z-3.1);for(let k=0;k<3;k++){const ring=new THREE.Mesh(new THREE.TorusGeometry(.34,.08,8,24),frameMat);ring.position.set(def.x+side*4.1,1.1+k*1.05,def.z-2.6);scene.add(ring);}}
+        box(5.6,2.9,.25,ledMat,def.x,3.3,def.z-4.7);
+      }else if(def.type==="talent"){
+        for(let i=0;i<5;i++){const seat=box(1.3,.65,.8,material(i%2?0x4b426e:0x6b4269,.65,.1),def.x-4+i*2,0.35,def.z+1.4);seat.rotation.y=0;}
+        const mic=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,1.6,12),chrome);mic.position.set(def.x,1.6,def.z-3.2);scene.add(mic);
+        const head=new THREE.Mesh(new THREE.SphereGeometry(.16,16,12),gold);head.position.set(def.x,2.45,def.z-3.2);scene.add(head);
+      }else if(def.type==="dance"){
+        const disc=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,.55,32),frameMat);disc.position.set(def.x,4.8,def.z-2);scene.add(disc);
+        for(let i=0;i<5;i++){const tile=box(1.1,.05,1.1,material([0x49d9ff,0xff71ca,0x9dffbd,0xffd17a,0x9e8bff][i],.3,.2,{emissive:[0x49d9ff,0xff71ca,0x9dffbd,0xffd17a,0x9e8bff][i],emissiveIntensity:1.1}),def.x-2+i,0.2,def.z-2);tile.rotation.y=.12*i;}
+      }else if(def.type==="games"){
+        for(const side of [-1,1]){box(.35,2.5,.35,frameMat,def.x+side*3.5,1.4,def.z-2);const bulb=new THREE.Mesh(new THREE.SphereGeometry(.42,16,12),material(0xffffff,.2,.1,{emissive:def.color,emissiveIntensity:2}));bulb.position.set(def.x+side*3.5,2.9,def.z-2);scene.add(bulb);}
+        box(5.5,2.6,.3,ledMat,def.x,3.1,def.z-4.5);
+        const podium=box(1.6,1.15,1.1,gold,def.x,0.8,def.z-1);podium.position.y=.78;
+      }else{
+        // Backstage: road cases, mirror stations and a production console.
+        for(let i=0;i<3;i++){const c=box(1.5,1.1,1.2,material(0x292d40,.5,.45),def.x-4+i*3.2,.55,def.z-2);box(1.35,.08,1.05,frameMat,def.x-4+i*3.2,1.12,def.z-2);}
+        box(4.4,1.15,1.1,dark,def.x,.58,def.z+1.6);
+        for(let i=0;i<4;i++){const light=new THREE.PointLight(def.color,1.4,8);light.position.set(def.x-1.5+i,2.6,def.z+1.5);scene.add(light);}
+      }
+      const wash=new THREE.PointLight(def.color,5.5,24);wash.position.set(def.x,7,def.z-2);scene.add(wash);
+      destinationZones.push({name:def.name,x:def.x,z:def.z,radius:8});
+    }
+    zoneDefs.forEach(addDestination);
+    // Directional pylons make the five destinations discoverable without a shortcut menu.
+    for(const [x,z,txt,col] of [[-16,34,"CONCERT",0x53dfff],[0,35,"TALENT",0xff91d6],[16,34,"DANCE",0x8dffd7],[-16,65,"GAME SHOW",0xffcf7a],[16,65,"BACKSTAGE",0xc3a8ff]]){
+      const p=box(.22,2.8,.22,material(col,.25,.3,{emissive:col,emissiveIntensity:1}),x,1.4,z);
+      const label=makeText(txt,0xffffff);label.scale.set(1.8,.45,1);label.position.set(x,3.2,z+.15);scene.add(label);
+    }
     // Keep the hall bounded while leaving the ramp and wing routes open.
-    addCollider(-27,-9,1,76);addCollider(27,-9,1,76);addCollider(0,29,54,1);addCollider(0,-47,54,1);
+    addCollider(-27,-9,1,76);addCollider(27,-9,1,76);addCollider(-21.5,29,21.5,1);addCollider(21.5,29,21.5,1);addCollider(0,-47,54,1);addCollider(0,116,54,1);
     addCollider(0,-28.3,25,1.1);
     resize();if(status)status.textContent="Grand Stage ready. Walk the ramp and explore the connected stage wings.";
   }
   function makeText(text,color){const c=document.createElement("canvas");c.width=512;c.height=128;const ctx=c.getContext("2d");ctx.clearRect(0,0,512,128);ctx.font="bold 76px Arial";ctx.textAlign="center";ctx.fillStyle="#"+color.toString(16).padStart(6,"0");ctx.shadowColor="#8fffe0";ctx.shadowBlur=18;ctx.fillText(text,256,88);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.MeshBasicMaterial({map:t,transparent:true,side:THREE.DoubleSide});return new THREE.Mesh(new THREE.PlaneGeometry(4,1),m);}
   function resize(){if(!renderer||!host)return;const w=host.clientWidth||innerWidth,h=host.clientHeight||520;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
-  function collides(x,z){if(Math.abs(x)>25.3||z>27||z< -45.5)return true;for(const c of colliders){if(Math.abs(x-c.x)<c.w/2+.45&&Math.abs(z-c.z)<c.d/2+.45)return true;}return false;}
+  function collides(x,z){if(Math.abs(x)>25.3||z>114||z< -45.5)return true;for(const c of colliders){if(Math.abs(x-c.x)<c.w/2+.45&&Math.abs(z-c.z)<c.d/2+.45)return true;}return false;}
   function update(dt){const speed=keys.Shift?8:4.8;let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-move.y;let s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+move.x;const len=Math.hypot(f,s);if(len>1){f/=len;s/=len;}const dir=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const side=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const dx=(dir.x*f+side.x*s)*speed*dt,dz=(dir.z*f+side.z*s)*speed*dt;const nx=camera.position.x+dx,nz=camera.position.z+dz;if(!collides(nx,camera.position.z))camera.position.x=nx;if(!collides(camera.position.x,nz))camera.position.z=nz;const onDeck=Math.abs(camera.position.x)<15.6&&camera.position.z<=-14.5&&camera.position.z>=-28.1;const onRamp=Math.abs(camera.position.x)<5.1&&camera.position.z< -9.0&&camera.position.z> -14.8;const rampHeight=onRamp?clamp((-camera.position.z-9.0)/5.8,0,1.2):0;camera.position.y=1.72+(onDeck?1.2:rampHeight);camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;}
   function animate(){if(!active)return;raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);update(dt);const t=clock.elapsedTime;scene.fog.density=.0026+Math.sin(t*.23)*.00025;
     for(const item of sweepLights){item.light.target.position.x=item.x+Math.sin(t*.9+item.phase)*item.range;item.light.target.position.z=item.z+Math.cos(t*.67+item.phase)*3.2;item.light.target.updateMatrixWorld();item.light.intensity=92+Math.sin(t*1.8+item.phase)*24;}
     for(const item of movingWashes){item.light.position.x=item.x+Math.sin(t*.72+item.phase)*3.4;item.light.intensity=7.2+Math.sin(t*1.65+item.phase)*2.8;}
     if(ledSurface){ledSurface.emissiveIntensity=1.35+Math.sin(t*2.1)*.48;ledSurface.emissive.setHSL(.58+Math.sin(t*.22)*.12,.78,.48);}
-    renderer.render(scene,camera);}
+    const nearby=destinationZones.find(zone=>Math.hypot(camera.position.x-zone.x,camera.position.z-zone.z)<zone.radius);if(status){status.textContent=nearby?("You are at "+nearby.name+". Walk around and explore this space."):(camera.position.z>29?"Entertainment District • follow the glowing signs to explore each venue.":"Grand Stage • walk through the rear doors to discover five more venues.");}renderer.render(scene,camera);}
   function start(){if(active)return;active=true;clock.start();resize();animate();}
   function stop(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;}
-  function teleport(where){if(where==="entrance"){camera.position.set(0,1.72,14.5);yaw=0;}else if(where==="stage"){camera.position.set(0,2.92,-18);yaw=0;}else if(where==="backstage"){camera.position.set(-20,1.72,-28);yaw=0;}pitch=0;camera.rotation.set(pitch,yaw,0,"YXZ");}
+  function teleport(where){if(where==="entrance"){camera.position.set(0,1.72,14.5);yaw=0;}else if(where==="stage"){camera.position.set(0,2.92,-18);yaw=0;}else if(where==="backstage"){camera.position.set(-20,1.72,-28);yaw=0;}else if(where==="concert"){camera.position.set(-16,1.72,60);yaw=Math.PI;}else if(where==="talent"){camera.position.set(0,1.72,103);yaw=Math.PI;}else if(where==="dance"){camera.position.set(16,1.72,60);yaw=Math.PI;}else if(where==="games"){camera.position.set(-16,1.72,91);yaw=Math.PI;}else if(where==="backstage-world"){camera.position.set(16,1.72,91);yaw=Math.PI;}pitch=0;camera.rotation.set(pitch,yaw,0,"YXZ");}
   // Keyboard and mouse-look.
   window.addEventListener("keydown",e=>{if(!active)return;keys[e.code]=true;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();});
   window.addEventListener("keyup",e=>{keys[e.code]=false;});
