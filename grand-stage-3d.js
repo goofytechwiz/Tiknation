@@ -371,8 +371,8 @@
       pad.dataset.bound="1";let padId=null;
       pad.addEventListener("pointerdown",e=>{e.preventDefault();padId=e.pointerId;pad.setPointerCapture(padId);padMove(e);});
       pad.addEventListener("pointermove",e=>{if(e.pointerId===padId)padMove(e);});
-      const release=e=>{if(e.pointerId!==padId)return;padId=null;move={x:0,y:0};};
-      pad.addEventListener("pointerup",release);pad.addEventListener("pointercancel",release);pad.addEventListener("lostpointercapture",()=>{padId=null;move={x:0,y:0};});
+      const release=e=>{if(e.pointerId!==padId)return;padId=null;move={x:0,y:0};knob.style.transform="translate(0,0)";};
+      pad.addEventListener("pointerup",release);pad.addEventListener("pointercancel",release);pad.addEventListener("lostpointercapture",()=>{padId=null;move={x:0,y:0};knob.style.transform="translate(0,0)";});
       function padMove(e){const r=pad.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let x=(e.clientX-cx)/(r.width*.34),y=(e.clientY-cy)/(r.height*.34);const l=Math.hypot(x,y);if(l>1){x/=l;y/=l;}move={x,y};knob.style.transform="translate("+x*25+"px,"+y*25+"px)";}
     }
   }
