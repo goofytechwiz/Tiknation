@@ -117,3 +117,14 @@
   #page-entertainment .grand-stage-hint{display:none}
   #page-entertainment .grand-stage-vr{top:60px;right:10px}
 }
+
+
+/* Explicitly force the touch movement pad to render above the stage canvas. */
+#page-entertainment.active .entertainment-stage-shell .grand-stage-controls{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:0!important;z-index:30!important;pointer-events:none!important}
+#page-entertainment.active .entertainment-stage-shell .grand-stage-pad-wrap{display:flex!important;visibility:visible!important;opacity:1!important;position:absolute!important;left:max(10px,env(safe-area-inset-left))!important;bottom:max(10px,env(safe-area-inset-bottom))!important;z-index:31!important;pointer-events:auto!important}
+#page-entertainment.active .entertainment-stage-shell #grand-stage-pad{display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:32!important}
+#page-entertainment.active .entertainment-stage-shell #grand-stage-enter{z-index:33!important;visibility:visible!important}
+@media (orientation:landscape) and (max-height:560px){
+ #page-entertainment.active .entertainment-stage-shell .grand-stage-pad{width:72px!important;height:72px!important}
+ #page-entertainment.active .entertainment-stage-shell .grand-stage-pad-wrap{left:max(8px,env(safe-area-inset-left))!important;bottom:max(8px,env(safe-area-inset-bottom))!important}
+}
