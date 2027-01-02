@@ -156,8 +156,30 @@
   function start(){if(active)return;active=true;clock.start();resize();animate();}
   function stop(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;}
   function teleport(where){if(where==="entrance"){camera.position.set(0,1.72,14.5);yaw=0;}else if(where==="stage"){camera.position.set(0,2.92,-18);yaw=0;}else if(where==="backstage"){camera.position.set(-20,1.72,-28);yaw=0;}else if(where==="concert"){camera.position.set(-16,1.72,60);yaw=0;}else if(where==="talent"){camera.position.set(0,1.72,103);yaw=0;}else if(where==="dance"){camera.position.set(16,1.72,60);yaw=0;}else if(where==="games"){camera.position.set(-16,1.72,91);yaw=0;}else if(where==="backstage-world"){camera.position.set(16,1.72,91);yaw=0;}pitch=0;camera.rotation.set(pitch,yaw,0,"YXZ");}
-  const enterButton=document.getElementById("grand-stage-enter");if(enterButton)enterButton.addEventListener("click",activateNearby);\n  // Keyboard and mouse-look.
-  function activateNearby(){const zone=destinationZones.find(item=>Math.hypot(camera.position.x-item.x,camera.position.z-item.z)<item.radius);if(!zone){if(status)status.textContent="Walk closer to a glowing venue entrance to activate its experience.";return;}zone.activatedUntil=Date.now()+6500;if(status)status.textContent=zone.name+" experience activated! Enjoy the moment.";}\n  window.addEventListener("keydown",e=>{if(!active)return;if(e.code==="KeyE")activateNearby();keys[e.code]=true;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();});
+  const enterButton=document.getElementById("grand-stage-enter");if(enterButton)enterButton.addEventListener("click",activateNearby);
+  // Keyboard and mouse-look.
+  let experiencePanel=null;
+  function closeExperience(){if(experiencePanel){experiencePanel.remove();experiencePanel=null;}}
+  function openExperience(zone){
+    closeExperience();
+    const content={
+      concert:["Concert Arena","The show lights are sweeping across the stage. You're at the centre of the arena.","RUN LIGHT CUE","The arena lighting cue is running. The LED wall and spotlights are pulsing."],
+      talent:["Talent Theater","Take the spotlight. This is your stage to rehearse a performance.","TAKE THE SPOTLIGHT","Spotlight on! The Talent Theater is ready for your performance."],
+      dance:["Dance Pavilion","The floor is glowing. Start a visual dance-floor sequence.","START FLOOR SEQUENCE","Dance floor sequence started — watch the colors ripple across the pavilion."],
+      games:["Game Show Studio","Try a quick local trivia challenge. No account or score is saved.","REVEAL THE ANSWER","Answer: The Pacific Ocean is the largest ocean on Earth."],
+      backstage:["Backstage World","You're behind the scenes. Trigger a production-ready cue.","CALL SHOWTIME","Showtime cue called — backstage lighting and the production area are active."]
+    }[zone.type];
+    const panel=document.createElement("section");panel.className="entertainment-experience-panel";panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","false");panel.setAttribute("aria-label",content[0]);
+    const title=document.createElement("h3");title.textContent=content[0];
+    const desc=document.createElement("p");desc.textContent=content[1];
+    const action=document.createElement("button");action.type="button";action.textContent=content[2];
+    const close=document.createElement("button");close.type="button";close.className="experience-close";close.textContent="CLOSE";
+    action.addEventListener("click",()=>{desc.textContent=content[3];action.disabled=true;action.textContent="EXPERIENCE ACTIVE";zone.activatedUntil=Date.now()+9000;});
+    close.addEventListener("click",closeExperience);
+    panel.append(title,desc,action,close);host.append(panel);experiencePanel=panel;action.focus({preventScroll:true});
+  }
+  function activateNearby(){const zone=destinationZones.find(item=>Math.hypot(camera.position.x-item.x,camera.position.z-item.z)<item.radius);if(!zone){if(status)status.textContent="Walk closer to a glowing venue entrance to activate its experience.";return;}zone.activatedUntil=Date.now()+6500;if(status)status.textContent=zone.name+" experience activated!";openExperience(zone);}
+  window.addEventListener("keydown",e=>{if(!active)return;if(e.code==="KeyE")activateNearby();keys[e.code]=true;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();});
   window.addEventListener("keyup",e=>{keys[e.code]=false;});
   canvas.addEventListener("click",()=>{if(!matchMedia("(pointer:coarse)").matches&&canvas.requestPointerLock)canvas.requestPointerLock();});
   document.addEventListener("mousemove",e=>{if(!active||document.pointerLockElement!==canvas)return;yaw-=e.movementX*.0022;pitch=clamp(pitch-e.movementY*.0018,-1.05,1.05);});
