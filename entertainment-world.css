@@ -77,3 +77,4 @@
  #page-entertainment .grand-stage-enter{right:9px;bottom:12px;padding:9px 11px;font-size:8px}
 }
 @media(max-height:560px){#page-entertainment.active{height:calc(100dvh - 138px)}.entertainment-quick-heading{height:30px;flex-basis:30px}.entertainment-quick-heading strong{font-size:18px}}
+\n/* Current quick-travel destination */\n.entertainment-venue-dock button.is-current{background:linear-gradient(135deg,#8cf0e2,#c8a9ff);border-color:#d7fff8;color:#11152b;box-shadow:0 0 0 2px #a8f8ed44,0 0 20px #91dff088;transform:translateY(-2px)}\n.entertainment-venue-dock button:focus-visible{outline:2px solid #fff;outline-offset:3px}\n
