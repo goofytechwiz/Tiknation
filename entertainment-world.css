@@ -30,3 +30,50 @@
 .entertainment-experience-panel{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,calc(100% - 28px));padding:20px;border:1px solid #9debe7aa;border-radius:18px;background:linear-gradient(145deg,#151b32f5,#29213df5);box-shadow:0 18px 60px #050817bb,0 0 28px #8c8aff44;color:#f5f3ff;text-align:left;backdrop-filter:blur(18px)}.entertainment-experience-panel h3{margin:0 0 9px;font-size:19px;letter-spacing:.02em}.entertainment-experience-panel p{min-height:48px;margin:0 0 16px;color:#c6c5dc;font-size:13px;line-height:1.55}.entertainment-experience-panel button{border:0;border-radius:999px;padding:11px 14px;background:linear-gradient(120deg,#83eee0,#c6a6ff);color:#11152b;font-size:10px;font-weight:900;letter-spacing:.1em;cursor:pointer}.entertainment-experience-panel button:disabled{opacity:.65;cursor:default}.entertainment-experience-panel .experience-close{float:right;background:transparent;border:1px solid #8c91b6;color:#e6e2ff}
 
 .experience-progress{margin:0 0 10px;color:#a8eee9;font-size:10px;font-weight:900;letter-spacing:.13em}.experience-question{margin:0 0 14px;font-size:16px;line-height:1.35;color:#fff}.experience-choices{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}.entertainment-experience-panel .experience-answer{width:100%;text-align:left;background:#292e4b;border:1px solid #62698e;color:#f6f4ff;padding:12px 14px;letter-spacing:.02em;font-size:13px}.entertainment-experience-panel .experience-answer.is-correct{background:#164c4c;border-color:#7ce8d2;color:#dffff8}.entertainment-experience-panel .experience-answer.is-incorrect{background:#512c47;border-color:#ed9ac2;color:#ffe6f1}.experience-feedback{min-height:38px;margin:8px 0 12px!important;color:#e6ddff!important}.entertainment-experience-panel button[hidden]{display:none}
+
+/* One-screen Entertainment World: the 3D district replaces the long scroll page. */
+.app-shell:has(#page-entertainment.active){padding-bottom:82px}
+.app-shell:has(#page-entertainment.active) main{padding:0;overflow:hidden}
+#page-entertainment.active{display:block;height:calc(100dvh - 158px);min-height:0;overflow:hidden;padding:0}
+#page-entertainment .entertainment-world-shell{height:100%;max-width:none;min-height:0;padding:7px 12px 9px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+#page-entertainment .entertainment-world-nav{min-height:34px;height:34px;flex:0 0 34px;padding:0 2px 6px}
+#page-entertainment .entertainment-back{padding:6px 10px;font-size:9px}
+#page-entertainment .entertainment-world-mark,#page-entertainment .entertainment-world-live{font-size:8px}
+.entertainment-quick-heading{height:40px;flex:0 0 40px;display:flex;align-items:center;justify-content:space-between;padding:0 5px;color:#f8f5ff}
+.entertainment-quick-heading div{display:flex;align-items:baseline;gap:12px;min-width:0}
+.entertainment-quick-heading span{font-size:8px;font-weight:900;letter-spacing:.16em;color:#8de9e0;white-space:nowrap}
+.entertainment-quick-heading strong{font:700 clamp(18px,3vw,26px)/1 'Space Grotesk',sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.entertainment-quick-heading em{font-style:normal;color:#f5b7e7}
+.entertainment-quick-heading small{font-size:8px;letter-spacing:.13em;color:#b8b4d1;font-weight:800}
+#page-entertainment .entertainment-stage-shell{position:relative;flex:1 1 auto;height:auto;min-height:0;max-height:none;border-radius:17px}
+#page-entertainment .grand-stage-topline{top:9px;left:12px;right:12px;font-size:8px}
+#page-entertainment .entertainment-venue-dock{position:absolute;z-index:6;top:35px;left:50%;transform:translateX(-50%);width:min(96%,780px);display:flex;justify-content:center;gap:6px;padding:5px;border:1px solid #ffffff30;border-radius:999px;background:#080d1dcc;backdrop-filter:blur(12px);overflow-x:auto;scrollbar-width:none}
+#page-entertainment .entertainment-venue-dock::-webkit-scrollbar{display:none}
+#page-entertainment .entertainment-venue-dock button{flex:0 0 auto;display:flex;align-items:center;gap:5px;border:1px solid #ffffff1c;border-radius:999px;padding:7px 10px;background:#ffffff0b;color:#e8e5ff;font-size:11px;font-weight:900;white-space:nowrap}
+#page-entertainment .entertainment-venue-dock button span{font-size:8px;letter-spacing:.08em}
+#page-entertainment .entertainment-venue-dock button:active{background:#9c8bff55}
+#page-entertainment .grand-stage-status{top:76px;bottom:auto;max-width:80%;font-size:9px}
+#page-entertainment .grand-stage-pad-wrap{bottom:15px;left:15px}
+#page-entertainment .grand-stage-hint{bottom:13px;left:50%;transform:translateX(-50%);font-size:8px;white-space:nowrap}
+#page-entertainment .grand-stage-enter{right:14px;bottom:15px}
+@media(max-width:700px){
+ .app-shell:has(#page-entertainment.active) main{padding:0}
+ #page-entertainment.active{height:calc(100dvh - 158px)}
+ #page-entertainment .entertainment-world-shell{padding:5px 7px 7px;gap:5px}
+ #page-entertainment .entertainment-world-nav{height:30px;flex-basis:30px;min-height:30px}
+ #page-entertainment .entertainment-world-live{display:none}
+ .entertainment-quick-heading{height:34px;flex-basis:34px;padding:0 3px}
+ .entertainment-quick-heading div{gap:7px}
+ .entertainment-quick-heading span{font-size:7px}
+ .entertainment-quick-heading strong{font-size:19px}
+ .entertainment-quick-heading small{font-size:7px}
+ #page-entertainment .entertainment-stage-shell{border-radius:13px}
+ #page-entertainment .entertainment-venue-dock{top:31px;justify-content:flex-start;width:calc(100% - 16px);gap:4px;padding:4px}
+ #page-entertainment .entertainment-venue-dock button{padding:7px 9px;font-size:10px}
+ #page-entertainment .grand-stage-topline{font-size:7px;top:8px}
+ #page-entertainment .grand-stage-status{top:70px;max-width:92%;font-size:8px}
+ #page-entertainment .grand-stage-pad-wrap{bottom:12px;left:9px}
+ #page-entertainment .grand-stage-hint{bottom:13px;font-size:7px}
+ #page-entertainment .grand-stage-enter{right:9px;bottom:12px;padding:9px 11px;font-size:8px}
+}
+@media(max-height:560px){#page-entertainment.active{height:calc(100dvh - 138px)}.entertainment-quick-heading{height:30px;flex-basis:30px}.entertainment-quick-heading strong{font-size:18px}}
