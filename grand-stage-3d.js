@@ -22,17 +22,17 @@
   function beam(a,b,color,intensity,angle=Math.PI/7){const l=new THREE.SpotLight(color,intensity,48,angle,.55,1.25);l.position.set(...a);l.target.position.set(...b);l.castShadow=false;scene.add(l,l.target);return l;}
   function makeRibbedCurtain(x,z,w,h,side){box(w,h,.38,material(0x17131f,.94),x,h/2+1,z);for(let i=0;i<18;i++){box(.10,h+.03,.18,material(i%2?0x302337:0x211a2b,.92),x-w/2+.12+i*(w-.24)/17,h/2+1,z-.22);}}
   function build(){
-    scene=new THREE.Scene();scene.background=new THREE.Color(0x10182b);scene.fog=new THREE.FogExp2(0x20283d,.0026);
+    scene=new THREE.Scene();scene.background=new THREE.Color(0x10182b);scene.fog=null;
     camera=new THREE.PerspectiveCamera(72,1,.1,180);camera.position.set(0,1.72,14.5);
     renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance"});
     renderer.xr.enabled=true;
-    renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1,2.25));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.48;clock=new THREE.Clock();
     scene.add(new THREE.HemisphereLight(0xdceaff,0x51425f,2.1));scene.add(new THREE.AmbientLight(0x9ebaff,.78));
     const key=new THREE.DirectionalLight(0xffe5cf,2);key.position.set(-5,18,-13);scene.add(key);
     const fill=new THREE.DirectionalLight(0x75cfff,1.15);fill.position.set(8,11,9);scene.add(fill);
     box(54,.4,76,material(0x333b55,.32,.22),0,-.24,-9);
-    const grid=new THREE.GridHelper(54,54,0x6674a8,0x3b4565);grid.position.set(0,-.025,-9);grid.material.transparent=true;grid.material.opacity=.18;scene.add(grid);
+    // Replace the editor-like grid with a clean, high-resolution architectural floor finish.
     const wall=material(0x252d43,.78,.18),dark=material(0x101629,.7,.25);
     const gold=material(0xe5c98f,.28,.62,{emissive:0x6b4b20,emissiveIntensity:.25}),chrome=material(0x8499bd,.28,.72);
     const sideGlow=(x,z,color,power=4,range=20)=>{const l=new THREE.PointLight(color,power,range);l.position.set(x,4.2,z);scene.add(l);};
@@ -42,6 +42,46 @@
       for(let z=-39;z<=21;z+=10){box(.18,9,.24,material(0x7c86b7,.35,.35,{emissive:0x343c86,emissiveIntensity:.55}),side*26.35,4.8,z);sideGlow(side*24.8,z,side<0?0x6d9dff:0xd47bff,2,13);}
       box(7,.32,42,material(0x30364b,.55,.25),side*22,5.2,-9);box(7,.08,42,gold,side*22,5.4,-9);
     }
+    // Grand entrance foyer: a clean tiled approach, ceiling coves, sculpted columns and a clear central walking lane.
+    const foyerStone=material(0x56617a,.28,.22),foyerLight=material(0x9beeff,.2,.18,{emissive:0x39cfff,emissiveIntensity:1.55});
+    const foyerWarm=material(0xffd99b,.22,.25,{emissive:0xffb95b,emissiveIntensity:1.15});
+    for(let z=-1;z<=27;z+=4){
+      box(18,.035,3.8,material((z/4)%2?0x39445e:0x424d68,.32,.2),0,.015,z);
+      box(.06,.045,3.8,foyerLight,-9.05,.035,z);box(.06,.045,3.8,foyerLight,9.05,.035,z);
+    }
+    box(22,.38,32,material(0x202941,.62,.16),0,13.05,14);
+    box(22,.12,32,material(0x37415c,.35,.3),0,12.82,14);
+    for(const side of [-1,1]){
+      box(.2,.16,31,foyerLight,side*10.45,12.62,14);
+      for(const z of [2,12,22]){
+        box(1.35,10.8,1.35,foyerStone,side*12.2,5.4,z);
+        box(1.62,.24,1.62,foyerWarm,side*12.2,10.95,z);
+        box(1.62,.24,1.62,foyerWarm,side*12.2,.25,z);
+        const columnGlow=new THREE.PointLight(side<0?0x63dfff:0xffc77a,5,15);
+        columnGlow.position.set(side*12.2,7.4,z);scene.add(columnGlow);
+      }
+      // Recessed wall panels add depth without narrowing the walking route.
+      for(const z of [5,15,25]){
+        box(.22,5.2,5.4,material(0x303b56,.42,.28),side*25.9,4.8,z);
+        box(.1,4.5,.12,side<0?foyerLight:foyerWarm,side*25.72,4.8,z);
+      }
+    }
+    // A suspended arrival marquee faces visitors approaching the EXIT doors.
+    box(13.5,1.55,.55,material(0x111b32,.28,.48,{emissive:0x172d55,emissiveIntensity:.7}),0,10.5,17.2);
+    box(13.8,.1,.65,foyerWarm,0,11.32,17.2);box(13.8,.1,.65,foyerLight,0,9.68,17.2);
+    const foyerTitle=makeText("ENTERTAINMENT WORLD",0xffffff);foyerTitle.scale.set(3.8,.92,1);foyerTitle.position.set(0,10.55,16.88);foyerTitle.rotation.y=Math.PI;scene.add(foyerTitle);
+    const foyerSub=makeText("THE SHOW STARTS HERE",0xbaf5ff);foyerSub.scale.set(2.3,.48,1);foyerSub.position.set(0,9.75,16.87);foyerSub.rotation.y=Math.PI;scene.add(foyerSub);
+    // Low-profile lounge seating stays outside the central path.
+    for(const side of [-1,1]){
+      for(const z of [6,19]){
+        box(4.6,.5,1.8,material(0x34324c,.72,.08),side*18,.42,z);
+        box(4.35,.14,1.55,material(side<0?0x526b8a:0x76506e,.58,.08),side*18,.72,z);
+        for(const x of [-1.75,1.75])box(.12,.62,1.7,foyerWarm,side*18+x,.72,z);
+        const table=box(1.1,.48,.9,material(0x9baac2,.2,.55),side*18, .28,z+2.0);
+      }
+    }
+    const foyerWash=new THREE.PointLight(0x8adfff,10,34);foyerWash.position.set(0,9,22);scene.add(foyerWash);
+    const foyerWarmWash=new THREE.PointLight(0xffc47a,7,28);foyerWarmWash.position.set(0,8,5);scene.add(foyerWarmWash);
     // Wide, deep performance deck and illuminated fascia.
     box(32,1.25,13.5,material(0x34384f,.24,.38),0,.62,-21.4);
     box(32,1.35,.48,material(0x171d31,.32,.4,{emissive:0x222d58,emissiveIntensity:.9}),0,.58,-14.55);
