@@ -86,7 +86,7 @@
     const exitFrame=material(0x8fffe0,.24,.35,{emissive:0x42d9b8,emissiveIntensity:1.1});
     box(7.05,.12,.34,exitFrame,0,10.43,27.55);box(7.05,.12,.34,exitFrame,0,8.27,27.55);
     for(const x of [-2.85,2.85]){box(.12,.9,.2,chrome,x,10.85,28.05);box(.12,.9,.2,chrome,x,10.85,27.05);}
-    const exitText=makeText("EXIT",0xdffff5);exitText.scale.set(2.25,1.45,1);exitText.position.set(0,9.35,27.34);exitText.rotation.y=Math.PI;scene.add(exitText);
+    const exitText=makeText("EXIT",0xdffff5);exitText.scale.set(2.25,1.45,1);exitText.position.set(0,9.35,27.72);scene.add(exitText);
     // The rear doors open into a connected entertainment district with five walk-up venues.
     box(54,.38,88,material(0x252d43,.38,.22),0,-.24,72);
     const plazaGrid=new THREE.GridHelper(54,54,0x6573a9,0x35405f);plazaGrid.position.set(0,-.025,72);plazaGrid.material.transparent=true;plazaGrid.material.opacity=.16;scene.add(plazaGrid);
