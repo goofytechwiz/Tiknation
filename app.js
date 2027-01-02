@@ -915,7 +915,47 @@ $("#video-form").addEventListener("submit",async e=>{
   publish.disabled=false;publish.textContent="Publish video ↗";
  }
 });
-$("#start-live").addEventListener("click",()=>toast("Live video streaming is not connected yet. No broadcast has been started."));
+function showLiveEligibility(result,errorMessage=""){
+ let dialog=$("#live-eligibility-dialog");
+ if(!dialog){
+  dialog=document.createElement("dialog");dialog.id="live-eligibility-dialog";
+  dialog.style.cssText="max-width:min(92vw,520px);width:520px;border:1px solid #d9d1ee;border-radius:22px;padding:24px;color:#27213b;background:#fff;box-shadow:0 24px 80px #17102b55";
+  dialog.innerHTML='<div style="display:flex;justify-content:space-between;gap:16px;align-items:center"><p style="margin:0;font-size:12px;letter-spacing:.14em;font-weight:800;color:#75659c">TIKNATION LIVE</p><button type="button" id="live-eligibility-close" aria-label="Close" style="border:0;background:#f1eef8;border-radius:50%;width:36px;height:36px;font-size:20px">×</button></div><h2 style="margin:16px 0 8px;font-size:25px">Check your LIVE access</h2><p id="live-eligibility-summary" style="line-height:1.55;color:#514b61"></p><ul id="live-eligibility-list" style="padding-left:22px;line-height:1.7"></ul><p id="live-eligibility-note" style="font-size:13px;line-height:1.5;color:#756d82"></p><button type="button" id="live-eligibility-done" style="width:100%;padding:13px;border:0;border-radius:14px;background:#7255c7;color:white;font-weight:750">Close</button>';
+  document.body.append(dialog);
+  const close=()=>dialog.close();
+  $("#live-eligibility-close",dialog).addEventListener("click",close);
+  $("#live-eligibility-done",dialog).addEventListener("click",close);
+ }
+ const summary=$("#live-eligibility-summary",dialog),list=$("#live-eligibility-list",dialog),note=$("#live-eligibility-note",dialog);
+ list.replaceChildren();
+ if(errorMessage){
+  summary.textContent=errorMessage;
+  note.textContent="No broadcast has been started. Try again later; this check does not change your account.";
+ }else{
+  const requirements=Array.isArray(result?.requirements)?result.requirements:[];
+  summary.textContent=result?.eligible?"Your account currently meets the LIVE creator eligibility checks.":"Your account is not yet eligible to broadcast.";
+  if(requirements.length){for(const item of requirements){const li=document.createElement("li");li.textContent=String(item);list.append(li)}}else{
+   const li=document.createElement("li");li.textContent="No outstanding eligibility requirements were returned.";list.append(li);
+  }
+  note.textContent=result?.eligible?"Your eligibility is confirmed, but broadcast controls are still being connected to the website. No broadcast has been started.":"LIVE broadcasts remain invite-only and restricted to eligible adults. No broadcast has been started.";
+ }
+ if(!dialog.open)dialog.showModal();
+}
+$("#start-live").addEventListener("click",async()=>{
+ if(!currentUser){openAuthDialog();setAuthMode("signin");toast("Sign in to check LIVE creator access.");return}
+ const button=$("#start-live");button.disabled=true;
+ try{
+  const {data,error}=await supabaseClient.functions.invoke("tiknation-live",{body:{action:"creator_eligibility"}});
+  if(error){
+   let message=error.message||"LIVE eligibility could not be checked.";
+   try{const body=await error.context?.json();if(body?.error)message=body.error}catch{}
+   showLiveEligibility(null,message);return;
+  }
+  if(data?.error){showLiveEligibility(null,data.error);return}
+  showLiveEligibility(data);
+ }catch(error){showLiveEligibility(null,error?.message||"LIVE eligibility could not be checked.")}
+ finally{button.disabled=false}
+});
 $("#live-safety-open")?.addEventListener("click",()=>{$("#safety-dialog").showModal();loadMyReportStatus();loadSafetyVolunteerStatus()});
 $("#edit-profile").addEventListener("click",openProfileEditor);
 $("#post-text").addEventListener("input",()=>{updatePostComposerPreview();savePostDraft()});$("#post-category").addEventListener("change",savePostDraft);
