@@ -169,17 +169,41 @@
       concert:["Concert Arena","The show lights are sweeping across the stage. You're at the centre of the arena.","RUN LIGHT CUE","The arena lighting cue is running. The LED wall and spotlights are pulsing."],
       talent:["Talent Theater","Take the spotlight. This is your stage to rehearse a performance.","TAKE THE SPOTLIGHT","Spotlight on! The Talent Theater is ready for your performance."],
       dance:["Dance Pavilion","The floor is glowing. Start a visual dance-floor sequence.","START FLOOR SEQUENCE","Dance floor sequence started — watch the colors ripple across the pavilion."],
-      games:["Game Show Studio","Try a quick local trivia challenge. No account or score is saved.","REVEAL THE ANSWER","Answer: The Pacific Ocean is the largest ocean on Earth."],
+      games:["Game Show Studio","A three-question local trivia round. Your score stays on this device and is not saved.","START QUIZ",""],
       backstage:["Backstage World","You're behind the scenes. Trigger a production-ready cue.","CALL SHOWTIME","Showtime cue called — backstage lighting and the production area are active."]
     }[zone.type];
     const panel=document.createElement("section");panel.className="entertainment-experience-panel";panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","false");panel.setAttribute("aria-label",content[0]);
     const title=document.createElement("h3");title.textContent=content[0];
     const desc=document.createElement("p");desc.textContent=content[1];
-    const action=document.createElement("button");action.type="button";action.textContent=content[2];
     const close=document.createElement("button");close.type="button";close.className="experience-close";close.textContent="CLOSE";
-    action.addEventListener("click",()=>{desc.textContent=content[3];action.disabled=true;action.textContent="EXPERIENCE ACTIVE";zone.activatedUntil=Date.now()+9000;});
     close.addEventListener("click",closeExperience);
-    panel.append(title,desc,action,close);host.append(panel);experiencePanel=panel;action.focus({preventScroll:true});
+    panel.append(title,desc);
+    if(zone.type==="games"){
+      const questions=[
+        {q:"Which planet is known as the Red Planet?",a:["Venus","Mars","Jupiter"],correct:1},
+        {q:"How many sides does a hexagon have?",a:["Five","Six","Eight"],correct:1},
+        {q:"Which ocean is the largest on Earth?",a:["Atlantic","Indian","Pacific"],correct:2}
+      ];
+      let index=0,score=0,answered=false;
+      const progress=document.createElement("div");progress.className="experience-progress";progress.textContent="QUESTION 1 OF 3";
+      const question=document.createElement("h4");question.className="experience-question";
+      const choices=document.createElement("div");choices.className="experience-choices";
+      const feedback=document.createElement("p");feedback.className="experience-feedback";feedback.setAttribute("aria-live","polite");
+      const next=document.createElement("button");next.type="button";next.textContent="NEXT QUESTION";next.hidden=true;
+      const renderQuestion=()=>{
+        answered=false;const item=questions[index];progress.textContent="QUESTION "+(index+1)+" OF "+questions.length+" · SCORE "+score;question.textContent=item.q;feedback.textContent="Choose your answer.";choices.replaceChildren();next.hidden=true;next.textContent=index===questions.length-1?"SEE FINAL SCORE":"NEXT QUESTION";
+        item.a.forEach((answer,n)=>{const b=document.createElement("button");b.type="button";b.className="experience-answer";b.textContent=answer;b.addEventListener("click",()=>{if(answered)return;answered=true;const right=n===item.correct;if(right)score++;feedback.textContent=right?"Correct! Great answer.":"Not quite — the correct answer is "+item.a[item.correct]+".";progress.textContent="QUESTION "+(index+1)+" OF "+questions.length+" · SCORE "+score;Array.from(choices.children).forEach((choice,k)=>{choice.disabled=true;if(k===item.correct)choice.classList.add("is-correct");else if(k===n)choice.classList.add("is-incorrect");});next.hidden=false;});choices.append(b);});
+      };
+      next.addEventListener("click",()=>{if(!answered)return;if(index<questions.length-1){index++;renderQuestion();}else{progress.textContent="ROUND COMPLETE";question.textContent="You scored "+score+" out of "+questions.length+"!";choices.replaceChildren();feedback.textContent=score===3?"Perfect round — you're a Game Show champion!":score>=2?"Great round — thanks for playing!":"Good effort — come back and try again!";next.hidden=true;zone.activatedUntil=Date.now()+9000;}});
+      panel.append(progress,question,choices,feedback,next);
+      renderQuestion();
+    }else{
+      const action=document.createElement("button");action.type="button";action.textContent=content[2];
+      action.addEventListener("click",()=>{desc.textContent=content[3];action.disabled=true;action.textContent="EXPERIENCE ACTIVE";zone.activatedUntil=Date.now()+9000;});
+      panel.append(action);
+    }
+    panel.append(close);host.append(panel);experiencePanel=panel;
+    const firstControl=panel.querySelector("button:not(.experience-close)");if(firstControl)firstControl.focus({preventScroll:true});else close.focus({preventScroll:true});
   }
   function activateNearby(){const zone=destinationZones.find(item=>Math.hypot(camera.position.x-item.x,camera.position.z-item.z)<item.radius);if(!zone){if(status)status.textContent="Walk closer to a glowing venue entrance to activate its experience.";return;}zone.activatedUntil=Date.now()+6500;if(status)status.textContent=zone.name+" experience activated!";openExperience(zone);}
   window.addEventListener("keydown",e=>{if(!active)return;if(e.code==="KeyE")activateNearby();keys[e.code]=true;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();});
