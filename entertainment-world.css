@@ -81,3 +81,9 @@
 /* Current quick-travel destination */
 .entertainment-venue-dock button.is-current{background:linear-gradient(135deg,#8cf0e2,#c8a9ff);border-color:#d7fff8;color:#11152b;box-shadow:0 0 0 2px #a8f8ed44,0 0 20px #91dff088;transform:translateY(-2px)}
 .entertainment-venue-dock button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* WebXR entry appears only on browsers that report immersive VR support. */
+#page-entertainment .grand-stage-vr{position:absolute;z-index:7;top:76px;right:14px;border:1px solid #b8f4e8aa;border-radius:999px;padding:9px 13px;background:linear-gradient(135deg,#142c42ed,#34234ded);color:#eafffb;font-size:9px;font-weight:900;letter-spacing:.1em;box-shadow:0 0 20px #70e4d855;cursor:pointer;backdrop-filter:blur(12px)}
+#page-entertainment .grand-stage-vr:disabled{opacity:.65;cursor:wait}
+#page-entertainment .grand-stage-vr[hidden]{display:none}
+@media(max-width:700px){#page-entertainment .grand-stage-vr{top:104px;right:9px;padding:8px 10px;font-size:8px}}
