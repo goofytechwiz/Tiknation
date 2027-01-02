@@ -109,29 +109,32 @@
         pillar.castShadow=false;
         const lamp=new THREE.PointLight(def.color,4.5,17);lamp.position.set(def.x+side*4.7,4,def.z-1.5);scene.add(lamp);
       }
+      const effects={type:def.type,disc:null,tiles:[],bulbs:[],spotlights:[],consoleLights:[]};
       if(def.type==="concert"){
-        // Speaker stacks and a broad concert screen.
+        // Speaker stacks, LED wall and moving show beams.
         for(const side of [-1,1]){box(1.15,3.8,.9,dark,def.x+side*4.1,2.1,def.z-3.1);for(let k=0;k<3;k++){const ring=new THREE.Mesh(new THREE.TorusGeometry(.34,.08,8,24),frameMat);ring.position.set(def.x+side*4.1,1.1+k*1.05,def.z-2.6);scene.add(ring);}}
         box(5.6,2.9,.25,ledMat,def.x,3.3,def.z-4.7);
+        for(const side of [-1,1]){const light=beam([def.x+side*5.2,8,def.z+2],[def.x,1.1,def.z-3],def.color,0,Math.PI/8);effects.spotlights.push(light);}
       }else if(def.type==="talent"){
         for(let i=0;i<5;i++){const seat=box(1.3,.65,.8,material(i%2?0x4b426e:0x6b4269,.65,.1),def.x-4+i*2,0.35,def.z+1.4);seat.rotation.y=0;}
         const mic=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,1.6,12),chrome);mic.position.set(def.x,1.6,def.z-3.2);scene.add(mic);
         const head=new THREE.Mesh(new THREE.SphereGeometry(.16,16,12),gold);head.position.set(def.x,2.45,def.z-3.2);scene.add(head);
+        const light=beam([def.x,10,def.z+1],[def.x,0,def.z-3.2],0xfff1c7,0,Math.PI/10);effects.spotlights.push(light);
       }else if(def.type==="dance"){
-        const disc=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,.55,32),frameMat);disc.position.set(def.x,4.8,def.z-2);scene.add(disc);
-        for(let i=0;i<5;i++){const tile=box(1.1,.05,1.1,material([0x49d9ff,0xff71ca,0x9dffbd,0xffd17a,0x9e8bff][i],.3,.2,{emissive:[0x49d9ff,0xff71ca,0x9dffbd,0xffd17a,0x9e8bff][i],emissiveIntensity:1.1}),def.x-2+i,0.2,def.z-2);tile.rotation.y=.12*i;}
+        effects.disc=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,.55,32),frameMat);effects.disc.position.set(def.x,4.8,def.z-2);scene.add(effects.disc);
+        for(let i=0;i<5;i++){const tile=box(1.1,.05,1.1,material([0x49d9ff,0xff71ca,0x9dffbd,0xffd17a,0x9e8bff][i],.3,.2,{emissive:[0x49d9ff,0xff71ca,0x9dffbd,0xffd17a,0x9e8bff][i],emissiveIntensity:.18}),def.x-2+i,0.2,def.z-2);tile.rotation.y=.12*i;effects.tiles.push(tile);}
       }else if(def.type==="games"){
-        for(const side of [-1,1]){box(.35,2.5,.35,frameMat,def.x+side*3.5,1.4,def.z-2);const bulb=new THREE.Mesh(new THREE.SphereGeometry(.42,16,12),material(0xffffff,.2,.1,{emissive:def.color,emissiveIntensity:2}));bulb.position.set(def.x+side*3.5,2.9,def.z-2);scene.add(bulb);}
+        for(const side of [-1,1]){box(.35,2.5,.35,frameMat,def.x+side*3.5,1.4,def.z-2);const bulb=new THREE.Mesh(new THREE.SphereGeometry(.42,16,12),material(0xffffff,.2,.1,{emissive:def.color,emissiveIntensity:.15}));bulb.position.set(def.x+side*3.5,2.9,def.z-2);scene.add(bulb);effects.bulbs.push(bulb);}
         box(5.5,2.6,.3,ledMat,def.x,3.1,def.z-4.5);
         const podium=box(1.6,1.15,1.1,gold,def.x,0.8,def.z-1);podium.position.y=.78;
       }else{
-        // Backstage: road cases, mirror stations and a production console.
+        // Backstage road cases and an interactive production console.
         for(let i=0;i<3;i++){const c=box(1.5,1.1,1.2,material(0x292d40,.5,.45),def.x-4+i*3.2,.55,def.z-2);box(1.35,.08,1.05,frameMat,def.x-4+i*3.2,1.12,def.z-2);}
         box(4.4,1.15,1.1,dark,def.x,.58,def.z+1.6);
-        for(let i=0;i<4;i++){const light=new THREE.PointLight(def.color,1.4,8);light.position.set(def.x-1.5+i,2.6,def.z+1.5);scene.add(light);}
+        for(let i=0;i<4;i++){const light=new THREE.PointLight(def.color,.25,8);light.position.set(def.x-1.5+i,2.6,def.z+1.5);scene.add(light);effects.consoleLights.push(light);}
       }
       const wash=new THREE.PointLight(def.color,5.5,24);wash.position.set(def.x,7,def.z-2);scene.add(wash);
-      destinationZones.push({name:def.name,type:def.type,x:def.x,z:def.z,radius:9,color:def.color,activatedUntil:0,wash});
+      destinationZones.push({name:def.name,type:def.type,x:def.x,z:def.z,radius:9,color:def.color,activatedUntil:0,wash,effects});
     }
     zoneDefs.forEach(addDestination);
     // Directional pylons make the five destinations discoverable without a shortcut menu.
@@ -152,7 +155,7 @@
     for(const item of sweepLights){item.light.target.position.x=item.x+Math.sin(t*.9+item.phase)*item.range;item.light.target.position.z=item.z+Math.cos(t*.67+item.phase)*3.2;item.light.target.updateMatrixWorld();item.light.intensity=92+Math.sin(t*1.8+item.phase)*24;}
     for(const item of movingWashes){item.light.position.x=item.x+Math.sin(t*.72+item.phase)*3.4;item.light.intensity=7.2+Math.sin(t*1.65+item.phase)*2.8;}
     if(ledSurface){const activeVenue=destinationZones.find(zone=>Date.now()<zone.activatedUntil);ledSurface.emissiveIntensity=activeVenue?2.05+Math.sin(t*5)*.42:1.35+Math.sin(t*2.1)*.48;if(activeVenue)ledSurface.emissive.set(activeVenue.color);else ledSurface.emissive.setHSL(.58+Math.sin(t*.22)*.12,.78,.48);}
-    const nearby=destinationZones.find(zone=>Math.hypot(camera.position.x-zone.x,camera.position.z-zone.z)<zone.radius);for(const zone of destinationZones){const activeNow=Date.now()<zone.activatedUntil;zone.wash.intensity=activeNow?10+Math.sin(t*9)*5:5.5+Math.sin(t*1.2)*.7;}if(status){const activated=destinationZones.find(zone=>Date.now()<zone.activatedUntil);const messages={concert:"Concert Arena is live with a lighting and screen moment!",talent:"Talent Theater is ready for your performance!",dance:"Dance Pavilion lights are moving — enjoy the floor!",games:"Game Show Studio is lit and ready for a challenge!",backstage:"Backstage World production area is active!"};status.textContent=activated?(messages[activated.type]||activated.name+" experience activated!"):(nearby?("You are at "+nearby.name+". Press E or tap ENTER to activate this space."):(camera.position.z>29?"Entertainment District • follow the glowing signs to explore each venue.":"Grand Stage • walk through the rear doors to discover five more venues."));}renderer.render(scene,camera);}
+    const nearby=destinationZones.find(zone=>Math.hypot(camera.position.x-zone.x,camera.position.z-zone.z)<zone.radius);for(const zone of destinationZones){const activeNow=Date.now()<zone.activatedUntil;zone.wash.intensity=activeNow?10+Math.sin(t*9)*5:5.5+Math.sin(t*1.2)*.7;const fx=zone.effects;if(fx){for(const light of fx.spotlights)light.intensity=activeNow?62+Math.sin(t*8)*18:0;if(fx.disc)fx.disc.rotation.y+=dt*(activeNow?2.8:.35);for(let i=0;i<fx.tiles.length;i++){const mat=fx.tiles[i].material;mat.emissiveIntensity=activeNow?.8+Math.sin(t*7+i*1.4)*.55:.18;}for(let i=0;i<fx.bulbs.length;i++)fx.bulbs[i].material.emissiveIntensity=activeNow?1.8+Math.sin(t*9+i*Math.PI)*1.1:.15;for(let i=0;i<fx.consoleLights.length;i++)fx.consoleLights[i].intensity=activeNow?3+Math.sin(t*6+i)*1.8:.25;}}if(status){const activated=destinationZones.find(zone=>Date.now()<zone.activatedUntil);const messages={concert:"Concert Arena is live with a lighting and screen moment!",talent:"Talent Theater is ready for your performance!",dance:"Dance Pavilion lights are moving — enjoy the floor!",games:"Game Show Studio is lit and ready for a challenge!",backstage:"Backstage World production area is active!"};status.textContent=activated?(messages[activated.type]||activated.name+" experience activated!"):(nearby?("You are at "+nearby.name+". Press E or tap ENTER to activate this space."):(camera.position.z>29?"Entertainment District • follow the glowing signs to explore each venue.":"Grand Stage • walk through the rear doors to discover five more venues."));}renderer.render(scene,camera);}
   function start(){if(active)return;active=true;clock.start();resize();animate();}
   function stop(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;}
   function teleport(where){if(where==="entrance"){camera.position.set(0,1.72,14.5);yaw=0;}else if(where==="stage"){camera.position.set(0,2.92,-18);yaw=0;}else if(where==="backstage"){camera.position.set(-20,1.72,-28);yaw=0;}else if(where==="concert"){camera.position.set(-16,1.72,60);yaw=0;}else if(where==="talent"){camera.position.set(0,1.72,103);yaw=0;}else if(where==="dance"){camera.position.set(16,1.72,60);yaw=0;}else if(where==="games"){camera.position.set(-16,1.72,91);yaw=0;}else if(where==="backstage-world"){camera.position.set(16,1.72,91);yaw=0;}pitch=0;camera.rotation.set(pitch,yaw,0,"YXZ");}
