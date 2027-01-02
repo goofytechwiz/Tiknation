@@ -71,7 +71,7 @@
     for(let i=0;i<6;i++){const x=-13+i*5.2,c=hues[(i+2)%hues.length],light=beam([x,11.7,-7],[x*.42,1.2,-18],c,72,.27);sweepLights.push({light,x:x*.42,z:-18,phase:i*.91,range:6.4});}
     // Backstage corridors physically connect to both sides of the deck. Open portal thresholds and illuminated floor guides make the route legible from the stage.
     const wingMat=material(0x24283c,.42,.24);
-    for(const side of [-1,1]){const portalMat=material(0x18263d,.3,.35,{emissive:side<0?0x155b83:0x71335f,emissiveIntensity:.5});box(.18,5.8,3.2,portalMat,side*17.58,3.05,-27.4);box(.18,5.8,3.2,portalMat,side*17.58,3.05,-27.4);const label=makeText("BACKSTAGE",side<0?0x8cecff:0xffa4dc);label.position.set(side*17.35,5.6,-27.35);label.rotation.y=side<0?Math.PI/2:-Math.PI/2;scene.add(label);for(let z=-34;z<=-20;z+=3.5){const guide=box(5.8,.035,.12,material(0xffffff,.35,.1,{emissive:side<0?0x36bfff:0xff65c3,emissiveIntensity:1.5}),side*21.6,.105,z);guide.castShadow=false;}}
+    for(const side of [-1,1]){const portalMat=material(0x18263d,.3,.35,{emissive:side<0?0x155b83:0x71335f,emissiveIntensity:.5});box(.22,5.8,.22,portalMat,side*17.58,3.05,-29.1);box(.22,5.8,.22,portalMat,side*17.58,3.05,-25.7);const label=makeText("BACKSTAGE",side<0?0x8cecff:0xffa4dc);label.position.set(side*17.35,5.6,-27.35);label.rotation.y=side<0?Math.PI/2:-Math.PI/2;scene.add(label);for(let z=-34;z<=-20;z+=3.5){const guide=box(5.8,.035,.12,material(0xffffff,.35,.1,{emissive:side<0?0x36bfff:0xff65c3,emissiveIntensity:1.5}),side*21.6,.105,z);guide.castShadow=false;}}
     for(const side of [-1,1]){
       box(8,.2,24,wingMat,side*21.6,-.02,-27);box(.5,8,24,wall,side*25.7,4,-27);box(8,8,.5,wall,side*21.6,4,-39);
       box(.5,8,5,wall,side*17.55,4,-36.5);box(.5,8,5,wall,side*17.55,4,-16.5);
