@@ -25,6 +25,7 @@
     scene=new THREE.Scene();scene.background=new THREE.Color(0x10182b);scene.fog=new THREE.FogExp2(0x20283d,.0026);
     camera=new THREE.PerspectiveCamera(72,1,.1,180);camera.position.set(0,1.72,14.5);
     renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance"});
+    renderer.xr.enabled=true;
     renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.48;clock=new THREE.Clock();
     scene.add(new THREE.HemisphereLight(0xdceaff,0x51425f,2.1));scene.add(new THREE.AmbientLight(0x9ebaff,.78));
@@ -151,14 +152,48 @@
   function resize(){if(!renderer||!host)return;const w=host.clientWidth||innerWidth,h=host.clientHeight||520;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
   function collides(x,z){if(Math.abs(x)>25.3||z>114||z< -45.5)return true;for(const c of colliders){if(Math.abs(x-c.x)<c.w/2+.45&&Math.abs(z-c.z)<c.d/2+.45)return true;}return false;}
   function update(dt){const speed=keys.Shift?8:4.8;let f=experiencePanel?0:(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-move.y;let s=experiencePanel?0:(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+move.x;const len=Math.hypot(f,s);if(len>1){f/=len;s/=len;}const dir=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const side=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const dx=(dir.x*f+side.x*s)*speed*dt,dz=(dir.z*f+side.z*s)*speed*dt;const nx=camera.position.x+dx,nz=camera.position.z+dz;if(!collides(nx,camera.position.z))camera.position.x=nx;if(!collides(camera.position.x,nz))camera.position.z=nz;const onDeck=Math.abs(camera.position.x)<15.6&&camera.position.z<=-14.5&&camera.position.z>=-28.1;const onRamp=Math.abs(camera.position.x)<5.1&&camera.position.z< -9.0&&camera.position.z> -14.8;const rampHeight=onRamp?clamp((-camera.position.z-9.0)/5.8,0,1.2):0;camera.position.y=1.72+(onDeck?1.2:rampHeight);camera.rotation.order="YXZ";camera.rotation.y=yaw;camera.rotation.x=pitch;}
-  function animate(){if(!active)return;raf=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);update(dt);const t=clock.elapsedTime;scene.fog.density=.0026+Math.sin(t*.23)*.00025;
+  function animate(){if(!active)return;const dt=Math.min(clock.getDelta(),.04);update(dt);const t=clock.elapsedTime;scene.fog.density=.0026+Math.sin(t*.23)*.00025;
     for(const item of sweepLights){item.light.target.position.x=item.x+Math.sin(t*.9+item.phase)*item.range;item.light.target.position.z=item.z+Math.cos(t*.67+item.phase)*3.2;item.light.target.updateMatrixWorld();item.light.intensity=92+Math.sin(t*1.8+item.phase)*24;}
     for(const item of movingWashes){item.light.position.x=item.x+Math.sin(t*.72+item.phase)*3.4;item.light.intensity=7.2+Math.sin(t*1.65+item.phase)*2.8;}
     if(ledSurface){const activeVenue=destinationZones.find(zone=>Date.now()<zone.activatedUntil);ledSurface.emissiveIntensity=activeVenue?2.05+Math.sin(t*5)*.42:1.35+Math.sin(t*2.1)*.48;if(activeVenue)ledSurface.emissive.set(activeVenue.color);else ledSurface.emissive.setHSL(.58+Math.sin(t*.22)*.12,.78,.48);}
     const nearby=destinationZones.find(zone=>Math.hypot(camera.position.x-zone.x,camera.position.z-zone.z)<zone.radius);if(nearby)setSelectedDestination(nearby.type==="backstage"?"backstage-world":nearby.type);for(const zone of destinationZones){const activeNow=Date.now()<zone.activatedUntil;zone.wash.intensity=activeNow?10+Math.sin(t*9)*5:5.5+Math.sin(t*1.2)*.7;const fx=zone.effects;if(fx){if(fx.type==="concert"){const palettes={opening:[0x43dfff,0x8d9bff],main:[0x8e67ff,0x42cfff],encore:[0xff5fb8,0xffd16b,0x4fe6ff]};const palette=palettes[fx.concertMode]||palettes.opening;fx.spotlights.forEach((light,i)=>{light.color.setHex(palette[i%palette.length]);light.intensity=activeNow?(fx.concertMode==="encore"?92:fx.concertMode==="main"?76:48)+Math.sin(t*(fx.concertMode==="encore"?12:fx.concertMode==="main"?9:5)+i*Math.PI)*18:0;});if(fx.concertScreen){fx.concertScreen.color.setHex(palette[0]);fx.concertScreen.emissive.setHex(palette[0]);fx.concertScreen.emissiveIntensity=activeNow?1.5+Math.sin(t*7)*.7:.55;}}else{for(const light of fx.spotlights)light.intensity=activeNow?62+Math.sin(t*8)*18:0;}if(fx.disc)fx.disc.rotation.y+=dt*(activeNow?(fx.danceMode==="pulse"?5.2:fx.danceMode==="sunset"?1.65:3.4):.35);for(let i=0;i<fx.tiles.length;i++){const mat=fx.tiles[i].material;const palettes={aurora:[0x49d9ff,0x9e8bff,0x9dffbd,0x49d9ff,0x9e8bff],pulse:[0xff4fbd,0x55dfff,0xffd45f,0xff4fbd,0x55dfff],sunset:[0xff6b4a,0xffb347,0xffdf82,0xff8c69,0xffc16b]};const color=palettes[fx.danceMode]||palettes.aurora;mat.color.setHex(color[i]);mat.emissive.setHex(color[i]);mat.emissiveIntensity=activeNow?.75+Math.sin(t*(fx.danceMode==="pulse"?11:fx.danceMode==="sunset"?3.5:7)+i*1.4)*.55:.18;}for(let i=0;i<fx.bulbs.length;i++)fx.bulbs[i].material.emissiveIntensity=activeNow?1.8+Math.sin(t*9+i*Math.PI)*1.1:.15;for(let i=0;i<fx.consoleLights.length;i++){const palettes={showtime:[0x45dfff,0xb18cff,0xffffff],warmup:[0xffc36b,0xff8d68,0xffe4a8],finale:[0xff4fbd,0x55dfff,0xffd45f]};const palette=palettes[fx.cueMode]||palettes.showtime;fx.consoleLights[i].color.setHex(palette[i%palette.length]);fx.consoleLights[i].intensity=activeNow?3+Math.sin(t*(fx.cueMode==="finale"?11:fx.cueMode==="warmup"?3.5:6)+i)*1.8:.25;}}}if(status){const activated=destinationZones.find(zone=>Date.now()<zone.activatedUntil);const messages={concert:"Concert Arena is live with a lighting and screen moment!",talent:"Talent Theater is ready for your performance!",dance:"Dance Pavilion lights are moving — enjoy the floor!",games:"Game Show Studio is lit and ready for a challenge!",backstage:"Backstage World production area is active!"};status.textContent=activated?(messages[activated.type]||activated.name+" experience activated!"):(nearby?("You are at "+nearby.name+". Press E or tap ENTER to activate this space."):(camera.position.z>29?"Entertainment District • follow the glowing signs to explore each venue.":"Grand Stage • walk through the rear doors to discover five more venues."));}renderer.render(scene,camera);}
-  function start(){if(active)return;active=true;clock.start();resize();animate();}
-  function stop(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;}
+  function start(){if(active)return;active=true;clock.start();resize();renderer.setAnimationLoop(animate);}
+  function stop(){active=false;renderer.setAnimationLoop(null);if(raf)cancelAnimationFrame(raf);raf=0;}
   function teleport(where){if(where==="entrance"){camera.position.set(0,1.72,14.5);yaw=0;}else if(where==="stage"){camera.position.set(0,2.92,-18);yaw=0;}else if(where==="backstage"){camera.position.set(-20,1.72,-28);yaw=0;}else if(where==="concert"){camera.position.set(-16,1.72,60);yaw=0;}else if(where==="talent"){camera.position.set(0,1.72,103);yaw=0;}else if(where==="dance"){camera.position.set(16,1.72,60);yaw=0;}else if(where==="games"){camera.position.set(-16,1.72,91);yaw=0;}else if(where==="backstage-world"){camera.position.set(16,1.72,91);yaw=0;}pitch=0;camera.rotation.set(pitch,yaw,0,"YXZ");}
+  // Offer immersive VR only when this browser and headset report WebXR support.
+  const vrButton=document.createElement("button");
+  vrButton.type="button";vrButton.className="grand-stage-vr";vrButton.textContent="⌁ ENTER VR";
+  vrButton.setAttribute("aria-label","Enter immersive virtual reality");
+  vrButton.hidden=true;host.append(vrButton);
+  let xrSession=null;
+  async function prepareVR(){
+    if(!window.isSecureContext||!navigator.xr||typeof navigator.xr.isSessionSupported!=="function")return;
+    try{
+      const supported=await navigator.xr.isSessionSupported("immersive-vr");
+      if(supported){vrButton.hidden=false;if(status)status.textContent="VR headset detected. You can enter immersive mode, or keep exploring on this screen.";}
+    }catch(error){console.info("[TikNation VR] WebXR support check unavailable.",error);}
+  }
+  vrButton.addEventListener("click",async()=>{
+    if(!navigator.xr)return;
+    vrButton.disabled=true;
+    try{
+      if(xrSession){await xrSession.end();return;}
+      const session=await navigator.xr.requestSession("immersive-vr",{optionalFeatures:["local-floor","bounded-floor"]});
+      xrSession=session;
+      session.addEventListener("end",()=>{
+        xrSession=null;vrButton.textContent="⌁ ENTER VR";vrButton.disabled=false;
+        if(status)status.textContent="VR session ended. You can continue exploring on this screen.";
+      },{once:true});
+      await renderer.xr.setSession(session);
+      vrButton.textContent="EXIT VR";
+      if(status)status.textContent="Immersive VR is active. Look around naturally with your headset; use the physical play space safely.";
+    }catch(error){
+      xrSession=null;vrButton.textContent="⌁ ENTER VR";vrButton.disabled=false;
+      if(status)status.textContent=error&&error.name==="NotAllowedError"?"VR access was not granted. Check your headset's browser permissions.":"VR could not start on this device. You can continue exploring on this screen.";
+      console.warn("[TikNation VR] Could not start immersive session.",error);
+    }
+  });
+  prepareVR();
   const destinationButtons=Array.from(document.querySelectorAll("[data-world-destination]"));
   function setSelectedDestination(target){destinationButtons.forEach(button=>{const selected=button.getAttribute("data-world-destination")===target;button.classList.toggle("is-current",selected);if(selected)button.setAttribute("aria-current","location");else button.removeAttribute("aria-current");});}
   destinationButtons.forEach(button=>button.addEventListener("click",()=>{const target=button.getAttribute("data-world-destination");teleport(target);setSelectedDestination(target);if(status)status.textContent="Moved to "+button.textContent.trim().replace(/^[^A-Z0-9]+/i,"")+". You can keep walking and exploring from here."; }));
