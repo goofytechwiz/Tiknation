@@ -92,6 +92,29 @@
     box(54,.38,88,material(0x252d43,.38,.22),0,-.24,72);
     const plazaGrid=new THREE.GridHelper(54,54,0x6573a9,0x35405f);plazaGrid.position.set(0,-.025,72);plazaGrid.material.transparent=true;plazaGrid.material.opacity=.16;scene.add(plazaGrid);
     box(1,12,88,wall,-27,5.8,72);box(1,12,88,wall,27,5.8,72);box(54,12,1,wall,0,5.8,116);
+    // A proper arrival portal immediately beyond the EXIT doors, with a clear central walking lane.
+    const arrivalGold=material(0xf2d49a,.22,.55,{emissive:0x9b6b2c,emissiveIntensity:.55});
+    const arrivalCyan=material(0x8ff5ff,.2,.35,{emissive:0x32d9ff,emissiveIntensity:1.7});
+    const arrivalViolet=material(0xc3a2ff,.22,.35,{emissive:0x8055ff,emissiveIntensity:1.3});
+    for(const side of [-1,1]){
+      box(.42,8.2,.65,arrivalGold,side*7.1,4.1,36.5);
+      box(.13,7.4,.16,arrivalCyan,side*6.78,4.15,36.05);
+      box(1.4,.18,1.4,arrivalGold,side*7.1,.1,36.5);
+      const sconce=new THREE.PointLight(side<0?0x55dfff:0xd28cff,7,20);sconce.position.set(side*7.1,6.4,37.2);scene.add(sconce);
+    }
+    box(14.7,.55,.75,arrivalGold,0,8.25,36.5);
+    box(13.8,.13,.18,arrivalCyan,0,7.92,36.05);
+    const welcome=makeText("WELCOME",0xffffff);welcome.scale.set(3.8,1.12,1);welcome.position.set(0,9.45,36.02);welcome.rotation.y=Math.PI;scene.add(welcome);
+    const district=makeText("ENTERTAINMENT DISTRICT",0xc9f8ff);district.scale.set(3.25,.7,1);district.position.set(0,6.95,36.02);district.rotation.y=Math.PI;scene.add(district);
+    // Illuminated floor inlay guides visitors from the doorway into the open plaza.
+    for(let z=31;z<=47;z+=2.6){
+      for(const side of [-1,1]){
+        const strip=box(.11,.035,1.35,side<0?arrivalCyan:arrivalViolet,side*3.9,.015,z);
+        strip.castShadow=false;
+      }
+    }
+    const arrivalWash=new THREE.PointLight(0x65dfff,12,32);arrivalWash.position.set(0,6.5,40);scene.add(arrivalWash);
+    const warmArrival=new THREE.PointLight(0xffc77a,7,24);warmArrival.position.set(0,4,47);scene.add(warmArrival);
     const zoneDefs=[
       {id:"concert",name:"CONCERT ARENA",sub:"LIVE MUSIC • BIG MOMENTS",x:-16,z:48,color:0x53dfff,accent:0x176b9b,type:"concert"},
       {id:"talent",name:"TALENT THEATER",sub:"YOUR MOMENT • YOUR STAGE",x:0,z:91,color:0xff91d6,accent:0x873c85,type:"talent"},
@@ -148,7 +171,7 @@
     }
     zoneDefs.forEach(addDestination);
     // Directional pylons make the five destinations discoverable without a shortcut menu.
-    for(const [x,z,txt,col] of [[-16,34,"CONCERT",0x53dfff],[0,35,"TALENT",0xff91d6],[16,34,"DANCE",0x8dffd7],[-16,65,"GAME SHOW",0xffcf7a],[16,65,"BACKSTAGE",0xc3a8ff]]){
+    for(const [x,z,txt,col] of [[-16,45,"CONCERT",0x53dfff],[0,47,"TALENT",0xff91d6],[16,45,"DANCE",0x8dffd7],[-16,65,"GAME SHOW",0xffcf7a],[16,65,"BACKSTAGE",0xc3a8ff]]){
       const p=box(.22,2.8,.22,material(col,.25,.3,{emissive:col,emissiveIntensity:1}),x,1.4,z);
       const label=makeText(txt,0xffffff);label.scale.set(1.8,.45,1);label.position.set(x,3.2,z+.15);scene.add(label);
     }
