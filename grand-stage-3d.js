@@ -348,11 +348,37 @@
   canvas.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
   canvas.addEventListener("pointermove",e=>{if(!dragging||e.pointerType==="mouse")return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.004;pitch=clamp(pitch-dy*.003,-1.05,1.05);});
   canvas.addEventListener("pointerup",()=>dragging=false);canvas.addEventListener("pointercancel",()=>dragging=false);
-  const pad=document.getElementById("grand-stage-pad"),knob=document.getElementById("grand-stage-knob");let padId=null;
-  if(pad){pad.addEventListener("pointerdown",e=>{e.preventDefault();padId=e.pointerId;pad.setPointerCapture(padId);padMove(e);});pad.addEventListener("pointermove",e=>{if(e.pointerId===padId)padMove(e);});const release=e=>{if(e.pointerId!==padId)return;padId=null;move={x:0,y:0};if(knob)knob.style.transform="translate(0,0)";};pad.addEventListener("pointerup",release);pad.addEventListener("pointercancel",release);}
-  function padMove(e){const r=pad.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let x=(e.clientX-cx)/(r.width*.34),y=(e.clientY-cy)/(r.height*.34);const l=Math.hypot(x,y);if(l>1){x/=l;y/=l;}move={x,y};if(knob)knob.style.transform="translate("+x*25+"px,"+y*25+"px)";}
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(page.classList.contains("active"))start();});
-  const observer=new MutationObserver(()=>{if(page.classList.contains("active")){start();setTimeout(resize,80);}else stop();});observer.observe(page,{attributes:true,attributeFilter:["class"]});
+  function ensureMovementPad(){
+    if(!host)return;
+    host.style.setProperty("position","relative","important");
+    let controls=host.querySelector(":scope > .grand-stage-controls");
+    if(!controls){controls=document.createElement("div");controls.className="grand-stage-controls";host.appendChild(controls);}
+    let wrap=controls.querySelector(".grand-stage-pad-wrap");
+    if(!wrap){wrap=document.createElement("div");wrap.className="grand-stage-pad-wrap";controls.appendChild(wrap);}
+    let pad=wrap.querySelector("#grand-stage-pad");
+    if(!pad){pad=document.createElement("div");pad.id="grand-stage-pad";pad.className="grand-stage-pad";pad.setAttribute("role","application");pad.setAttribute("aria-label","Touch and drag to walk");wrap.appendChild(pad);}
+    let knob=pad.querySelector("#grand-stage-knob");
+    if(!knob){knob=document.createElement("span");knob.id="grand-stage-knob";pad.appendChild(knob);}
+    const important=(el,styles)=>Object.entries(styles).forEach(([k,v])=>el.style.setProperty(k,v,"important"));
+    important(controls,{display:"flex",position:"absolute",inset:"0",zIndex:"9999",alignItems:"flex-end",justifyContent:"flex-start",padding:"max(10px, env(safe-area-inset-left))",background:"transparent",pointerEvents:"none",visibility:"visible",opacity:"1"});
+    important(wrap,{display:"flex",position:"relative",zIndex:"10000",margin:"0",padding:"0",pointerEvents:"auto",visibility:"visible",opacity:"1",flexDirection:"column",alignItems:"center",gap:"3px"});
+    important(pad,{display:"grid",placeItems:"center",width:"94px",height:"94px",minWidth:"94px",minHeight:"94px",border:"2px solid #e9e5ff",borderRadius:"50%",background:"radial-gradient(circle at 35% 30%,#52608c,#111a3c 72%)",boxShadow:"0 0 24px #9e8bff99,inset 0 0 18px #ffffff25",touchAction:"none",userSelect:"none",pointerEvents:"auto",visibility:"visible",opacity:"1"});
+    important(knob,{display:"block",width:"36px",height:"36px",border:"2px solid #fff",borderRadius:"50%",background:"linear-gradient(135deg,#f1d6ff,#77e7e4)",boxShadow:"0 0 16px #9e8bff",pointerEvents:"none"});
+    let caption=wrap.querySelector("small");if(!caption){caption=document.createElement("small");caption.textContent="MOVE";wrap.appendChild(caption);}
+    important(caption,{display:"block",color:"#fff",fontSize:"9px",fontWeight:"900",letterSpacing:".14em",textShadow:"0 2px 6px #000"});
+    if(!pad.dataset.bound){
+      pad.dataset.bound="1";let padId=null;
+      pad.addEventListener("pointerdown",e=>{e.preventDefault();padId=e.pointerId;pad.setPointerCapture(padId);padMove(e);});
+      pad.addEventListener("pointermove",e=>{if(e.pointerId===padId)padMove(e);});
+      const release=e=>{if(e.pointerId!==padId)return;padId=null;move={x:0,y:0};knob.style.transform="translate(0,0)";};
+      pad.addEventListener("pointerup",release);pad.addEventListener("pointercancel",release);pad.addEventListener("lostpointercapture",()=>{padId=null;move={x:0,y:0};knob.style.transform="translate(0,0)";});
+      function padMove(e){const r=pad.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let x=(e.clientX-cx)/(r.width*.34),y=(e.clientY-cy)/(r.height*.34);const l=Math.hypot(x,y);if(l>1){x/=l;y/=l;}move={x,y};knob.style.transform="translate("+x*25+"px,"+y*25+"px)";}
+    }
+  }
+  ensureMovementPad();
+
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(page.classList.contains("active")){ensureMovementPad();start();}});
+  const observer=new MutationObserver(()=>{if(page.classList.contains("active")){ensureMovementPad();start();setTimeout(()=>{ensureMovementPad();resize();},80);}else stop();});observer.observe(page,{attributes:true,attributeFilter:["class"]});
   window.addEventListener("resize",resize);
   try{build();setupXRControllers();if(page.classList.contains("active"))start();}catch(err){console.error("[TikNation 3D stage]",err);if(status)status.textContent="The 3D stage hit a problem while starting. Please refresh.";}
 })();
