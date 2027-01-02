@@ -360,7 +360,7 @@
     let knob=pad.querySelector("#grand-stage-knob");
     if(!knob){knob=document.createElement("span");knob.id="grand-stage-knob";pad.appendChild(knob);}
     const important=(el,styles)=>Object.entries(styles).forEach(([k,v])=>el.style.setProperty(k,v,"important"));
-    important(controls,{display:"flex",position:"absolute",inset:"0",zIndex:"9999",alignItems:"flex-end",justifyContent:"flex-start",padding:"max(10px, env(safe-area-inset-left))",background:"transparent",pointerEvents:"none",visibility:"visible",opacity:"1"});
+    important(controls,{display:"flex",position:"fixed",left:"max(14px, env(safe-area-inset-left))",bottom:"max(14px, env(safe-area-inset-bottom))",right:"auto",top:"auto",width:"auto",height:"auto",zIndex:"2147483647",alignItems:"flex-end",justifyContent:"flex-start",padding:"0",margin:"0",background:"transparent",pointerEvents:"none",visibility:"visible",opacity:"1",transform:"none"});
     important(wrap,{display:"flex",position:"relative",zIndex:"10000",margin:"0",padding:"0",pointerEvents:"auto",visibility:"visible",opacity:"1",flexDirection:"column",alignItems:"center",gap:"3px"});
     important(pad,{display:"grid",placeItems:"center",width:"94px",height:"94px",minWidth:"94px",minHeight:"94px",border:"2px solid #e9e5ff",borderRadius:"50%",background:"radial-gradient(circle at 35% 30%,#52608c,#111a3c 72%)",boxShadow:"0 0 24px #9e8bff99,inset 0 0 18px #ffffff25",touchAction:"none",userSelect:"none",pointerEvents:"auto",visibility:"visible",opacity:"1"});
     important(knob,{display:"block",width:"36px",height:"36px",border:"2px solid #fff",borderRadius:"50%",background:"linear-gradient(135deg,#f1d6ff,#77e7e4)",boxShadow:"0 0 16px #9e8bff",pointerEvents:"none"});
