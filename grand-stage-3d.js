@@ -109,11 +109,11 @@
         pillar.castShadow=false;
         const lamp=new THREE.PointLight(def.color,4.5,17);lamp.position.set(def.x+side*4.7,4,def.z-1.5);scene.add(lamp);
       }
-      const effects={type:def.type,disc:null,tiles:[],bulbs:[],spotlights:[],consoleLights:[],danceMode:"aurora"};
+      const effects={type:def.type,disc:null,tiles:[],bulbs:[],spotlights:[],consoleLights:[],danceMode:"aurora",concertMode:"opening",concertScreen:null};
       if(def.type==="concert"){
         // Speaker stacks, LED wall and moving show beams.
         for(const side of [-1,1]){box(1.15,3.8,.9,dark,def.x+side*4.1,2.1,def.z-3.1);for(let k=0;k<3;k++){const ring=new THREE.Mesh(new THREE.TorusGeometry(.34,.08,8,24),frameMat);ring.position.set(def.x+side*4.1,1.1+k*1.05,def.z-2.6);scene.add(ring);}}
-        box(5.6,2.9,.25,ledMat,def.x,3.3,def.z-4.7);
+        const concertScreen=ledMat.clone();effects.concertScreen=concertScreen;box(5.6,2.9,.25,concertScreen,def.x,3.3,def.z-4.7);
         for(const side of [-1,1]){const light=beam([def.x+side*5.2,8,def.z+2],[def.x,1.1,def.z-3],def.color,0,Math.PI/8);effects.spotlights.push(light);}
       }else if(def.type==="talent"){
         for(let i=0;i<5;i++){const seat=box(1.3,.65,.8,material(i%2?0x4b426e:0x6b4269,.65,.1),def.x-4+i*2,0.35,def.z+1.4);seat.rotation.y=0;}
@@ -155,7 +155,7 @@
     for(const item of sweepLights){item.light.target.position.x=item.x+Math.sin(t*.9+item.phase)*item.range;item.light.target.position.z=item.z+Math.cos(t*.67+item.phase)*3.2;item.light.target.updateMatrixWorld();item.light.intensity=92+Math.sin(t*1.8+item.phase)*24;}
     for(const item of movingWashes){item.light.position.x=item.x+Math.sin(t*.72+item.phase)*3.4;item.light.intensity=7.2+Math.sin(t*1.65+item.phase)*2.8;}
     if(ledSurface){const activeVenue=destinationZones.find(zone=>Date.now()<zone.activatedUntil);ledSurface.emissiveIntensity=activeVenue?2.05+Math.sin(t*5)*.42:1.35+Math.sin(t*2.1)*.48;if(activeVenue)ledSurface.emissive.set(activeVenue.color);else ledSurface.emissive.setHSL(.58+Math.sin(t*.22)*.12,.78,.48);}
-    const nearby=destinationZones.find(zone=>Math.hypot(camera.position.x-zone.x,camera.position.z-zone.z)<zone.radius);for(const zone of destinationZones){const activeNow=Date.now()<zone.activatedUntil;zone.wash.intensity=activeNow?10+Math.sin(t*9)*5:5.5+Math.sin(t*1.2)*.7;const fx=zone.effects;if(fx){for(const light of fx.spotlights)light.intensity=activeNow?62+Math.sin(t*8)*18:0;if(fx.disc)fx.disc.rotation.y+=dt*(activeNow?(fx.danceMode==="pulse"?5.2:fx.danceMode==="sunset"?1.65:3.4):.35);for(let i=0;i<fx.tiles.length;i++){const mat=fx.tiles[i].material;const palettes={aurora:[0x49d9ff,0x9e8bff,0x9dffbd,0x49d9ff,0x9e8bff],pulse:[0xff4fbd,0x55dfff,0xffd45f,0xff4fbd,0x55dfff],sunset:[0xff6b4a,0xffb347,0xffdf82,0xff8c69,0xffc16b]};const color=palettes[fx.danceMode]||palettes.aurora;mat.color.setHex(color[i]);mat.emissive.setHex(color[i]);mat.emissiveIntensity=activeNow?.75+Math.sin(t*(fx.danceMode==="pulse"?11:fx.danceMode==="sunset"?3.5:7)+i*1.4)*.55:.18;}for(let i=0;i<fx.bulbs.length;i++)fx.bulbs[i].material.emissiveIntensity=activeNow?1.8+Math.sin(t*9+i*Math.PI)*1.1:.15;for(let i=0;i<fx.consoleLights.length;i++){const palettes={showtime:[0x45dfff,0xb18cff,0xffffff],warmup:[0xffc36b,0xff8d68,0xffe4a8],finale:[0xff4fbd,0x55dfff,0xffd45f]};const palette=palettes[fx.cueMode]||palettes.showtime;fx.consoleLights[i].color.setHex(palette[i%palette.length]);fx.consoleLights[i].intensity=activeNow?3+Math.sin(t*(fx.cueMode==="finale"?11:fx.cueMode==="warmup"?3.5:6)+i)*1.8:.25;}}}if(status){const activated=destinationZones.find(zone=>Date.now()<zone.activatedUntil);const messages={concert:"Concert Arena is live with a lighting and screen moment!",talent:"Talent Theater is ready for your performance!",dance:"Dance Pavilion lights are moving — enjoy the floor!",games:"Game Show Studio is lit and ready for a challenge!",backstage:"Backstage World production area is active!"};status.textContent=activated?(messages[activated.type]||activated.name+" experience activated!"):(nearby?("You are at "+nearby.name+". Press E or tap ENTER to activate this space."):(camera.position.z>29?"Entertainment District • follow the glowing signs to explore each venue.":"Grand Stage • walk through the rear doors to discover five more venues."));}renderer.render(scene,camera);}
+    const nearby=destinationZones.find(zone=>Math.hypot(camera.position.x-zone.x,camera.position.z-zone.z)<zone.radius);for(const zone of destinationZones){const activeNow=Date.now()<zone.activatedUntil;zone.wash.intensity=activeNow?10+Math.sin(t*9)*5:5.5+Math.sin(t*1.2)*.7;const fx=zone.effects;if(fx){if(fx.type==="concert"){const palettes={opening:[0x43dfff,0x8d9bff],main:[0x8e67ff,0x42cfff],encore:[0xff5fb8,0xffd16b,0x4fe6ff]};const palette=palettes[fx.concertMode]||palettes.opening;fx.spotlights.forEach((light,i)=>{light.color.setHex(palette[i%palette.length]);light.intensity=activeNow?(fx.concertMode==="encore"?92:fx.concertMode==="main"?76:48)+Math.sin(t*(fx.concertMode==="encore"?12:fx.concertMode==="main"?9:5)+i*Math.PI)*18:0;});if(fx.concertScreen){fx.concertScreen.color.setHex(palette[0]);fx.concertScreen.emissive.setHex(palette[0]);fx.concertScreen.emissiveIntensity=activeNow?1.5+Math.sin(t*7)*.7:.55;}}else{for(const light of fx.spotlights)light.intensity=activeNow?62+Math.sin(t*8)*18:0;}if(fx.disc)fx.disc.rotation.y+=dt*(activeNow?(fx.danceMode==="pulse"?5.2:fx.danceMode==="sunset"?1.65:3.4):.35);for(let i=0;i<fx.tiles.length;i++){const mat=fx.tiles[i].material;const palettes={aurora:[0x49d9ff,0x9e8bff,0x9dffbd,0x49d9ff,0x9e8bff],pulse:[0xff4fbd,0x55dfff,0xffd45f,0xff4fbd,0x55dfff],sunset:[0xff6b4a,0xffb347,0xffdf82,0xff8c69,0xffc16b]};const color=palettes[fx.danceMode]||palettes.aurora;mat.color.setHex(color[i]);mat.emissive.setHex(color[i]);mat.emissiveIntensity=activeNow?.75+Math.sin(t*(fx.danceMode==="pulse"?11:fx.danceMode==="sunset"?3.5:7)+i*1.4)*.55:.18;}for(let i=0;i<fx.bulbs.length;i++)fx.bulbs[i].material.emissiveIntensity=activeNow?1.8+Math.sin(t*9+i*Math.PI)*1.1:.15;for(let i=0;i<fx.consoleLights.length;i++){const palettes={showtime:[0x45dfff,0xb18cff,0xffffff],warmup:[0xffc36b,0xff8d68,0xffe4a8],finale:[0xff4fbd,0x55dfff,0xffd45f]};const palette=palettes[fx.cueMode]||palettes.showtime;fx.consoleLights[i].color.setHex(palette[i%palette.length]);fx.consoleLights[i].intensity=activeNow?3+Math.sin(t*(fx.cueMode==="finale"?11:fx.cueMode==="warmup"?3.5:6)+i)*1.8:.25;}}}if(status){const activated=destinationZones.find(zone=>Date.now()<zone.activatedUntil);const messages={concert:"Concert Arena is live with a lighting and screen moment!",talent:"Talent Theater is ready for your performance!",dance:"Dance Pavilion lights are moving — enjoy the floor!",games:"Game Show Studio is lit and ready for a challenge!",backstage:"Backstage World production area is active!"};status.textContent=activated?(messages[activated.type]||activated.name+" experience activated!"):(nearby?("You are at "+nearby.name+". Press E or tap ENTER to activate this space."):(camera.position.z>29?"Entertainment District • follow the glowing signs to explore each venue.":"Grand Stage • walk through the rear doors to discover five more venues."));}renderer.render(scene,camera);}
   function start(){if(active)return;active=true;clock.start();resize();animate();}
   function stop(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;}
   function teleport(where){if(where==="entrance"){camera.position.set(0,1.72,14.5);yaw=0;}else if(where==="stage"){camera.position.set(0,2.92,-18);yaw=0;}else if(where==="backstage"){camera.position.set(-20,1.72,-28);yaw=0;}else if(where==="concert"){camera.position.set(-16,1.72,60);yaw=0;}else if(where==="talent"){camera.position.set(0,1.72,103);yaw=0;}else if(where==="dance"){camera.position.set(16,1.72,60);yaw=0;}else if(where==="games"){camera.position.set(-16,1.72,91);yaw=0;}else if(where==="backstage-world"){camera.position.set(16,1.72,91);yaw=0;}pitch=0;camera.rotation.set(pitch,yaw,0,"YXZ");}
@@ -167,7 +167,7 @@
   function openExperience(zone){
     closeExperience();
     const content={
-      concert:["Concert Arena","The show lights are sweeping across the stage. You're at the centre of the arena.","RUN LIGHT CUE","The arena lighting cue is running. The LED wall and spotlights are pulsing."],
+      concert:["Concert Arena","Choose a show moment and watch the arena transform. These are local visual cues — no music or live broadcast is started.","CHOOSE A SHOW CUE",""],
       talent:["Talent Theater","Take the spotlight. This is your stage to rehearse a performance.","TAKE THE SPOTLIGHT","Spotlight on! The Talent Theater is ready for your performance."],
       dance:["Dance Pavilion","The floor is glowing. Start a visual dance-floor sequence.","START FLOOR SEQUENCE","Dance floor sequence started — watch the colors ripple across the pavilion."],
       games:["Game Show Studio","A three-question local trivia round. Your score stays on this device and is not saved.","START QUIZ",""],
@@ -198,6 +198,32 @@
       next.addEventListener("click",()=>{if(!answered)return;if(index<questions.length-1){index++;renderQuestion();}else{progress.textContent="ROUND COMPLETE";question.textContent="You scored "+score+" out of "+questions.length+"!";choices.replaceChildren();feedback.textContent=score===3?"Perfect round — you're a Game Show champion!":score>=2?"Great round — thanks for playing!":"Good effort — come back and try again!";next.hidden=true;zone.activatedUntil=Date.now()+9000;}});
       panel.append(progress,question,choices,feedback,next);
       renderQuestion();
+    }else if(zone.type==="concert"){
+      const cues=[
+        {id:"opening",name:"OPENING GLOW",detail:"A cool cyan welcome sweeps across the arena as the stage wakes up."},
+        {id:"main",name:"MAIN SET",detail:"Violet and electric blue beams cross the stage in a high-energy visual sequence."},
+        {id:"encore",name:"ENCORE FINALE",detail:"Pink, gold and cyan lights burst into a bright finale across the arena."}
+      ];
+      const selector=document.createElement("div");selector.className="experience-choices";
+      const feedback=document.createElement("p");feedback.className="experience-feedback";feedback.setAttribute("aria-live","polite");
+      const progress=document.createElement("div");progress.className="experience-progress";progress.textContent="SHOW LIGHTING · STANDBY";
+      let selected="opening";
+      const action=document.createElement("button");action.type="button";action.textContent="RUN SHOW CUE";
+      function selectCue(cue){
+        selected=cue.id;zone.effects.concertMode=cue.id;
+        Array.from(selector.children).forEach((node,i)=>{const active=cues[i].id===selected;node.classList.toggle("is-correct",active);node.setAttribute("aria-pressed",String(active));});
+        feedback.textContent=cue.detail;
+      }
+      cues.forEach(cue=>{const option=document.createElement("button");option.type="button";option.className="experience-answer";option.textContent=cue.name;option.setAttribute("aria-pressed",String(cue.id===selected));option.addEventListener("click",()=>selectCue(cue));selector.append(option);});
+      selectCue(cues[0]);
+      action.addEventListener("click",()=>{
+        zone.activatedUntil=Date.now()+18000;
+        const cue=cues.find(item=>item.id===selected);
+        progress.textContent="SHOW CUE RUNNING · "+cue.name;
+        feedback.textContent=cue.detail+" The spotlights and LED screen are now running this local visual simulation.";
+        action.textContent="REPLAY SHOW CUE";
+      });
+      panel.append(progress,selector,feedback,action);
     }else if(zone.type==="dance"){
       const modes=[{id:"aurora",name:"AURORA FLOW",note:"Cool aqua and violet waves drift across the floor."},{id:"pulse",name:"NEON PULSE",note:"Fast pink, cyan and gold flashes pulse to an energetic rhythm."},{id:"sunset",name:"SUNSET GLOW",note:"Warm amber and coral light rolls gently across the pavilion."}];
       const selector=document.createElement("div");selector.className="experience-choices";
