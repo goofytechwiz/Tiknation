@@ -87,3 +87,33 @@
 #page-entertainment .grand-stage-vr:disabled{opacity:.65;cursor:wait}
 #page-entertainment .grand-stage-vr[hidden]{display:none}
 @media(max-width:700px){#page-entertainment .grand-stage-vr{top:104px;right:9px;padding:8px 10px;font-size:8px}}
+
+
+/* Mobile movement controls: keep the pad and action reachable above the 3D canvas. */
+#page-entertainment .grand-stage-controls{position:absolute;inset:0;z-index:9;pointer-events:none}
+#page-entertainment .grand-stage-pad-wrap{position:absolute;left:15px;bottom:15px;z-index:10;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:auto}
+#page-entertainment .grand-stage-pad{width:88px;height:88px;display:grid;place-items:center;border:2px solid #d9d4ffbb;border-radius:50%;background:radial-gradient(circle at 35% 30%,#39436dcc,#0c1537e8);box-shadow:0 0 22px #7e73ff66,inset 0 0 18px #ffffff18;touch-action:none;user-select:none;-webkit-user-select:none}
+#page-entertainment .grand-stage-pad span{display:block;width:34px;height:34px;border:1px solid #ffffffaa;border-radius:50%;background:linear-gradient(135deg,#e9c8ff,#77e7e4);box-shadow:0 0 15px #9e8bff;pointer-events:none}
+#page-entertainment .grand-stage-pad-wrap small{font-size:8px;font-weight:900;letter-spacing:.14em;color:#fff;text-shadow:0 2px 6px #000}
+#page-entertainment .grand-stage-enter{z-index:10;pointer-events:auto}
+#page-entertainment .grand-stage-hint{z-index:4;max-width:40%;white-space:normal;text-align:center}
+@media (orientation:landscape) and (max-height:560px){
+  #page-entertainment.active{height:calc(100dvh - 112px)}
+  #page-entertainment .entertainment-world-shell{padding:3px 7px 5px;gap:3px}
+  #page-entertainment .entertainment-world-nav{height:25px;min-height:25px;flex-basis:25px;padding-bottom:3px}
+  #page-entertainment .entertainment-quick-heading{height:26px;flex-basis:26px}
+  #page-entertainment .entertainment-quick-heading span{font-size:6px}
+  #page-entertainment .entertainment-quick-heading strong{font-size:16px}
+  #page-entertainment .entertainment-quick-heading small{font-size:6px}
+  #page-entertainment .entertainment-venue-dock{top:28px;left:50%;width:calc(100% - 150px);max-width:680px;justify-content:center;gap:3px;padding:3px}
+  #page-entertainment .entertainment-venue-dock button{padding:5px 7px;font-size:9px}
+  #page-entertainment .entertainment-venue-dock button span{font-size:7px}
+  #page-entertainment .grand-stage-status{top:62px;left:50%;transform:translateX(-50%);max-width:52%;font-size:7px}
+  #page-entertainment .grand-stage-pad-wrap{left:10px;bottom:7px}
+  #page-entertainment .grand-stage-pad{width:70px;height:70px}
+  #page-entertainment .grand-stage-pad span{width:28px;height:28px}
+  #page-entertainment .grand-stage-pad-wrap small{font-size:6px}
+  #page-entertainment .grand-stage-enter{right:10px;bottom:10px;padding:8px 10px;font-size:8px}
+  #page-entertainment .grand-stage-hint{display:none}
+  #page-entertainment .grand-stage-vr{top:60px;right:10px}
+}
