@@ -80,8 +80,13 @@
       for(const z of [-35,-28,-21]){const c=side<0?0x65dfff:0xff80cf;const practical=box(.12,.7,.12,material(0xffffff,.25,.1,{emissive:c,emissiveIntensity:2}),side*24.9,3.8,z);practical.castShadow=false;sideGlow(side*23.8,z,c,2.6,14);}
     }
     for(let z=-7;z<=21;z+=9)for(const side of [-1,1]){const l=new THREE.PointLight(side<0?0x73bfff:0xd18cff,1.7,14);l.position.set(side*23,6.5,z);scene.add(l);}
-    const exitMat=material(0x173d35,.4,.1,{emissive:0x1b8a70,emissiveIntensity:.65});box(3.5,1.1,.15,exitMat,0,8.7,27.4);
-    const exitText=makeText("EXIT",0x9dffe0);exitText.position.set(0,8.7,27.25);scene.add(exitText);
+    const exitMat=material(0x123e39,.32,.18,{emissive:0x1b8a70,emissiveIntensity:1.05});
+    // A properly mounted, high-contrast entrance sign: larger lettering and visible brackets prevent the EXIT marker looking like a tiny floating box.
+    box(6.8,2.05,.28,exitMat,0,9.35,27.55);
+    const exitFrame=material(0x8fffe0,.24,.35,{emissive:0x42d9b8,emissiveIntensity:1.1});
+    box(7.05,.12,.34,exitFrame,0,10.43,27.55);box(7.05,.12,.34,exitFrame,0,8.27,27.55);
+    for(const x of [-2.85,2.85]){box(.12,.9,.2,chrome,x,10.85,28.05);box(.12,.9,.2,chrome,x,10.85,27.05);}
+    const exitText=makeText("EXIT",0xdffff5);exitText.scale.set(2.25,1.45,1);exitText.position.set(0,9.35,27.34);scene.add(exitText);
     // The rear doors open into a connected entertainment district with five walk-up venues.
     box(54,.38,88,material(0x252d43,.38,.22),0,-.24,72);
     const plazaGrid=new THREE.GridHelper(54,54,0x6573a9,0x35405f);plazaGrid.position.set(0,-.025,72);plazaGrid.material.transparent=true;plazaGrid.material.opacity=.16;scene.add(plazaGrid);
