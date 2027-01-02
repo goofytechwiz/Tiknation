@@ -162,7 +162,8 @@
   const enterButton=document.getElementById("grand-stage-enter");if(enterButton)enterButton.addEventListener("click",activateNearby);
   // Keyboard and mouse-look.
   let experiencePanel=null;
-  function closeExperience(){if(experiencePanel){experiencePanel.remove();experiencePanel=null;}}
+  let rehearsalTimer=null;
+  function closeExperience(){if(rehearsalTimer){clearInterval(rehearsalTimer);rehearsalTimer=null;}if(experiencePanel){experiencePanel.remove();experiencePanel=null;}}
   function openExperience(zone){
     closeExperience();
     const content={
@@ -197,6 +198,43 @@
       next.addEventListener("click",()=>{if(!answered)return;if(index<questions.length-1){index++;renderQuestion();}else{progress.textContent="ROUND COMPLETE";question.textContent="You scored "+score+" out of "+questions.length+"!";choices.replaceChildren();feedback.textContent=score===3?"Perfect round — you're a Game Show champion!":score>=2?"Great round — thanks for playing!":"Good effort — come back and try again!";next.hidden=true;zone.activatedUntil=Date.now()+9000;}});
       panel.append(progress,question,choices,feedback,next);
       renderQuestion();
+    }else if(zone.type==="talent"){
+      const styles=["Singing","Dance","Comedy","Spoken word"];
+      let chosen=styles[0],remaining=30,phase="ready";
+      const selector=document.createElement("div");selector.className="experience-choices";
+      const timer=document.createElement("div");timer.className="experience-progress";timer.textContent="30-SECOND STAGE REHEARSAL";
+      const action=document.createElement("button");action.type="button";action.textContent="START REHEARSAL";
+      const styleNote=document.createElement("p");styleNote.className="experience-feedback";styleNote.textContent="Choose your performance style, then take the stage. No camera or microphone is used.";
+      styles.forEach(style=>{
+        const option=document.createElement("button");option.type="button";option.className="experience-answer"+(style===chosen?" is-correct":"");option.textContent=style;
+        option.setAttribute("aria-pressed",String(style===chosen));
+        option.addEventListener("click",()=>{
+          if(phase!=="ready")return;
+          chosen=style;Array.from(selector.children).forEach((node,i)=>{node.classList.toggle("is-correct",styles[i]===chosen);node.setAttribute("aria-pressed",String(styles[i]===chosen));});
+          styleNote.textContent=chosen+" selected. When you're ready, start your rehearsal.";
+        });
+        selector.append(option);
+      });
+      action.addEventListener("click",()=>{
+        if(phase==="ready"){
+          phase="countdown";let count=3;action.disabled=true;action.textContent="GET READY";
+          styleNote.textContent="Your "+chosen.toLowerCase()+" rehearsal is about to begin.";
+          timer.textContent="STARTING IN "+count;
+          rehearsalTimer=setInterval(()=>{
+            count--;
+            if(count>0){timer.textContent="STARTING IN "+count;return;}
+            clearInterval(rehearsalTimer);rehearsalTimer=null;phase="running";remaining=30;action.disabled=false;action.textContent="END REHEARSAL";
+            timer.textContent="00:30";styleNote.textContent="You're on! Perform your "+chosen.toLowerCase()+" routine. This is a local practice timer.";
+            rehearsalTimer=setInterval(()=>{
+              remaining--;timer.textContent="00:"+String(remaining).padStart(2,"0");
+              if(remaining<=0){clearInterval(rehearsalTimer);rehearsalTimer=null;finishRehearsal();}
+            },1000);
+          },1000);
+        }else if(phase==="running"){if(rehearsalTimer){clearInterval(rehearsalTimer);rehearsalTimer=null;}finishRehearsal();}
+        else if(phase==="done"){phase="ready";remaining=30;timer.textContent="30-SECOND STAGE REHEARSAL";action.textContent="START REHEARSAL";styleNote.textContent="Choose your performance style, then take the stage.";action.disabled=false;}
+      });
+      function finishRehearsal(){phase="done";timer.textContent="✦ REHEARSAL COMPLETE";styleNote.textContent="The spotlight is yours! You completed a "+chosen.toLowerCase()+" rehearsal. Take a bow and try another style.";action.disabled=false;action.textContent="REHEARSE AGAIN";zone.activatedUntil=Date.now()+9000;}
+      panel.append(selector,timer,styleNote,action);
     }else{
       const action=document.createElement("button");action.type="button";action.textContent=content[2];
       action.addEventListener("click",()=>{desc.textContent=content[3];action.disabled=true;action.textContent="EXPERIENCE ACTIVE";zone.activatedUntil=Date.now()+9000;});
