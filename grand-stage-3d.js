@@ -131,7 +131,7 @@
         for(let i=0;i<4;i++){const light=new THREE.PointLight(def.color,1.4,8);light.position.set(def.x-1.5+i,2.6,def.z+1.5);scene.add(light);}
       }
       const wash=new THREE.PointLight(def.color,5.5,24);wash.position.set(def.x,7,def.z-2);scene.add(wash);
-      destinationZones.push({name:def.name,x:def.x,z:def.z,radius:8});
+      destinationZones.push({name:def.name,x:def.x,z:def.z,radius:9,color:def.color,activatedUntil:0,wash});
     }
     zoneDefs.forEach(addDestination);
     // Directional pylons make the five destinations discoverable without a shortcut menu.
@@ -152,12 +152,12 @@
     for(const item of sweepLights){item.light.target.position.x=item.x+Math.sin(t*.9+item.phase)*item.range;item.light.target.position.z=item.z+Math.cos(t*.67+item.phase)*3.2;item.light.target.updateMatrixWorld();item.light.intensity=92+Math.sin(t*1.8+item.phase)*24;}
     for(const item of movingWashes){item.light.position.x=item.x+Math.sin(t*.72+item.phase)*3.4;item.light.intensity=7.2+Math.sin(t*1.65+item.phase)*2.8;}
     if(ledSurface){ledSurface.emissiveIntensity=1.35+Math.sin(t*2.1)*.48;ledSurface.emissive.setHSL(.58+Math.sin(t*.22)*.12,.78,.48);}
-    const nearby=destinationZones.find(zone=>Math.hypot(camera.position.x-zone.x,camera.position.z-zone.z)<zone.radius);if(status){status.textContent=nearby?("You are at "+nearby.name+". Walk around and explore this space."):(camera.position.z>29?"Entertainment District • follow the glowing signs to explore each venue.":"Grand Stage • walk through the rear doors to discover five more venues.");}renderer.render(scene,camera);}
+    const nearby=destinationZones.find(zone=>Math.hypot(camera.position.x-zone.x,camera.position.z-zone.z)<zone.radius);for(const zone of destinationZones){const activeNow=Date.now()<zone.activatedUntil;zone.wash.intensity=activeNow?10+Math.sin(t*9)*5:5.5+Math.sin(t*1.2)*.7;}if(status){const activated=destinationZones.find(zone=>Date.now()<zone.activatedUntil);status.textContent=activated?(activated.name+" experience activated! Enjoy the moment."):(nearby?("You are at "+nearby.name+". Press E or tap ENTER to activate this space."):(camera.position.z>29?"Entertainment District • follow the glowing signs to explore each venue.":"Grand Stage • walk through the rear doors to discover five more venues."));}renderer.render(scene,camera);}
   function start(){if(active)return;active=true;clock.start();resize();animate();}
   function stop(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;}
   function teleport(where){if(where==="entrance"){camera.position.set(0,1.72,14.5);yaw=0;}else if(where==="stage"){camera.position.set(0,2.92,-18);yaw=0;}else if(where==="backstage"){camera.position.set(-20,1.72,-28);yaw=0;}else if(where==="concert"){camera.position.set(-16,1.72,60);yaw=0;}else if(where==="talent"){camera.position.set(0,1.72,103);yaw=0;}else if(where==="dance"){camera.position.set(16,1.72,60);yaw=0;}else if(where==="games"){camera.position.set(-16,1.72,91);yaw=0;}else if(where==="backstage-world"){camera.position.set(16,1.72,91);yaw=0;}pitch=0;camera.rotation.set(pitch,yaw,0,"YXZ");}
   // Keyboard and mouse-look.
-  window.addEventListener("keydown",e=>{if(!active)return;keys[e.code]=true;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();});
+  function activateNearby(){const zone=destinationZones.find(item=>Math.hypot(camera.position.x-item.x,camera.position.z-item.z)<item.radius);if(!zone){if(status)status.textContent="Walk closer to a glowing venue entrance to activate its experience.";return;}zone.activatedUntil=Date.now()+6500;if(status)status.textContent=zone.name+" experience activated! Enjoy the moment.";}\n  window.addEventListener("keydown",e=>{if(!active)return;if(e.code==="KeyE")activateNearby();keys[e.code]=true;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();});
   window.addEventListener("keyup",e=>{keys[e.code]=false;});
   canvas.addEventListener("click",()=>{if(!matchMedia("(pointer:coarse)").matches&&canvas.requestPointerLock)canvas.requestPointerLock();});
   document.addEventListener("mousemove",e=>{if(!active||document.pointerLockElement!==canvas)return;yaw-=e.movementX*.0022;pitch=clamp(pitch-e.movementY*.0018,-1.05,1.05);});
